@@ -2,9 +2,11 @@
 
 ## Product Vision
 
-Kinwii is an AI-powered intentional living planner with goal tracking.
-It connects mission → roles → quarterly goals → weekly big rocks → daily focus → reflection.
-It follows the KISS (keep it simple and stupid) design principle, and empowers users to achieve their goals and track weekly and daily progress towards the goals.
+Kinwii is a private, on-device planner and journal for people working on
+something hard (building a business, learning a difficult skill, getting fit).
+It connects goals → weekly priorities → daily focus tasks → evening reflection
+(learnings, mistakes, improvements) → weekly review.
+It follows the KISS (keep it simple and stupid) design principle.
 
 Kinwii is NOT:
 - A generic task manager
@@ -16,7 +18,7 @@ Kinwii IS:
 - Calm
 - Focused
 - Minimal
-- AI-assisted
+- Private (everything stays on the phone)
 - Reflection-driven
 
 Core loop:
@@ -26,97 +28,47 @@ Clarity > Busyness
 Direction > Activity
 Reflection > Hustle
 
+Product plan: see PROJECTPLAN.md.
+
 ---
 
 # Tech Stack
 
-## Frontend
-- Flutter (latest stable)
-- Dart
+- Flutter (stable) + Dart
 - Riverpod for state management
 - GoRouter for navigation
-- Local persistence: Hive
-- Clean Architecture pattern
+- Drift (SQLite) for all data, on the device
+- No backend, no accounts. Do not add network calls for user data.
 
-## Backend
-- FastAPI (Python 3.11+)
-- Uvicorn
-- Postgres (primary database)
-- SQLAlchemy ORM
-- Pydantic models
-- JWT-based authentication
+## AI
+- On-device only. `lib/services/ai_service.dart` talks to the `kinwii/ai`
+  method channel (iOS: Apple Foundation Models in `ios/Runner/AppDelegate.swift`).
+- Android has no on-device implementation yet, so it uses the template fallback.
+- Every AI feature must work without AI (template / keyword fallback), and must
+  never send user text off the device.
 
-## AI Layer
-- OpenAI API
-- All AI calls handled ONLY by FastAPI backend
-- No direct AI calls from Flutter
-- Store AI responses in DB
-
-## Notifications
-- Firebase Cloud Messaging (FCM)
+## Other services
+- Reminders: flutter_local_notifications. Ask for permission only when the user turns reminders on.
+- Subscriptions: RevenueCat, entitlements checked on the device.
+- Analytics: PostHog, anonymous events only, never user-written text.
 
 ---
 
-# High-Level Architecture
+# Project Structure
 
-Flutter App
-    ↓
-FastAPI Backend
-    ↓
-Postgres
-    ↓
-OpenAI API (via backend only)
+```
+mobile/lib/
+  main.dart, app.dart     startup, router, lifecycle
+  core/                   theme, utils (dates), shared widgets
+  data/                   Drift database, repositories, backup, providers
+  services/               ai, notifications, subscription, analytics, lock, review
+  features/               today, week, goals, journal, reflect, onboarding, settings, paywall
+```
 
-Never expose OpenAI key in mobile app.
+Feature-first. Screens read data through Riverpod stream providers in
+`data/providers.dart`, which wrap repository `watch` queries, so the UI
+updates automatically when data changes.
 
----
-
-# Suggested Project Structure (can improve if needed)
-
-## Flutter Structure
-
-lib/
-  core/
-    theme/
-    constants/
-    utils/
-  features/
-    auth/
-    today/
-    week/
-    goals/
-    reflect/
-  services/
-    api_service.dart
-    auth_service.dart
-  models/
-  main.dart
-
-Use feature-first architecture.
-
----
-
-## FastAPI Structure
-
-app/
-  main.py
-  api/
-    routes_auth.py
-    routes_goals.py
-    routes_week.py
-    routes_tasks.py
-    routes_reflection.py
-    routes_ai.py
-  services/
-    ai_service.py
-    alignment_service.py
-  models/
-    user.py
-    goal.py
-    weekly_plan.py
-    quarter_plan.py
-    task.py
-    reflection.py
-  schemas/
-  database.py
-  config.py
+After changing `data/database.dart`, run
+`dart run build_runner build --delete-conflicting-outputs`, and bump
+`schemaVersion` with a migration once the app has shipped.

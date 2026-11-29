@@ -23,9 +23,15 @@ class AppColors {
   static const contentTertiary = Color(0xFF9CA3AF);
   static const borderSubtle = Color(0xFFE5E7EB);
 
-  // Energy type colors
-  static const energyDeep = kiwi100;
-  static const energyAdmin = Color(0xFFF3F4F6);
-  static const energyCreative = Color(0xFFF3E8FF);
-  static const energyPersonal = Color(0xFFFFF1F2);
+  // Journal entry kinds
+  static const learning = Color(0xFF438624);
+  static const learningBg = Color(0xFFF0FBE8);
+  static const mistake = Color(0xFFB45309);
+  static const mistakeBg = Color(0xFFFEF3E2);
+  static const improvement = Color(0xFF2563EB);
+  static const improvementBg = Color(0xFFEAF1FE);
+  static const note = Color(0xFF6B7280);
+  static const noteBg = Color(0xFFF3F4F6);
+
+  static const danger = Color(0xFFDC2626);
 }

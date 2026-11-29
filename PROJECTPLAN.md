@@ -1,289 +1,322 @@
-# Kinwii Mobile App — Project Plan
+# Kinwii — Project Plan (v2: on-device, journal-first)
 
-## Overview
+## What Kinwii is
 
-Kinwii is an AI-powered intentional living planner. Core loop: **Plan → Execute → Reflect → Improve**.
+A private, on-device planner and journal for people working on something hard:
+building a business, learning a difficult skill, getting fit.
 
-Alignment chain: **Quarterly Goals → Weekly Intent → Daily Execution → Weekly Reflection**
+It replaces the "write paragraphs in a journal app" habit with the same freedom
+to write, plus the structure a journal can't give you:
 
----
+- **Weekly planning**: a few priorities per goal, and an intention for the week.
+- **Daily planning**: today's focus tasks, chosen from this week's priorities.
+- **Task tracking**: done / carried / dropped, linked to priorities and goals.
+- **Daily reflection**: learnings, mistakes and improvements, written freely
+  and kept as items you can find later.
+- **Weekly review**: the week's entries in one place, recurring mistakes
+  surfaced, next week planned from them.
 
-## Tech Stack
-
-| Layer | Technology |
-|-------|-----------|
-| Frontend | Flutter + Dart + Riverpod + GoRouter + Hive |
-| Backend | FastAPI + SQLAlchemy + Alembic + Pydantic |
-| Database | PostgreSQL |
-| AI | OpenAI API (via backend only) |
-| Auth | JWT (python-jose + bcrypt) |
-| Notifications | Firebase Cloud Messaging |
-
----
-
-## Architecture
+Core loop:
 
 ```
-Flutter App → FastAPI Backend → PostgreSQL
-                             → OpenAI API
+Goal ─▶ Week (priorities + intention) ─▶ Day (plan ▸ do ▸ reflect) ─▶ Weekly review ─┐
+  ▲                                                                                   │
+  └──────────────── improvements become tomorrow's / next week's tasks ◀──────────────┘
 ```
 
-- Monorepo: `backend/` (FastAPI) + `mobile/` (Flutter)
-- Python 3.12 venv at `backend/.venv/`
-- Flutter at `/Users/bytedance/development/flutter/bin`
+Why this beats a plain journal:
+
+| In a journal app | In Kinwii |
+|---|---|
+| A plan is a paragraph; nothing tracks it | Plan items are tasks you can check off and carry over |
+| "What did I learn this month?" means scrolling | Learnings / mistakes / improvements are items, filterable by type and goal |
+| The same mistake repeats unnoticed | Weekly review groups mistakes and points out repeats |
+| An improvement idea stays an idea | One tap turns an improvement into tomorrow's task |
+| Journal and goals are separate | Every entry can belong to a goal; each goal page shows what you've learned on it |
+
+Principles: calm, minimal, writing-friendly, private. Everything stays on the
+phone. Nothing is gamified beyond a quiet "days reflected this week" row of dots.
 
 ---
 
-## Data Models
+## Architecture (no backend)
 
-| Model | Key Fields |
-|-------|-----------|
-| User | id (UUID), email, hashed_password, created_at, subscription_tier, trial dates, fcm_token, notification prefs |
-| QuarterlyGoal | id, user_id FK, title, why, start_date, end_date, progress_percent |
-| WeeklyPlan | id, user_id FK, quarter_id FK, week_start_date, intent, progress_percent |
-| Task | id, user_id FK, weekly_plan_id FK, title, date, completed, energy_type, description, time, skip_reason |
-| WeeklyReflection | id, user_id FK, weekly_plan_id FK, 4 reflection fields, ai_summary, ai_focus_recommendation |
+```
+Flutter app
+ ├─ Drift (SQLite) ............ all user data, on the device
+ ├─ AiService ................. on-device AI (Apple Foundation Models / Gemini Nano)
+ │                              → falls back to templates when unavailable
+ ├─ flutter_local_notifications  morning / evening / Sunday reminders
+ ├─ local_auth ................ optional Face ID / biometric lock
+ ├─ RevenueCat SDK ............ entitlements checked on the device, store intro free trial
+ └─ PostHog ................... anonymous product analytics (opt-out in settings)
+```
+
+- No accounts, no login, no server. `backend/` gets deleted.
+- Data layer: one repository per feature, exposed via Riverpod providers.
+- Backup: the database lives in a folder the OS backs up (iOS Application Support
+  → iCloud device backup; Android Auto Backup). Plus manual JSON **Export / Import**
+  through the share sheet. Settings says plainly: "Your data lives only on this phone."
+- Feedback: `mailto:`.
+- Packages to remove: `dio`, `google_sign_in`, `flutter_secure_storage`,
+  `flutter_dotenv` (if only used for API config), Hive (if nothing else uses it).
+- Packages to add: `drift` + `sqlite3_flutter_libs`, `local_auth`, `posthog_flutter`,
+  an on-device AI wrapper (evaluate `flutter_native_ai`; otherwise our own
+  thin platform channel: one Swift file using guided generation, one Kotlin file).
+
+### On-device AI
+
+AI is an enhancement. Every screen works fully without it.
+
+`AiService` interface → `OnDeviceAiService` (used only when the platform reports the
+model ready) or `TemplateAiService` (rules and per-category templates).
+
+Supported devices: Apple-Intelligence iPhones with Apple Intelligence on (iPhone 15 Pro+).
+Android (Gemini Nano via ML Kit Prompt API) is not implemented yet. The `kinwii/ai`
+channel is missing there, so Android uses templates.
+Model context is small (~4K tokens), so prompts take compact inputs and return short
+JSON.
+
+| AI job | Input | Output | Without AI |
+|---|---|---|---|
+| Sort a free-write | Tonight's paragraph(s) | Suggested learning / mistake / improvement items to confirm | User writes in the three sections directly |
+| Improvement → task | One improvement | Short actionable task title | User edits the improvement text into a task |
+| Weekly summary | The week's entries (titles only, chunked) + task stats | 2–3 sentence summary + "repeated this week" mistakes | Entries grouped by type; stats only |
+| Draft priorities | Goal + why + weekly hours | 1–3 priority suggestions | Category templates |
 
 ---
 
-## API Endpoints (23 total)
+## Screens
 
-### Auth
-- `POST /auth/register` — Create account, return JWT
-- `POST /auth/login` — Authenticate, return JWT
-- `GET /auth/me` — Current user profile
+Bottom tabs: **Today · Week · Goals · Journal**. Settings sits behind a gear on Today.
+
+### Today: one page per day, three parts
+
+The page changes emphasis by time of day: Plan in the morning, Do during the
+day, Reflect in the evening. All three are always reachable.
+
+```
+┌─────────────────────────────────┐
+│ Thu, Nov 28            ●●●○○○○ ⚙ │  ← dots = days reflected this week
+│ This week: Ship landing page ·   │  ← priorities as chips
+│            10 sales calls        │
+├─────────────────────────────────┤
+│ PLAN                             │
+│ Intention  "Finish the pricing   │  ← optional one-liner or paragraph
+│            section before noon"  │
+│ Focus (max 3)                    │
+│ ☐ Write pricing copy   [Landing] │
+│ ☐ 2 sales calls        [Sales]   │
+│ Other                            │
+│ ☐ Reply to accountant            │
+│ + Add task                       │
+│ ↻ 1 carried from yesterday       │
+├─────────────────────────────────┤
+│ CAPTURE  + Learning  + Mistake   │  ← jot during the day, one tap
+├─────────────────────────────────┤
+│ REFLECT (evening)                │
+│ [Start reflection →]             │
+└─────────────────────────────────┘
+```
+
+**Daily planning** (≈2 min, morning reminder opens here)
+- Yesterday's unfinished tasks are offered first: Today / Later / Drop.
+- Up to 3 **Focus** tasks, each tagged to a weekly priority; any number of **Other** tasks.
+- Optional intention (one line or a paragraph).
+
+**Task tracking**
+- Tap to complete; swipe for Carry to tomorrow / Move to a day / Drop.
+- Task detail: notes, priority, date. Nothing else (no energy types, no time blocks).
+- Carried tasks keep a link to where they came from, so carrying the same task
+  again and again is visible ("carried 3×").
+
+**Daily reflection** (≈5 min, evening reminder opens here; a full-screen writing flow)
+1. **Close the day**: each open task gets done / carry / drop, with an optional one-line reason.
+2. **Write**. Two modes, set in onboarding and switchable any time:
+   - *Prompts* (default): three writing areas, each with room for paragraphs:
+     **What did I learn?** · **What went wrong / what mistake did I make?** · **What will I do differently?**
+   - *Free write*: one blank page, like the Journal app. On AI phones,
+     "Sort my entry" suggests items for the three types, and the user confirms them.
+     Without AI, the user can highlight text and tag it.
+   - Each section can hold several items; each item can be tagged to a goal.
+   - Big, comfortable text area, autosave, works with keyboard dictation. No save button.
+3. **Set up tomorrow**: each improvement can become a task for tomorrow with one tap.
+   Carried tasks are already there. Tomorrow's page opens pre-filled.
+
+Daytime **Capture** adds a learning or mistake the moment it happens. These
+items show up in the evening reflection, already filled in.
+
+### Week: priorities, the week at a glance, and the Sunday review
+
+```
+┌─────────────────────────────────┐
+│ ‹  Nov 24 – 30  ›                │
+│ Intention: "Get the first 3      │
+│            paying customers"     │
+│ Priorities                       │
+│ ◐ Ship landing page   2/4 tasks  │
+│ ○ 10 sales calls      3/10       │
+│ M T W T F S S                    │
+│ ● ● ● ◐ ○ ○ ○  (focus done/day)  │
+│ [Selected day's tasks]           │
+│ [Weekly review & plan → ]        │  ← highlighted from Sunday
+└─────────────────────────────────┘
+```
+
+**Weekly review & plan** (≈15 min, Sunday reminder; one guided flow)
+1. **Look back**: focus tasks done vs planned, by priority; tasks carried most often.
+2. **Your week in entries**: every learning, mistake and improvement from the 7 days,
+   grouped by type. Repeated mistakes are flagged (AI summary on supported phones).
+3. **Write**: a short weekly reflection paragraph (what moved the needle? what to stop?).
+4. **Plan next week**: weekly intention; 1–3 priorities per goal, each with
+   "done looks like…"; optionally spread focus tasks across days. Unused improvements
+   are offered as tasks.
+
+The week can also be planned any time without the review (first week, missed Sunday).
 
 ### Goals
-- `GET /goals` — List user's quarterly goals
-- `POST /goals` — Create goal
-- `GET /goals/{id}` — Get single goal
-- `PUT /goals/{id}` — Update goal
-- `DELETE /goals/{id}` — Delete goal
 
-### Week
-- `GET /week/current` — Get current week's plan
-- `POST /week` — Create week plan
-- `GET /week/{id}` — Get specific plan
-- `PUT /week/{id}` — Update intent/progress
+- Up to 3 active goals (free: 1). Each goal has a title, a why, "success looks like",
+  and a target date (default 12 weeks out). Status: active / completed / archived.
+- Goal page:
+  - progress (weeks with priorities done, focus completion trend)
+  - timeline of weekly priorities
+  - **Lessons on this goal**: all learnings, mistakes and improvements tagged to it
 
-### Tasks
-- `GET /tasks?date=YYYY-MM-DD` — Tasks for a date
-- `POST /tasks` — Create task
-- `PUT /tasks/{id}` — Update task
-- `PATCH /tasks/{id}/complete` — Toggle completion
-- `DELETE /tasks/{id}` — Delete task
+### Journal: what Apple Journal can't do
 
-### Reflection
-- `GET /reflection/{weekly_plan_id}` — Get reflection
-- `POST /reflection` — Submit reflection
-- `PUT /reflection/{id}` — Update reflection
+- A timeline of daily pages (intention, tasks done, reflection text) and weekly reviews.
+- Search across all writing.
+- Filters: Learnings / Mistakes / Improvements / Weekly reviews; by goal; by date range.
+- Every learning in one list is the "playbook" you build while working on the goal.
 
-### AI
-- `POST /ai/align-week` — 3 alignment suggestions
-- `POST /ai/summarize-reflection` — Summary + focus recommendation
+### Settings
 
-### Utility
-- `GET /health` — Health check
+Reminder times (morning plan 8:00, evening reflect 21:00, Sunday review 18:00),
+reflection mode (prompts / free write), custom reflection prompts (Pro),
+Face ID lock, Export / Import, analytics opt-out, subscription, feedback, privacy.
 
 ---
 
-## Flutter Screens
+## Data model (Drift)
 
-| Screen | Purpose | Route |
-|--------|---------|-------|
-| Login | Authentication | `/auth/login` |
-| Register | Account creation | `/auth/register` |
-| Onboarding | 4-step setup | `/onboarding` |
-| Mission | Mission & roles management | `/mission` |
-| Today | Daily focus | `/today` |
-| Week | Weekly alignment + create week | `/week` |
-| Goals | Quarterly direction + mission | `/goals` |
-| Goal Detail | Goal editing + progress | `/goals/:id` |
-| Reflect | Weekly reflection | `/reflect` |
-| Weekly Review | Guided review wizard | `/reflect/review/:id` |
-| Coach | AI growth coach chat | `/coach` |
+Single-user database, so there are no user tables or `user_id` columns.
 
-Navigation: 4-tab bottom bar (Today, Week, Goals, Settings) + Coach icon in Today header
+| Table | Columns |
+|---|---|
+| `goals` | id, title, why, success_criteria, target_date, status (active/completed/archived), sort, created_at |
+| `weeks` | id, week_start (unique), intention, review_text, ai_summary, reviewed_at |
+| `priorities` | id, week_id → weeks, goal_id → goals (nullable), title, done_definition, status (open/done/dropped), sort |
+| `tasks` | id, date (nullable = someday), title, notes, priority_id → priorities (nullable), is_focus, status (open/done/dropped), drop_reason, carried_from_id → tasks (nullable), completed_at, sort, created_at |
+| `days` | date (PK), intention, free_write, reflected_at |
+| `entries` | id, date, kind (learning/mistake/improvement/note), text, goal_id → goals (nullable), source (typed/captured/ai_sorted), task_id → tasks (nullable; set when turned into a task), created_at |
+| `settings` | key (PK), value (JSON) |
 
----
-
-## Development Phases
-
-### Phase 1: Project Scaffolding ✅
-- Git repo, .gitignore, directory structure
-- FastAPI skeleton (main.py, config, database, empty modules)
-- Flutter project with all dependencies
-
-### Phase 2: Database Models & Migrations ✅
-- 5 SQLAlchemy ORM models with relationships
-- Alembic migration config
-- UUID primary keys, cascade deletes, unique constraints
-
-### Phase 3: Authentication ✅
-- JWT auth (register, login, me)
-- `get_current_user` dependency for all protected routes
-- Flutter auth screens + secure token storage
-- GoRouter redirect guards
-
-### Phase 4: Core API Endpoints ✅
-- Full CRUD for goals, week plans, tasks, reflections
-- Ownership checks on every route (user_id filter)
-- Progress calculation service (tasks → weekly progress)
-
-### Phase 5: Flutter App Shell ✅
-- Design system (AppColors, AppTypography, AppTheme)
-- Shared widgets (KinwiiCard, ProgressBar, EmptyState)
-- 4-tab bottom navigation with GoRouter ShellRoute
-
-### Phase 6: Feature Screens ✅
-- Today: tasks + intent + progress + add task + reflection prompt
-- Week: 7-day grid + intent editing + AI align button
-- Goals: card list + detail view + create goal
-- Reflect: 4-question form + AI summary display
-
-### Phase 7: AI Integration ✅
-- AIService with AsyncOpenAI client
-- Prompt engineering for alignment (3 suggestions) and reflection (summary + recommendation)
-- Error handling with 503 fallback
-
-### Phase 8: Onboarding ✅
-- 4-step PageView (quarter → goal → why → intent)
-- Auto-selects current quarter
-- Creates goal + week plan on completion
-
-### Phase 9: AI Features — Wave 1 ✅
-
-Bug fix:
-- [x] Add `weekly_plan_id` query param to `GET /tasks` (Week screen needs it)
-
-Feature A — Daily Focus Suggestions:
-- [x] Backend: `POST /ai/suggest-daily-focus` endpoint
-- [x] Backend: `suggest_daily_focus()` in AIService (gathers goal, intent, tasks, last week's recommendation)
-- [x] Flutter: `_DailyFocusCard` on Today screen (kiwi50 background, 1-3 bullet points, dismissable)
-
-Feature B — Weekly Intent Suggestion:
-- [x] Backend: `POST /ai/suggest-intent` endpoint
-- [x] Backend: `suggest_intent()` in AIService (uses goal + last week's reflection)
-- [x] Backend: `GET /week/previous` helper endpoint
-- [x] Flutter: "Suggest intent" chip on Week screen (edit mode)
-- [ ] Flutter: "Suggest intent" chip on Onboarding Step 4 (deferred — goal not yet created at Step 4)
-
-Feature C — Enhanced Reflection with Pattern Tracking:
-- [x] Backend: Add `ai_pattern_insight` column to `weekly_reflections` table (new migration)
-- [x] Backend: Enrich `summarize_reflection()` to fetch last 4 weeks + detect patterns
-- [x] Flutter: Add `aiPatternInsight` to WeeklyReflection model
-- [x] Flutter: Add "Pattern noticed" card in Reflect screen AI result view
-
-Bonus — Enrich existing AI:
-- [x] Upgrade `align_week()` prompt with quarterly goal context (title + why + progress + weeks remaining)
-
-### Phase 9.5: UX Polish — KISS Pass ✅
-- [x] KinwiiCard InkWell press feedback (replace GestureDetector with Material + InkWell)
-- [x] Reflect tab empty state with "Go to Week" action button (was dead end)
-- [x] Week screen empty state with "Set up this week" button + create week sheet (was showing skeleton)
-- [ ] Coach typing indicator animation fix (AnimationController + repeat)
-- [ ] Move coach icon from Today header to AppShell (global access)
-- [ ] "Working toward: [Goal title]" context line on Today screen
-
-### Phase 9.6: Features — Coach, Daily Intent, Mission & Roles ✅
-- [x] AI growth coach chat screen with suggested prompts
-- [x] Daily intent CRUD (set + view on Today screen)
-- [x] Mission & Roles management screen
-- [x] Mission statement display moved from Today → Goals page
-- [x] Quarterly goals editable (inline progress slider + full edit sheet)
-- [x] Life roles with goal association
-- [x] Weekly review wizard (guided reflection flow)
-- [x] Auto-refresh on navigation return (context.push + .then pattern)
-
-### AI Features — Wave 2 (Planned)
-- [ ] Goal Pulse Check — "How am I tracking?" on Goal Detail screen
-- [ ] Task Categorization — "Moves the needle" vs "Keeps things running" tagging
-
-### AI Features — Wave 3 (Planned)
-- [ ] Smart Task Scheduling — AI-suggested optimal day placement
-- [ ] End-of-Quarter Review — Full quarter synthesis
-
-### Phase 10: Local Caching (Hive)
-- [ ] StorageService with Hive boxes
-- [ ] Stale-while-revalidate pattern
-- [ ] Offline Today screen support
-
-### Phase 11: Firebase Cloud Messaging
-- [ ] FCM setup (google-services.json, Info.plist)
-- [ ] NotificationService scaffold
-- [ ] FCM token storage endpoint
-
-### Phase 13: UX Improvements ✅
-- [x] Simplified Today view (removed weekly intent, daily intent sections)
-- [x] Task creation with goal picker + auto-create weekly plan
-- [x] Tappable task detail view (Todoist-style inline edit with full-view description)
-- [x] Replaced Reflect tab with Settings tab (reminder time configuration)
-- [x] Local notifications (daily planning, daily reflection, weekly reflection)
-- [x] Weekly view: tappable header week picker, compact day selector, inline day tasks
-- [x] AI suggestions: tappable to create tasks, removed after use
-- [x] Daily reflection wizard (3-step: wins → carry over → tomorrow's focus)
-- [x] Weekly review wizard (3-step: celebrate → reflect 2 questions → AI insights + plan)
-- [x] Goals simplified (removed "Quarterly goals" label, removed Mission from UI)
-- [x] Onboarding simplified (4 steps, removed mission step)
-- [x] Paywall temporarily disabled (code preserved)
-- [x] Square checkmarks throughout
-
-### Phase 14: Polish & Testing
-- [ ] Backend pytest suite (auth, CRUD, ownership, AI mocks)
-- [ ] Flutter unit + widget tests
-- [ ] Animations, loading states, error states
-- [ ] Accessibility (Semantics, tap targets, contrast)
+Search: case-insensitive matching over entry text, day intentions and free
+writes, and weekly review text. A personal journal is small enough that no FTS
+index is needed; add FTS5 if it ever gets slow.
 
 ---
 
-## MVP Completion Criteria
+## Onboarding
 
-User must be able to:
-1. ✅ Create quarterly goal
-2. ✅ Set weekly intent
-3. ✅ Add daily tasks
-4. ✅ Complete tasks
-5. ✅ Submit weekly reflection
-6. ✅ Receive AI summary
+Target: under 90 seconds. Progress bar on steps 1–4. Every step after the first can be
+skipped and has a smart default. There's no sign-up, and no permission prompt before the reminder step.
+
+| # | Screen | Purpose |
+|---|---|---|
+| 0 | **Welcome**: "Plan your week. Focus your day. Learn from every day." + Start. Small "Restore from backup" link. | Lead with the benefit |
+| 1 | **What are you working toward?** Build a business · Master a skill · Get fit · Grow my career · Money · Something else | Light personalization |
+| 2 | **Name your goal**: suggestions for the chosen category; target date defaults to 12 weeks | Smart defaults |
+| 3 | **Why it matters** (optional) | Motivation |
+| 4 | **How do you like to reflect?** Answer prompts (default) / Write freely | Sets reflection mode |
+| 5 | **Aha: "Your first week"**: 1–3 priorities (AI or template), editable, plus today's first focus task → **Commit to this week**, with a short celebration | Personalized result, creates real data |
+| 6 | **Reminders**: "When should we remind you to plan, and to reflect?" 8:00 / 21:00 defaults → OS permission only after tapping Enable | Permission asked in context |
+| 7 | **Paywall**: "Keep your momentum", with the trial offer; dismissible | Shown after the aha step |
+
+The user lands on Today with their first focus task. Tonight's first reflection,
+ending in a pre-filled tomorrow, is the second aha.
 
 ---
 
-## Design System
+## Monetization
+
+- **Free**: 1 active goal; the full loop (week, day, tasks, reflection, weekly review);
+  Journal with search; Face ID lock; export/import.
+- **Pro**: up to 3 active goals; weekly insights (most-carried tasks, repeated
+  mistakes); custom reflection prompts; AI weekly summary on supported phones. Only
+  list AI benefits on phones that support it.
+- Free-write sorting and priority suggestions stay free: they're part of the core
+  journaling loop and onboarding's aha step.
+- Store introductory free trial through RevenueCat; entitlements checked on the device.
+- Paywall is shown after onboarding's aha step and when a user tries to add a 2nd goal.
+  RevenueCat Experiments for paywall A/B tests.
+
+---
+
+## Analytics (PostHog, anonymous, never includes user text)
+
+Events:
+- `onboarding_step_viewed` / `onboarding_step_completed` {step}
+- `onboarding_skipped` {step}
+- `aha_committed`
+- `notif_permission_result`
+- `paywall_shown` / `trial_started`
+- `day_planned`, `task_completed`, `task_carried`
+- `reflection_completed` {mode, entry_counts}
+- `improvement_to_task`
+- `weekly_review_completed`
+- `ai_used` {job}
+- `ai_unavailable`
+
+Key metrics:
+- completion rate at each onboarding step
+- the share of new users who reach `aha_committed`
+- the share of users who finish a first reflection within 24 hours
+- D1 / D7 / D30 retention
+- reflections per active user per week
+- trial conversion
+
+Feature flags for onboarding copy and flow-length tests.
+
+---
+
+## Build order
+
+Status (branch `on-device-journal`): steps 1–10 and the code part of step 11 are
+built. Still to do: Android on-device AI; privacy policy and App Store privacy labels;
+real RevenueCat / PostHog keys.
+
+1. **Foundation**: branch; Drift schema + FTS; repositories; settings store; remove auth,
+   `ApiService`, the cache service, and the Coach / Mission / Analytics screens. Switch to 4 tabs.
+2. **Goals & Week**: goals CRUD; week intention and priorities; day strip.
+3. **Today**: plan section, task tracking (carry / move / drop with lineage), Capture.
+4. **Daily reflection**: close-the-day, both writing modes, improvement → task, tomorrow pre-fill.
+5. **Weekly review & plan** flow.
+6. **Journal** tab: timeline, search, filters; lessons on the goal page.
+7. **Onboarding** (new flow) + reminders moved out of `main.dart` into onboarding.
+8. **On-device AI**: `AiService` + templates fallback; the four AI jobs.
+9. **Monetization & analytics**: RevenueCat entitlements, paywall placement, PostHog events.
+10. **Privacy & backup**: Face ID lock, export/import, backup-included DB location.
+11. **Cleanup**: delete `backend/`; rewrite CLAUDE.md; update privacy policy and App Store
+    privacy labels ("data not collected"; analytics declared as anonymous usage data).
+
+---
+
+## Design system (unchanged)
 
 | Token | Value |
 |-------|-------|
 | Background | #F8F9F6 (soft off-white) |
 | Primary Accent | #78C850 (kiwi green) |
-| Font | Inter |
+| Font | Inter (UI); writing areas use a larger size and generous line height |
 | Card Radius | 16px |
 | Shadows | Soft (0.04 opacity, 8px blur) |
 
-Energy type colors: Deep=green, Admin=gray, Creative=purple, Personal=rose
-
 ---
 
-## Security Rules
+## How to run
 
-- All AI calls through backend only
-- JWT auth required for all endpoints
-- Row-level ownership checks (`user_id == current_user.id`)
-- Returns 404 (not 403) to avoid leaking resource existence
-- Never trust client input
-
----
-
-## How to Run
-
-### Backend
-```bash
-cd backend
-source .venv/bin/activate
-cp .env.example .env  # Edit with real credentials
-alembic upgrade head
-uvicorn app.main:app --reload
-```
-
-### Mobile
 ```bash
 cd mobile
 export PATH="$PATH:/Users/bytedance/development/flutter/bin"

@@ -24,7 +24,7 @@ class EmptyState extends StatelessWidget {
             Icon(
               Icons.eco_outlined,
               size: 48,
-              color: AppColors.kiwi300.withOpacity(0.6),
+              color: AppColors.kiwi300.withValues(alpha: 0.6),
             ),
             const SizedBox(height: 16),
             Text(
