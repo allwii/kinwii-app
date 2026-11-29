@@ -7,12 +7,12 @@ export default {
     planning: "Keep your momentum going",
   },
   subtitle: {
-    default: "More goals, unlimited planning days, and insights from your reflections.",
-    goal: "The free plan focuses on one goal. Pro lets you pursue up to three at once.",
+    default: "Unlimited goals, unlimited planning days, and insights from your reflections.",
+    goal: "The free plan focuses on one goal. Pro lets you pursue as many as you like.",
     planning: "You've used your free planning days. Pro keeps every day open.",
   },
   benefits: {
-    goals: { title: "Up to 3 goals", detail: "Build the business, learn the skill, get fit, all at once" },
+    goals: { title: "Unlimited goals", detail: "Build the business, learn the skill, get fit, all at once" },
     days: { title: "Unlimited planning days", detail: "Plan and reflect every day, with no limit" },
     insights: { title: "Weekly insights", detail: "See which tasks keep getting pushed, and why" },
     prompts: { title: "Your own prompts", detail: "Ask yourself the questions that matter to you" },

@@ -7,9 +7,8 @@ class GoalRepository {
   GoalRepository(this._db);
   final AppDatabase _db;
 
-  /// Free users get 1 active goal, Pro users up to 3.
+  /// Free users get 1 active goal; Pro has no limit.
   static const maxActiveFree = PlanLimits.freeGoals;
-  static const maxActivePro = 3;
 
   Stream<List<Goal>> watchActive() => (_db.select(_db.goals)
         ..where((g) => g.status.equalsValue(GoalStatus.active))

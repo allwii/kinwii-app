@@ -4,7 +4,6 @@ import 'package:intl/intl.dart';
 
 import '../../data/plan_limits.dart';
 import '../../data/providers.dart';
-import '../../data/repositories/goal_repository.dart';
 import '../../services/subscription_service.dart';
 
 /// Pro's colours: Kinwii's kiwi green deepening to forest, with a lime accent.
@@ -18,7 +17,7 @@ class ProStyle {
 
 /// What Pro unlocks.
 enum ProBenefit {
-  goals(Icons.flag_outlined, 'More goals', 'Up to 3 goals at once'),
+  goals(Icons.flag_outlined, 'Unlimited goals', 'Work on every goal at once'),
   days(Icons.all_inclusive, 'Unlimited days', 'Plan and reflect every day, no limit'),
   insights(Icons.insights_outlined, 'Insights', 'See what keeps getting pushed, week by week'),
   prompts(Icons.edit_note, 'Your prompts', 'Ask yourself your own reflection questions'),
@@ -420,11 +419,11 @@ Future<bool> ensureCanPlan(BuildContext context, WidgetRef ref, String? date) as
   return showPaywall(ref, ProPlacement.planningLimit);
 }
 
-/// Before adding a goal: 1 on the free plan, [GoalRepository.maxActivePro] on Pro.
+/// Before adding (or reactivating) a goal: 1 active goal on the free plan,
+/// unlimited on Pro.
 Future<bool> ensureCanAddGoal(BuildContext context, WidgetRef ref) async {
+  if (ref.read(isProProvider)) return true;
   final count = await ref.read(goalRepoProvider).countActive();
-  final isPro = ref.read(isProProvider);
-  if (count < (isPro ? GoalRepository.maxActivePro : PlanLimits.freeGoals)) return true;
-  if (isPro) return false;
+  if (count < PlanLimits.freeGoals) return true;
   return showPaywall(ref, ProPlacement.goalLimit);
 }

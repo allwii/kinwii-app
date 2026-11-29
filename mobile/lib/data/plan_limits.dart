@@ -2,8 +2,8 @@ import 'package:drift/drift.dart';
 
 import 'database.dart';
 
-/// What the free plan includes. Pro removes both limits (up to
-/// [GoalRepository.maxActivePro] goals, unlimited planning days).
+/// What the free plan includes. Pro removes both limits (unlimited goals,
+/// unlimited planning days).
 class PlanLimits {
   PlanLimits(this._db);
   final AppDatabase _db;

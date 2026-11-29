@@ -177,7 +177,7 @@ The week can also be planned any time without the review (first week, missed Sun
 
 ### Goals
 
-- Up to 3 active goals (free: 1). Each goal has a title, a why, "success looks like",
+- Unlimited active goals on Pro (free: 1). Each goal has a title, a why, "success looks like",
   and a target date (default 12 weeks out). Status: active / completed / archived.
 - Goal page:
   - progress (weeks with priorities done, focus completion trend)
@@ -245,7 +245,7 @@ ending in a pre-filled tomorrow, is the second aha.
 - **Free**: 1 active goal and 10 days of planning. A day counts once it has a
   task dated on it or a finished reflection, so days off cost nothing. Everything
   else (journal, search, weekly review, Face ID lock, export) is free.
-- **Pro** ($6.99/month, $49.99/year; no free trial): up to 3 goals, unlimited
+- **Pro** ($6.99/month, $49.99/year; no free trial): unlimited goals, unlimited
   planning days, weekly insights (most-carried tasks), custom reflection prompts,
   and the AI weekly summary on supported phones.
 - The paywall appears after onboarding, when adding a 2nd goal, on an 11th

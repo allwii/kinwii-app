@@ -6,21 +6,12 @@ import '../../core/utils/dates.dart';
 import '../../core/widgets/common.dart';
 import '../../data/database.dart';
 import '../../data/providers.dart';
-import '../../data/repositories/goal_repository.dart';
 import '../../services/analytics_service.dart';
-import '../../services/subscription_service.dart';
 import '../paywall/pro_widgets.dart';
 
 /// Opens the new-goal sheet, or the paywall at the free plan's limit.
 Future<void> startNewGoal(BuildContext context, WidgetRef ref) async {
-  final isPro = ref.read(isProProvider);
-  if (!await ensureCanAddGoal(context, ref)) {
-    if (isPro && context.mounted) {
-      showSnack(context,
-          'Focus on ${GoalRepository.maxActivePro} goals at a time. Complete or archive one first.');
-    }
-    return;
-  }
+  if (!await ensureCanAddGoal(context, ref)) return;
   if (context.mounted) await showGoalSheet(context);
 }
 

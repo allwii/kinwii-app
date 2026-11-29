@@ -11,6 +11,7 @@ import '../../data/database.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/goal_repository.dart';
 import '../journal/entry_widgets.dart';
+import '../paywall/pro_widgets.dart';
 import 'goal_sheet.dart';
 import 'goals_screen.dart';
 
@@ -66,11 +67,7 @@ class _GoalDetailScreenState extends ConsumerState<GoalDetailScreen> {
                 case 'archive':
                   await repo.setStatus(goal.id, GoalStatus.archived);
                 case 'reactivate':
-                  final count = await repo.countActive();
-                  if (count >= GoalRepository.maxActivePro) {
-                    if (context.mounted) showSnack(context, 'You already have 3 active goals.');
-                    return;
-                  }
+                  if (!await ensureCanAddGoal(context, ref)) return;
                   await repo.setStatus(goal.id, GoalStatus.active);
                 case 'delete':
                   final ok = await confirm(context,
