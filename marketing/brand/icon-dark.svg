@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A4419"/><stop offset=".55" stop-color="#1A2E0F"/><stop offset="1" stop-color="#0C1607"/></linearGradient>
+<radialGradient id="glow" cx=".22" cy=".12" r=".75"><stop offset="0" stop-color="#fff" stop-opacity="0.08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF4E8"/><stop offset="1" stop-color="#D6E3CB"/></linearGradient>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.5"/></filter>
+</defs>
+<rect width="1024" height="1024" fill="url(#bg)"/><rect width="1024" height="1024" fill="url(#glow)"/>
+<g transform="translate(277.0,283.8) scale(1.18) rotate(-6 150.0 190.0)" filter="url(#soft)"><path d="M0,52 Q0,0 52,0 H248 Q300,0 300,52 V328 Q300,380 248,380 H52 Q0,380 0,328 Z" fill="url(#paper)"/><rect x="48" y="60" width="124" height="32" rx="16.0" fill="#1E2A17"/><path d="M50,152 L63,165 L88,138" fill="none" stroke="#4E9E2A" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><rect x="112" y="141" width="140" height="22" rx="11.0" fill="#BCCDAF"/><path d="M50,214 L63,227 L88,200" fill="none" stroke="#4E9E2A" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><rect x="112" y="203" width="108" height="22" rx="11.0" fill="#BCCDAF"/><circle cx="68" cy="275" r="15" fill="none" stroke="#BCCDAF" stroke-width="10"/><rect x="112" y="264" width="92" height="22" rx="11.0" fill="#BCCDAF"/></g>
+<g transform="translate(692,496) rotate(45)" filter="url(#soft)"><path d="M-38,-150 A38,38 0 0 1 38,-150 V92 L0,186 L-38,92 Z" fill="#A9E66F"/><rect x="-38" y="-138" width="76" height="30" fill="#6FAE3C"/><path d="M-38,92 L38,92 L0,186 Z" fill="#E9D6B0" stroke="#E9D6B0" stroke-width="2" stroke-linejoin="round"/><path d="M-14,151.5 L14,151.5 L0,186 Z" fill="#1E2A17"/></g>
+</svg>
