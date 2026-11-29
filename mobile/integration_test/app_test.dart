@@ -14,8 +14,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:kinwii/core/utils/dates.dart';
 import 'package:kinwii/data/database.dart';
+import 'package:kinwii/data/plan_limits.dart';
 import 'package:kinwii/data/providers.dart';
 import 'package:kinwii/data/repositories/settings_repository.dart';
+import 'package:kinwii/features/settings/settings_screen.dart';
 import 'package:kinwii/features/tasks/task_widgets.dart';
 import 'package:kinwii/main.dart' as app;
 import 'package:kinwii/services/subscription_service.dart';
@@ -54,7 +56,7 @@ void main() {
     await tapOn(tester, find.text('Not now'));
 
     // Paywall: check RevenueCat loads the offering, then dismiss.
-    await waitFor(tester, find.text('Keep your momentum'));
+    await waitFor(tester, find.text('Turn every goal into real progress'));
     report['RevenueCat configured'] = '${await Purchases.isConfigured}';
     try {
       final offerings = await Purchases.getOfferings();
@@ -66,7 +68,7 @@ void main() {
       report['RevenueCat offering'] = 'error: $e';
     }
     report['Pro (entitlement)'] = '${container.read(isProProvider)}';
-    await tapOn(tester, find.text('Not now'));
+    await tapOn(tester, find.byIcon(Icons.close));
 
     // ---------- Today ----------
     await waitFor(tester, find.text('Focus'));
@@ -204,10 +206,38 @@ void main() {
     await tapOn(tester, find.byIcon(Icons.wb_sunny_outlined));
     await tapOn(tester, find.byIcon(Icons.settings_outlined));
     await waitFor(tester, find.text('Settings'));
+    expect(find.text('Turn every goal into real progress'), findsOneWidget); // Pro upsell card
+    await scrollTo(tester, find.text('Reflection style'),
+        scrollable: find.descendant(of: find.byType(SettingsScreen), matching: find.byType(Scrollable)).first);
+    await tapOn(tester, find.text('Reflection style'));
     await tapOn(tester, find.text('Write freely'));
     await settle(tester);
     expect((await settingsRepo.load()).reflectionMode, ReflectionMode.freeWrite);
     await tester.pageBack();
+    await settle(tester);
+
+    // ---------- Free plan: an 11th planning day opens the paywall ----------
+    final limits = container.read(planLimitsProvider);
+    for (var i = 60; (await limits.plannedDays()).length < PlanLimits.freePlanningDays; i++) {
+      await tasks.add(title: 'filler $i', date: Dates.addDaysKey(today, i)); // far ahead
+    }
+    await settle(tester);
+    await tapOn(tester, find.byIcon(Icons.view_week_outlined));
+    await tapOn(tester, find.byIcon(Icons.chevron_right).first); // next week
+    await settle(tester);
+    final newDay = Dates.addDaysKey(weekStart, 7 + 6); // next Sunday: not planned
+    expect(await container.read(planLimitsProvider).canPlan(newDay), isFalse);
+    await tapOn(tester, find.text(Dates.parse(newDay).day.toString()).last);
+    await scrollTo(tester, find.text('Add task'));
+    await tapOn(tester, find.text('Add task'));
+    await tester.enterText(find.widgetWithText(TextField, 'What needs doing?'), 'Over the limit');
+    await tapOn(tester, find.widgetWithText(ElevatedButton, 'Add'));
+    await waitFor(tester, find.text('Keep your momentum going'));
+    report['planning-day limit'] = 'paywall shown on day ${PlanLimits.freePlanningDays + 1}';
+    await tapOn(tester, find.byIcon(Icons.close));
+    await settle(tester);
+    expect((await tasks.day(newDay)).where((t) => t.title == 'Over the limit'), isEmpty);
+    Navigator.of(tester.element(find.text('New task'))).pop(); // close the task sheet
     await settle(tester);
 
     // ---------- Reminders scheduling ----------
@@ -284,8 +314,8 @@ Finder checkboxFor(String title) {
   return find.descendant(of: tile, matching: find.byType(AnimatedContainer)).first;
 }
 
-Future<void> scrollTo(WidgetTester t, Finder f) async {
+Future<void> scrollTo(WidgetTester t, Finder f, {Finder? scrollable}) async {
   if (f.evaluate().isNotEmpty) return;
-  await t.scrollUntilVisible(f, 300, scrollable: find.byType(Scrollable).first);
+  await t.scrollUntilVisible(f, 300, scrollable: scrollable ?? find.byType(Scrollable).first);
   await settle(t, 300);
 }

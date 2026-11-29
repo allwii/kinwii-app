@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kinwii/core/utils/dates.dart';
 import 'package:kinwii/data/backup_service.dart';
 import 'package:kinwii/data/database.dart';
+import 'package:kinwii/data/plan_limits.dart';
 import 'package:kinwii/data/repositories/goal_repository.dart';
 import 'package:kinwii/data/repositories/journal_repository.dart';
 import 'package:kinwii/data/repositories/settings_repository.dart';
@@ -157,6 +158,28 @@ void main() {
       await journal.markReflected('2026-11-25');
       await journal.markReflected('2026-12-01');
       expect(await journal.watchReflectedDays('2026-11-23').first, {'2026-11-23', '2026-11-25'});
+    });
+  });
+
+  group('Free plan limits', () {
+    test('a day counts once it has a task or a finished reflection', () async {
+      final limits = PlanLimits(db);
+      expect(await limits.plannedDays(), isEmpty);
+      await tasks.add(title: 'a', date: '2026-11-23');
+      await tasks.add(title: 'b', date: '2026-11-23'); // same day counts once
+      await tasks.add(title: 'later'); // no date: doesn't count
+      await journal.setIntention('2026-11-24', 'x'); // intention alone doesn't count
+      await journal.markReflected('2026-11-25');
+      expect(await limits.plannedDays(), {'2026-11-23', '2026-11-25'});
+    });
+
+    test('free users can plan 10 days, and keep using days already planned', () async {
+      final limits = PlanLimits(db);
+      for (var i = 0; i < PlanLimits.freePlanningDays; i++) {
+        await tasks.add(title: 't$i', date: Dates.addDaysKey('2026-11-01', i));
+      }
+      expect(await limits.canPlan('2026-11-01'), isTrue); // already planned
+      expect(await limits.canPlan('2026-11-30'), isFalse); // an 11th day
     });
   });
 

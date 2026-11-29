@@ -16,6 +16,7 @@ import '../../data/repositories/settings_repository.dart';
 import '../../data/repositories/task_repository.dart';
 import '../../services/analytics_service.dart';
 import '../journal/entry_widgets.dart';
+import '../paywall/pro_widgets.dart';
 import '../tasks/task_widgets.dart';
 
 /// The evening reflection: close the day → write → set up tomorrow.
@@ -53,8 +54,11 @@ class _ReflectionScreenState extends ConsumerState<ReflectionScreen> {
     _goals = ref.read(goalRepoProvider);
     Analytics.track('reflection_started');
     // A snackbar from the previous screen would cover this flow's bottom button.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).hideCurrentSnackBar();
+      // A reflection plans a day too: past the free days, it needs Pro.
+      if (!await ensureCanPlan(context, ref, widget.date) && mounted) context.pop();
     });
     _journal.day(widget.date).then((d) {
       if (!mounted) return;
@@ -633,6 +637,7 @@ class _TomorrowStep extends ConsumerWidget {
         initial: result.value,
         action: 'Add task');
     if (title == null || title.isEmpty) return;
+    if (!context.mounted || !await ensureCanPlan(context, ref, tomorrow)) return;
 
     final existing = await ref.read(taskRepoProvider).day(tomorrow);
     final focusCount =

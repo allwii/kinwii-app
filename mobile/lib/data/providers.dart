@@ -7,6 +7,7 @@ import '../services/notification_service.dart';
 import '../services/review_service.dart';
 import 'backup_service.dart';
 import 'database.dart';
+import 'plan_limits.dart';
 import 'repositories/goal_repository.dart';
 import 'repositories/journal_repository.dart';
 import 'repositories/settings_repository.dart';
@@ -30,6 +31,11 @@ final settingsRepoProvider =
 final backupServiceProvider =
     Provider((ref) => BackupService(ref.watch(databaseProvider)));
 final aiServiceProvider = Provider((ref) => AiService());
+final planLimitsProvider = Provider((ref) => PlanLimits(ref.watch(databaseProvider)));
+
+/// Days planned so far (counts toward the free plan's limit).
+final plannedDayCountProvider =
+    StreamProvider<int>((ref) => ref.watch(planLimitsProvider).watchPlannedDayCount());
 final lockServiceProvider = Provider((ref) => LockService());
 final reviewServiceProvider =
     Provider((ref) => ReviewService(ref.watch(settingsRepoProvider)));

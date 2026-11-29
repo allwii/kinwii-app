@@ -15,6 +15,7 @@ import '../../services/ai_service.dart';
 import '../../services/analytics_service.dart';
 import '../../services/subscription_service.dart';
 import '../journal/entry_widgets.dart';
+import '../paywall/pro_widgets.dart';
 import 'priority_sheet.dart';
 
 /// Sunday flow: look back → entries → write → plan next week.
@@ -571,6 +572,7 @@ class _PlanStep extends ConsumerWidget {
                         initial: result.value,
                         action: 'Add task');
                     if (title == null || title.isEmpty) return;
+                    if (!context.mounted || !await ensureCanPlan(context, ref, weekStart)) return;
                     final id = await ref.read(taskRepoProvider).add(title: title, date: weekStart);
                     await ref.read(journalRepoProvider).linkTask(e.id, id);
                     Analytics.track('improvement_to_task');

@@ -1,13 +1,14 @@
 import 'package:drift/drift.dart';
 
 import '../database.dart';
+import '../plan_limits.dart';
 
 class GoalRepository {
   GoalRepository(this._db);
   final AppDatabase _db;
 
   /// Free users get 1 active goal, Pro users up to 3.
-  static const maxActiveFree = 1;
+  static const maxActiveFree = PlanLimits.freeGoals;
   static const maxActivePro = 3;
 
   Stream<List<Goal>> watchActive() => (_db.select(_db.goals)

@@ -11,7 +11,10 @@ import '../../data/providers.dart';
 import '../../data/repositories/task_repository.dart';
 import '../../data/repositories/week_repository.dart';
 import '../../services/analytics_service.dart';
+import '../../data/plan_limits.dart';
+import '../../services/subscription_service.dart';
 import '../journal/entry_widgets.dart';
+import '../paywall/pro_widgets.dart';
 import '../tasks/task_widgets.dart';
 
 /// Today: one page per day — Plan, Do (tasks + capture), Reflect.
@@ -45,6 +48,7 @@ class TodayScreen extends ConsumerWidget {
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 120),
           children: [
             _Header(today: today, weekStart: weekStart, reflected: reflected),
+            const _FreePlanNote(),
             const SizedBox(height: 16),
             _WeekPriorities(weekStart: weekStart, priorities: priorities),
             if (isEvening && !reflectedToday) ...[
@@ -421,6 +425,51 @@ class _AddButton extends StatelessWidget {
       style: TextButton.styleFrom(
         foregroundColor: AppColors.kiwi600,
         padding: const EdgeInsets.symmetric(horizontal: 4),
+      ),
+    );
+  }
+}
+
+/// The free plan's planning days, once few are left: a quiet note, not a wall.
+class _FreePlanNote extends ConsumerWidget {
+  const _FreePlanNote();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(isProProvider)) return const SizedBox.shrink();
+    final planned = ref.watch(plannedDayCountProvider).valueOrNull ?? 0;
+    final left = PlanLimits.freePlanningDays - planned;
+    if (left > 3) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 14),
+      child: Material(
+        color: AppColors.kiwi50,
+        borderRadius: BorderRadius.circular(14),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: () => showPaywall(context, ref, 'today_note'),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
+            child: Row(
+              children: [
+                const ProBadge(),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    left <= 0
+                        ? 'You\'ve used your ${PlanLimits.freePlanningDays} free planning days.'
+                        : left == 1
+                            ? '1 free planning day left.'
+                            : '$left free planning days left.',
+                    style: const TextStyle(fontSize: 14, color: AppColors.kiwi700),
+                  ),
+                ),
+                const Text('See Pro', style: TextStyle(fontWeight: FontWeight.w600, color: AppColors.kiwi600)),
+                const Icon(Icons.chevron_right, size: 18, color: AppColors.kiwi600),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

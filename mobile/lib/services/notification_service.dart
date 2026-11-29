@@ -83,6 +83,15 @@ class NotificationService {
     return ios ?? android ?? false;
   }
 
+  /// Whether the OS lets Kinwii notify: true, false, or null if unknown.
+  Future<bool?> isPermitted() async {
+    final ios = _plugin.resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>();
+    if (ios != null) return (await ios.checkPermissions())?.isEnabled;
+    final android =
+        _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+    return android?.areNotificationsEnabled();
+  }
+
   /// Reschedule everything from settings.
   Future<void> apply(AppSettings s) async {
     await _plugin.cancelAll();

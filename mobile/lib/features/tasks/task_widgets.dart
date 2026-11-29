@@ -9,6 +9,7 @@ import '../../data/providers.dart';
 import '../../data/repositories/task_repository.dart';
 import '../../data/repositories/week_repository.dart';
 import '../../services/analytics_service.dart';
+import '../paywall/pro_widgets.dart';
 
 /// One task row: checkbox, title, priority tag, carry badge, actions menu.
 class TaskTile extends ConsumerWidget {
@@ -273,6 +274,8 @@ class _TaskSheetState extends ConsumerState<_TaskSheet> {
     final title = _title.text.trim();
     if (title.isEmpty) return;
     final repo = ref.read(taskRepoProvider);
+    final newDay = !_isEdit || _date != widget.task!.date;
+    if (newDay && !await ensureCanPlan(context, ref, _date)) return;
     if (_isEdit) {
       await repo.edit(widget.task!.id,
           title: title, notes: _notes.text, priorityId: _priorityId, isFocus: _focus);

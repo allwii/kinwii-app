@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/dates.dart';
@@ -10,24 +9,19 @@ import '../../data/providers.dart';
 import '../../data/repositories/goal_repository.dart';
 import '../../services/analytics_service.dart';
 import '../../services/subscription_service.dart';
+import '../paywall/pro_widgets.dart';
 
-/// Opens the new-goal sheet, or the paywall if the free limit is reached.
+/// Opens the new-goal sheet, or the paywall at the free plan's limit.
 Future<void> startNewGoal(BuildContext context, WidgetRef ref) async {
-  final count = await ref.read(goalRepoProvider).countActive();
   final isPro = ref.read(isProProvider);
-  final limit = isPro ? GoalRepository.maxActivePro : GoalRepository.maxActiveFree;
-  if (!context.mounted) return;
-  if (count >= limit) {
-    if (!isPro) {
-      Analytics.track('paywall_shown', {'trigger': 'goal_limit'});
-      context.push('/pro?trigger=goal_limit');
-    } else {
+  if (!await ensureCanAddGoal(context, ref)) {
+    if (isPro && context.mounted) {
       showSnack(context,
           'Focus on ${GoalRepository.maxActivePro} goals at a time. Complete or archive one first.');
     }
     return;
   }
-  await showGoalSheet(context);
+  if (context.mounted) await showGoalSheet(context);
 }
 
 Future<void> showGoalSheet(BuildContext context, {Goal? goal}) =>

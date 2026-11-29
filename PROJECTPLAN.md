@@ -241,18 +241,20 @@ ending in a pre-filled tomorrow, is the second aha.
 
 ## Monetization
 
-- **Free**: 1 active goal; the full loop (week, day, tasks, reflection, weekly review);
-  Journal with search; Face ID lock; export/import.
-- **Pro**: up to 3 active goals; weekly insights (most-carried tasks, repeated
-  mistakes); custom reflection prompts; AI weekly summary on supported phones. Only
-  list AI benefits on phones that support it.
-- Free-write sorting and priority suggestions stay free: they're part of the core
-  journaling loop and onboarding's aha step.
-- Store introductory free trial through RevenueCat; entitlements checked on the device.
-- Paywall is shown after onboarding's aha step and when a user tries to add a 2nd goal.
-  RevenueCat Experiments for paywall A/B tests.
-
----
+- **Free**: 1 active goal and 10 days of planning. A day counts once it has a
+  task dated on it or a finished reflection, so days off cost nothing. Everything
+  else (journal, search, weekly review, Face ID lock, export) is free.
+- **Pro** ($6.99/month, $49.99/year; no free trial): up to 3 goals, unlimited
+  planning days, weekly insights (most-carried tasks), custom reflection prompts,
+  and the AI weekly summary on supported phones.
+- The paywall appears after onboarding, when adding a 2nd goal, on an 11th
+  planning day, and from Pro-only features. It's always closable. Today shows a
+  quiet note when 3 or fewer free days are left.
+- Pro status is read on the device from the store (RevenueCat SDK with an
+  anonymous user id); nothing is stored on a server. Settings shows the plan,
+  trial and renewal date, like ScanMojo.
+- Open question: move paywalls to Superwall like ScanMojo/Receit. Kinwii's
+  Superwall project (app 61247) exists but is empty.
 
 ## Analytics (PostHog, anonymous, never includes user text)
 
