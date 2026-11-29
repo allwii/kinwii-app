@@ -27,11 +27,14 @@ platform :ios do
     sh("cd ../.. && flutter clean")
     sh("cd ../.. && flutter pub get")
 
-    api_url = options[:api_url] || "https://app.kinwii.com"
-    rc_key = options[:rc_key] || ENV["REVENUECAT_IOS_KEY"] || ""
-
-    dart_defines = "--dart-define=API_BASE_URL=#{api_url}"
-    dart_defines += " --dart-define=REVENUECAT_IOS_KEY=#{rc_key}" unless rc_key.empty?
+    # App keys: mobile/dart_defines.json (gitignored), or SUPERWALL_IOS_KEY /
+    # POSTHOG_KEY in the environment. The app has no backend.
+    dart_defines = ""
+    dart_defines += " --dart-define-from-file=dart_defines.json" if File.exist?("../../dart_defines.json")
+    %w[SUPERWALL_IOS_KEY POSTHOG_KEY].each do |name|
+      dart_defines += " --dart-define=#{name}=#{ENV[name]}" if ENV[name] && !ENV[name].empty?
+    end
+    UI.important("No Superwall key: paywalls won't show in this build") unless dart_defines.include?("dart_defines.json") || ENV["SUPERWALL_IOS_KEY"]
 
     sh("cd ../.. && flutter build ipa #{dart_defines} --export-options-plist=ios/ExportOptions.plist")
   end

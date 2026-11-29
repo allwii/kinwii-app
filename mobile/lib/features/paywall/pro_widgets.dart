@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../data/plan_limits.dart';
@@ -405,19 +404,20 @@ class _ProArtwork extends StatelessWidget {
 
 // --- Gates ---
 
-/// Opens the paywall and returns whether the user has Pro afterwards.
-Future<bool> showPaywall(BuildContext context, WidgetRef ref, String trigger) async {
-  await context.push('/pro?trigger=$trigger');
-  return ref.read(isProProvider);
-}
+const termsUrl = 'https://kinwii.com/terms';
+const privacyUrl = 'https://kinwii.com/privacy';
+
+/// Offers Pro at [placement] (a Superwall campaign decides the paywall).
+/// Returns whether the user has Pro afterwards.
+Future<bool> showPaywall(WidgetRef ref, ProPlacement placement) =>
+    ref.read(proStatusProvider.notifier).unlock(placement);
 
 /// Before planning [date] (adding a task, reflecting): free users get
 /// [PlanLimits.freePlanningDays] days. Returns whether to go ahead.
 Future<bool> ensureCanPlan(BuildContext context, WidgetRef ref, String? date) async {
   if (date == null || ref.read(isProProvider)) return true;
   if (await ref.read(planLimitsProvider).canPlan(date)) return true;
-  if (!context.mounted) return false;
-  return showPaywall(context, ref, 'planning_limit');
+  return showPaywall(ref, ProPlacement.planningLimit);
 }
 
 /// Before adding a goal: 1 on the free plan, [GoalRepository.maxActivePro] on Pro.
@@ -425,7 +425,6 @@ Future<bool> ensureCanAddGoal(BuildContext context, WidgetRef ref) async {
   final count = await ref.read(goalRepoProvider).countActive();
   final isPro = ref.read(isProProvider);
   if (count < (isPro ? GoalRepository.maxActivePro : PlanLimits.freeGoals)) return true;
-  if (!context.mounted) return false;
   if (isPro) return false;
-  return showPaywall(context, ref, 'goal_limit');
+  return showPaywall(ref, ProPlacement.goalLimit);
 }

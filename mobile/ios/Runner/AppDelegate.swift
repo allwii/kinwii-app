@@ -1,4 +1,6 @@
 import Flutter
+import StoreKit
+import SwiftUI
 import UIKit
 
 #if canImport(FoundationModels)
@@ -18,6 +20,9 @@ import FoundationModels
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "KinwiiAI") {
       KinwiiAIPlugin.register(with: registrar)
+    }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "KinwiiStore") {
+      KinwiiStorePlugin.register(with: registrar)
     }
   }
 }
@@ -162,3 +167,187 @@ enum KinwiiGenerator {
   }
 }
 #endif
+
+// MARK: - Store
+
+/// StoreKit, read directly (`kinwii/store` channel), as ScanMojo does. Superwall
+/// shows the paywalls and makes their purchases; this tells Settings which plan
+/// it is, shows Apple's own subscription sheet when Superwall can't show a
+/// paywall, and redeems offer codes.
+///
+/// Methods:
+/// - `currentEntitlement` → {productId, isTrial, expiresMs?, willRenew} or nil
+/// - `presentStore` {productIds} → true once a plan is active
+/// - `redeemCode`, `sync`
+/// Calls Dart's `entitlementsChanged` on renewals, refunds and purchases.
+class KinwiiStorePlugin: NSObject, FlutterPlugin {
+  private let channel: FlutterMethodChannel
+  private var updates: Task<Void, Never>?
+
+  init(channel: FlutterMethodChannel) {
+    self.channel = channel
+    super.init()
+    // Only observes: Superwall, or the store sheet below, finishes transactions.
+    updates = Task { [weak self] in
+      for await _ in StoreKit.Transaction.updates {
+        await MainActor.run { self?.channel.invokeMethod("entitlementsChanged", arguments: nil) }
+      }
+    }
+  }
+
+  static func register(with registrar: FlutterPluginRegistrar) {
+    let channel = FlutterMethodChannel(name: "kinwii/store", binaryMessenger: registrar.messenger())
+    registrar.addMethodCallDelegate(KinwiiStorePlugin(channel: channel), channel: channel)
+  }
+
+  func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+    switch call.method {
+    case "currentEntitlement":
+      Task {
+        let entitlement = await Self.currentEntitlement()
+        await MainActor.run { result(entitlement) }
+      }
+    case "presentStore":
+      let ids = (call.arguments as? [String: Any])?["productIds"] as? [String] ?? []
+      Task { @MainActor in
+        guard #available(iOS 17.0, *), let top = Self.topViewController() else {
+          result(FlutterError(code: "unavailable", message: "The App Store sheet needs iOS 17", details: nil))
+          return
+        }
+        var finished = false
+        let finish: () -> Void = {
+          guard !finished else { return }
+          finished = true
+          Task {
+            let active = await Self.currentEntitlement() != nil
+            await MainActor.run { result(active) }
+          }
+        }
+        let host = UIHostingController(rootView: KinwiiStoreSheet(productIds: ids, onDone: {
+          top.presentedViewController?.dismiss(animated: true) { finish() }
+        }))
+        host.presentationController?.delegate = SheetDismissal.shared
+        SheetDismissal.shared.onDismiss = finish
+        top.present(host, animated: true)
+      }
+    case "redeemCode":
+      Task { @MainActor in
+        guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene else {
+          result(nil)
+          return
+        }
+        try? await AppStore.presentOfferCodeRedeemSheet(in: scene)
+        result(nil)
+      }
+    case "sync":
+      Task {
+        try? await AppStore.sync()
+        await MainActor.run { result(nil) }
+      }
+    default:
+      result(FlutterMethodNotImplemented)
+    }
+  }
+
+  /// The active Pro subscription on this Apple Account, newest first.
+  static func currentEntitlement() async -> [String: Any]? {
+    var best: StoreKit.Transaction?
+    for await verification in StoreKit.Transaction.currentEntitlements {
+      guard case .verified(let transaction) = verification,
+            transaction.productID.hasPrefix("kinwii_pro"),
+            transaction.revocationDate == nil else { continue }
+      if best == nil || (transaction.expirationDate ?? .distantFuture) > (best!.expirationDate ?? .distantFuture) {
+        best = transaction
+      }
+    }
+    guard let transaction = best else { return nil }
+    var info: [String: Any] = [
+      "productId": transaction.productID,
+      "isTrial": isFreeTrial(transaction),
+      "willRenew": await willRenew(transaction),
+    ]
+    if let expires = transaction.expirationDate {
+      info["expiresMs"] = Int(expires.timeIntervalSince1970 * 1000)
+    }
+    return info
+  }
+
+  private static func isFreeTrial(_ transaction: StoreKit.Transaction) -> Bool {
+    if #available(iOS 17.2, *) {
+      return transaction.offer?.type == .introductory && transaction.offer?.paymentMode == .freeTrial
+    }
+    return transaction.offerType == .introductory
+  }
+
+  private static func willRenew(_ transaction: StoreKit.Transaction) async -> Bool {
+    guard let product = try? await Product.products(for: [transaction.productID]).first,
+          let statuses = try? await product.subscription?.status else { return true }
+    for status in statuses {
+      guard case .verified(let renewal) = status.renewalInfo,
+            case .verified(let current) = status.transaction,
+            current.originalID == transaction.originalID else { continue }
+      return renewal.willAutoRenew
+    }
+    return true
+  }
+
+  @MainActor
+  static func topViewController() -> UIViewController? {
+    let scene = UIApplication.shared.connectedScenes.first { $0.activationState == .foregroundActive } as? UIWindowScene
+    var top = scene?.windows.first { $0.isKeyWindow }?.rootViewController
+    while let presented = top?.presentedViewController { top = presented }
+    return top
+  }
+}
+
+/// Finishes the store request when the sheet is swiped away.
+final class SheetDismissal: NSObject, UIAdaptivePresentationControllerDelegate {
+  static let shared = SheetDismissal()
+  var onDismiss: (() -> Void)?
+  func presentationControllerDidDismiss(_ presentationController: UIPresentationController) {
+    onDismiss?()
+    onDismiss = nil
+  }
+}
+
+/// Apple's subscription sheet, for when Superwall can't show its paywall.
+@available(iOS 17.0, *)
+struct KinwiiStoreSheet: View {
+  let productIds: [String]
+  let onDone: () -> Void
+
+  var body: some View {
+    SubscriptionStoreView(productIDs: productIds) {
+      VStack(alignment: .leading, spacing: 8) {
+        Text("KINWII PRO")
+          .font(.caption.weight(.heavy))
+          .tracking(1.4)
+          .foregroundStyle(Color(red: 0.85, green: 0.98, blue: 0.62))
+        Text("Turn every goal into real progress")
+          .font(.title.bold())
+          .foregroundStyle(.white)
+        Text("More goals, unlimited planning days, and insights from your reflections.")
+          .foregroundStyle(.white.opacity(0.85))
+      }
+      .frame(maxWidth: .infinity, alignment: .leading)
+      .padding(24)
+      .background(
+        LinearGradient(colors: [Color(red: 0.31, green: 0.62, blue: 0.18), Color(red: 0.09, green: 0.26, blue: 0.18)],
+                       startPoint: .topLeading, endPoint: .bottomTrailing),
+        in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+      .padding(.horizontal)
+      .padding(.top, 28)
+    }
+    .subscriptionStoreControlStyle(.picker)
+    .storeButton(.visible, for: .restorePurchases)
+    .storeButton(.visible, for: .cancellation)
+    .subscriptionStorePolicyDestination(url: URL(string: "https://kinwii.com/terms")!, for: .termsOfService)
+    .subscriptionStorePolicyDestination(url: URL(string: "https://kinwii.com/privacy")!, for: .privacyPolicy)
+    .onInAppPurchaseCompletion { _, result in
+      if case .success(.success(.verified(let transaction))) = result {
+        await transaction.finish()
+        onDone()
+      }
+    }
+  }
+}

@@ -8,7 +8,7 @@ import '../../core/widgets/common.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/settings_repository.dart';
 import '../../services/analytics_service.dart';
-import '../paywall/paywall_screen.dart';
+import '../../services/subscription_service.dart';
 import '../settings/settings_screen.dart' show importBackup;
 
 class _Category {
@@ -98,6 +98,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     setState(() => _step = step);
     Analytics.track('onboarding_step_viewed', {'step': step.index, 'name': step.name});
     if (step == _Step.firstWeek && _priorities.isEmpty) _draftWeek();
+    if (step == _Step.paywall) _offerPro();
   }
 
   void _back() {
@@ -177,6 +178,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     _go(_Step.paywall);
   }
 
+  /// The Pro offer from the `onboarding_complete` placement, then into the app.
+  Future<void> _offerPro() async {
+    await ref.read(proStatusProvider.notifier).offerAfterOnboarding();
+    if (mounted) await _finish();
+  }
+
   Future<void> _finish() async {
     await ref.read(settingsRepoProvider).update(
         (s) => s.copyWith(onboardingComplete: true, reflectionMode: _mode));
@@ -186,9 +193,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    if (_step == _Step.paywall) {
-      return PaywallScreen(trigger: 'onboarding', onDone: _finish);
-    }
 
     final showProgress = _step.index >= 1 && _step.index <= 4;
     return PopScope(
@@ -254,7 +258,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         _Step.reflect => _reflectStep(),
         _Step.firstWeek => _firstWeekStep(),
         _Step.reminders => _remindersStep(),
-        _Step.paywall => const SizedBox.shrink(),
+        _Step.paywall => const Center(child: CircularProgressIndicator()),
       };
 
   Widget _title(String title, [String? subtitle]) => Column(

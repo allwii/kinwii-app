@@ -21,7 +21,7 @@ import 'package:kinwii/features/settings/settings_screen.dart';
 import 'package:kinwii/features/tasks/task_widgets.dart';
 import 'package:kinwii/main.dart' as app;
 import 'package:kinwii/services/subscription_service.dart';
-import 'package:purchases_flutter/purchases_flutter.dart';
+import 'package:superwallkit_flutter/superwallkit_flutter.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -55,20 +55,13 @@ void main() {
     await waitFor(tester, find.text('When should we nudge you?'), timeout: 10);
     await tapOn(tester, find.text('Not now'));
 
-    // Paywall: check RevenueCat loads the offering, then dismiss.
-    await waitFor(tester, find.text('Turn every goal into real progress'));
-    report['RevenueCat configured'] = '${await Purchases.isConfigured}';
-    try {
-      final offerings = await Purchases.getOfferings();
-      final current = offerings.current;
-      report['RevenueCat offering'] = current == null
-          ? 'none (no current offering returned)'
-          : '${current.identifier}: ${current.availablePackages.map((p) => '${p.packageType.name}=${p.storeProduct.priceString}').join(', ')}';
-    } catch (e) {
-      report['RevenueCat offering'] = 'error: $e';
-    }
+    // Paywall: Superwall's onboarding_complete placement. It's a web view the
+    // test can't tap, so it checks it's showing and closes it through the SDK.
+    report['Superwall configured'] = '${ProAccess.usesSuperwall}';
+    final onboardingPaywall = await waitForPaywall(tester);
+    report['onboarding paywall'] = onboardingPaywall ? 'shown' : 'not shown';
+    if (onboardingPaywall) await Superwall.shared.dismiss();
     report['Pro (entitlement)'] = '${container.read(isProProvider)}';
-    await tapOn(tester, find.byIcon(Icons.close));
 
     // ---------- Today ----------
     await waitFor(tester, find.text('Focus'));
@@ -232,10 +225,12 @@ void main() {
     await tapOn(tester, find.text('Add task'));
     await tester.enterText(find.widgetWithText(TextField, 'What needs doing?'), 'Over the limit');
     await tapOn(tester, find.widgetWithText(ElevatedButton, 'Add'));
-    await waitFor(tester, find.text('Keep your momentum going'));
-    report['planning-day limit'] = 'paywall shown on day ${PlanLimits.freePlanningDays + 1}';
-    await tapOn(tester, find.byIcon(Icons.close));
-    await settle(tester);
+    final limitPaywall = await waitForPaywall(tester);
+    report['planning-day limit'] =
+        limitPaywall ? 'paywall shown on day ${PlanLimits.freePlanningDays + 1}' : 'no paywall shown';
+    expect(limitPaywall, isTrue);
+    await Superwall.shared.dismiss();
+    await settle(tester, 1500);
     expect((await tasks.day(newDay)).where((t) => t.title == 'Over the limit'), isEmpty);
     Navigator.of(tester.element(find.text('New task'))).pop(); // close the task sheet
     await settle(tester);
@@ -318,4 +313,15 @@ Future<void> scrollTo(WidgetTester t, Finder f, {Finder? scrollable}) async {
   if (f.evaluate().isNotEmpty) return;
   await t.scrollUntilVisible(f, 300, scrollable: scrollable ?? find.byType(Scrollable).first);
   await settle(t, 300);
+}
+
+/// Whether a Superwall paywall is on screen (it's native, outside Flutter's
+/// tree, so this asks the SDK).
+Future<bool> waitForPaywall(WidgetTester t, {int timeout = 25}) async {
+  final end = DateTime.now().add(Duration(seconds: timeout));
+  while (DateTime.now().isBefore(end)) {
+    await t.pump(const Duration(milliseconds: 250));
+    if (await Superwall.shared.getIsPaywallPresented()) return true;
+  }
+  return false;
 }

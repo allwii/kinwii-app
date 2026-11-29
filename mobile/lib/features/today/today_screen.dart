@@ -447,7 +447,7 @@ class _FreePlanNote extends ConsumerWidget {
         borderRadius: BorderRadius.circular(14),
         child: InkWell(
           borderRadius: BorderRadius.circular(14),
-          onTap: () => showPaywall(context, ref, 'today_note'),
+          onTap: () => showPaywall(ref, ProPlacement.todayNote),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
             child: Row(

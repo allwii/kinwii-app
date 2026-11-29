@@ -48,7 +48,8 @@ Flutter app
  │                              → falls back to templates when unavailable
  ├─ flutter_local_notifications  morning / evening / Sunday reminders
  ├─ local_auth ................ optional Face ID / biometric lock
- ├─ RevenueCat SDK ............ entitlements checked on the device, store intro free trial
+ ├─ Superwall SDK ............. paywalls (code in superwall/), placements, purchases
+ ├─ StoreKit (kinwii/store) ... plan, trial and renewal for Settings; Apple's sheet as fallback
  └─ PostHog ................... anonymous product analytics (opt-out in settings)
 ```
 
@@ -250,11 +251,13 @@ ending in a pre-filled tomorrow, is the second aha.
 - The paywall appears after onboarding, when adding a 2nd goal, on an 11th
   planning day, and from Pro-only features. It's always closable. Today shows a
   quiet note when 3 or fewer free days are left.
-- Pro status is read on the device from the store (RevenueCat SDK with an
-  anonymous user id); nothing is stored on a server. Settings shows the plan,
-  trial and renewal date, like ScanMojo.
-- Open question: move paywalls to Superwall like ScanMojo/Receit. Kinwii's
-  Superwall project (app 61247) exists but is empty.
+- Paywalls run on Superwall, like ScanMojo: the Kinwii Pro paywall is code in
+  `superwall/paywalls/kinwii-pro` (its headline follows the placement), and the
+  **Kinwii Pro** campaign (121748) shows it on `onboarding_complete`,
+  `goal_limit`, `planning_limit`, `settings_upgrade`, `custom_prompts`,
+  `weekly_insights` and `today_note`. Apple's server notifications go to
+  Superwall. Pro status is Superwall's status or StoreKit's entitlement, read
+  on the device; nothing is stored on a server.
 
 ## Analytics (PostHog, anonymous, never includes user text)
 
@@ -287,7 +290,7 @@ Feature flags for onboarding copy and flow-length tests.
 
 Status (branch `on-device-journal`): steps 1–10 and the code part of step 11 are
 built. Still to do: Android on-device AI; privacy policy and App Store privacy labels;
-real RevenueCat / PostHog keys.
+a PostHog key; Superwall for Android (no Android app or key yet).
 
 1. **Foundation**: branch; Drift schema + FTS; repositories; settings store; remove auth,
    `ApiService`, the cache service, and the Coach / Mission / Analytics screens. Switch to 4 tabs.
@@ -298,7 +301,7 @@ real RevenueCat / PostHog keys.
 6. **Journal** tab: timeline, search, filters; lessons on the goal page.
 7. **Onboarding** (new flow) + reminders moved out of `main.dart` into onboarding.
 8. **On-device AI**: `AiService` + templates fallback; the four AI jobs.
-9. **Monetization & analytics**: RevenueCat entitlements, paywall placement, PostHog events.
+9. **Monetization & analytics**: Superwall paywall and placements, StoreKit entitlement reads, PostHog events.
 10. **Privacy & backup**: Face ID lock, export/import, backup-included DB location.
 11. **Cleanup**: delete `backend/`; rewrite CLAUDE.md; update privacy policy and App Store
     privacy labels ("data not collected"; analytics declared as anonymous usage data).

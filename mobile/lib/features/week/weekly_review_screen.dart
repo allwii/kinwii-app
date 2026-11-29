@@ -198,7 +198,7 @@ class _LookBackStep extends ConsumerWidget {
           const SizedBox(height: 24),
           KinwiiCard(
             color: AppColors.surfaceAlt,
-            onTap: () => context.push('/pro?trigger=weekly_insights'),
+            onTap: () => showPaywall(ref, ProPlacement.weeklyInsights),
             child: Text(
               '${carried.length} task${carried.length == 1 ? '' : 's'} kept getting pushed. See which with Pro insights.',
               style: const TextStyle(color: AppColors.contentSecondary),

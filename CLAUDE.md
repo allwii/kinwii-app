@@ -49,7 +49,12 @@ Product plan: see PROJECTPLAN.md.
 
 ## Other services
 - Reminders: flutter_local_notifications. Ask for permission only when the user turns reminders on.
-- Subscriptions: RevenueCat, entitlements checked on the device.
+- Subscriptions: Superwall. Paywalls are code in `superwall/` (Superwall
+  framework), shown by placements registered in `lib/services/subscription_service.dart`
+  (`ProAccess.unlock`). Pro status = Superwall's status OR StoreKit's
+  current entitlement (read via the `kinwii/store` channel). When Superwall
+  can't show a paywall, Apple's own subscription sheet is the fallback: a
+  skipped paywall never grants Pro. No RevenueCat, no server.
 - Analytics: PostHog, anonymous events only, never user-written text.
 
 ---

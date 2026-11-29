@@ -12,7 +12,6 @@ import 'features/journal/journal_day_screen.dart';
 import 'features/journal/journal_screen.dart';
 import 'features/lock/lock_gate.dart';
 import 'features/onboarding/onboarding_screen.dart';
-import 'features/paywall/paywall_screen.dart';
 import 'features/reflect/reflection_screen.dart';
 import 'features/settings/settings_screen.dart';
 import 'features/shell/app_shell.dart';
@@ -20,6 +19,7 @@ import 'features/today/today_screen.dart';
 import 'features/week/week_screen.dart';
 import 'features/week/weekly_review_screen.dart';
 import 'services/notification_service.dart';
+import 'services/subscription_service.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>();
 
@@ -38,13 +38,6 @@ GoRouter _buildRouter() => GoRouter(
       },
       routes: [
         GoRoute(path: '/onboarding', builder: (_, __) => const OnboardingScreen()),
-        GoRoute(
-          path: '/pro',
-          pageBuilder: (_, state) => MaterialPage(
-            fullscreenDialog: true,
-            child: PaywallScreen(trigger: state.uri.queryParameters['trigger'] ?? 'settings'),
-          ),
-        ),
         GoRoute(
           path: '/reflect',
           pageBuilder: (_, state) => MaterialPage(
@@ -130,6 +123,21 @@ class _KinwiiAppState extends ConsumerState<KinwiiApp> with WidgetsBindingObserv
       }
     };
     WidgetsBinding.instance.addPostFrameCallback((_) => NotificationService.flushPending());
+
+    // What campaigns and the paywall can target: counts and flags only.
+    final pro = ref.read(proStatusProvider.notifier);
+    ref.listenManual(aiAvailableProvider, (_, next) {
+      final ai = next.valueOrNull;
+      if (ai != null) pro.describe({'ai_available': ai});
+    }, fireImmediately: true);
+    ref.listenManual(plannedDayCountProvider, (_, next) {
+      final days = next.valueOrNull;
+      if (days != null) pro.describe({'planned_days': days});
+    }, fireImmediately: true);
+    ref.listenManual(activeGoalsProvider, (_, next) {
+      final goals = next.valueOrNull;
+      if (goals != null) pro.describe({'active_goals': goals.length});
+    }, fireImmediately: true);
   }
 
   @override

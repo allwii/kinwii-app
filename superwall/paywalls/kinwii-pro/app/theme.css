@@ -1,0 +1,545 @@
+@import "@/design/tokens.css";
+@import "@/design/base.css";
+
+/*
+ * Kinwii Pro. A forest-green hero with today's page floating in it, the
+ * benefits, and the two plans side by side, pinned with the button.
+ * Motion is transform and opacity only.
+ */
+:root {
+  --sw-background: #ffffff;
+  --sw-page-inset-bottom: 0px;
+
+  --kiwi: #4e9f2d;
+  --kiwi-deep: #2f7a3a;
+  --forest: #17432f;
+  --forest-ink: #0f2e21;
+  --lime: #d9f99d;
+  --mint: #eef8e6;
+  --ink: #1a1a1a;
+  --ink-2: #5b6470;
+  --ink-3: #8a929c;
+  --line: #e6e9e4;
+}
+
+.shell {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+.page {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 auto;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: calc(var(--sw-safe-area-inset-top, 0px) + 4px) var(--space-5) 22px;
+  background:
+    radial-gradient(120% 80% at 85% 0%, rgba(217, 249, 157, 0.18) 0%, transparent 55%),
+    linear-gradient(165deg, var(--kiwi) 0%, var(--kiwi-deep) 38%, var(--forest) 100%);
+  color: #fff;
+  border-bottom-left-radius: 28px;
+  border-bottom-right-radius: 28px;
+}
+
+/* Two faint rings in the corner, as on the app's Pro card. */
+.hero-glow {
+  position: absolute;
+  top: -120px;
+  right: -110px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 56px rgba(255, 255, 255, 0.025), 0 0 0 57px rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.hero-bar {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  min-height: 48px;
+  align-items: center;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-right: -4px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 200ms var(--ease-out);
+}
+
+.close:active {
+  transform: scale(0.92);
+  transition-duration: var(--duration-press);
+}
+
+/* The illustration: today's page over the goal card. */
+.art {
+  position: relative;
+  height: 118px;
+  margin: 0 auto 12px;
+  width: min(100%, 300px);
+  transform: scale(0.86);
+  transform-origin: top center;
+}
+
+.art-goal {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 12px;
+  font-weight: 600;
+  transform: rotate(-6deg);
+}
+
+.art-flag {
+  width: 10px;
+  height: 12px;
+  border-left: 2px solid var(--lime);
+  background: linear-gradient(var(--lime), var(--lime)) 2px 0 / 8px 7px no-repeat;
+}
+
+.art-card {
+  position: absolute;
+  right: 6px;
+  top: 24px;
+  width: 190px;
+  padding: 14px 14px 12px;
+  border-radius: 18px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 18px 40px rgba(6, 30, 18, 0.35), 0 2px 6px rgba(6, 30, 18, 0.18);
+  transform: rotate(3deg);
+}
+
+.art-title {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.art-card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 7px;
+}
+
+.art-card li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.art-card li[data-done] span:last-child {
+  color: var(--ink-3);
+  text-decoration: line-through;
+}
+
+.art-box {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  border: 1.6px solid var(--kiwi);
+  color: #fff;
+}
+
+.art-box svg {
+  width: 10px;
+  height: 10px;
+}
+
+li[data-done] .art-box {
+  background: var(--kiwi);
+}
+
+.art-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--mint);
+  color: var(--kiwi-deep);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.art-pill svg {
+  width: 11px;
+  height: 11px;
+}
+
+.art-spark {
+  position: absolute;
+  right: -2px;
+  top: 8px;
+  color: var(--lime);
+  filter: drop-shadow(0 0 8px rgba(217, 249, 157, 0.7));
+}
+
+.hero-text {
+  position: relative;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--lime);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  color: #fff;
+  font-size: clamp(1.65rem, 7vw, 2rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.subtitle {
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* Entrance, once, when the paywall opens (never on the hidden preload). */
+.art-card,
+.art-goal,
+.hero-text {
+  opacity: 0;
+}
+
+.page[data-open] .art-goal {
+  animation: rise-goal 420ms var(--ease-out) 40ms both;
+}
+
+.page[data-open] .art-card {
+  animation: rise-card 460ms var(--ease-out) 110ms both;
+}
+
+.page[data-open] .hero-text {
+  animation: fade-up 380ms var(--ease-out) 60ms both;
+}
+
+@keyframes rise-goal {
+  from { opacity: 0; transform: translateY(14px) rotate(-6deg); }
+  to { opacity: 1; transform: translateY(0) rotate(-6deg); }
+}
+
+@keyframes rise-card {
+  from { opacity: 0; transform: translateY(18px) rotate(3deg) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) rotate(3deg) scale(1); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page[data-open] .art-goal,
+  .page[data-open] .art-card,
+  .page[data-open] .hero-text {
+    animation-duration: 1ms;
+  }
+}
+
+/* ---------- Benefits: a compact grid, so it shows above the pinned plans ---------- */
+
+.benefits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 12px;
+  margin: 0;
+  padding: 16px var(--space-5) 0;
+  list-style: none;
+}
+
+.benefits li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+/* An odd last benefit spans both columns. */
+.benefits li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.benefit-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--mint);
+  color: var(--kiwi-deep);
+}
+
+.benefit-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.benefit-text {
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* ---------- Plans + button, pinned ---------- */
+
+.actions {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  /* The framework already pads for the home indicator: no second inset here. */
+  padding: 14px var(--space-5) 4px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0, #fff 18px);
+}
+
+.plans {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding-top: 10px;
+}
+
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 104px;
+  padding: 14px 14px 12px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 200ms var(--ease-out);
+}
+
+.plan:active {
+  transform: scale(0.97);
+  transition-duration: var(--duration-press);
+}
+
+/* Selection: a second layer fades in; the border itself never animates. */
+.plan-ring {
+  position: absolute;
+  inset: -1px;
+  border: 2px solid var(--kiwi-deep);
+  border-radius: 18px;
+  background: rgba(78, 159, 45, 0.05);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+
+.plan[data-selected] .plan-ring {
+  opacity: 1;
+}
+
+.plan-badge {
+  position: absolute;
+  top: -10px;
+  left: 12px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--forest);
+  color: var(--lime);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.plan-head {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.plan-name {
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.plan-check {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  color: transparent;
+  transition: transform 200ms var(--ease-out);
+}
+
+.plan[data-selected] .plan-check {
+  border-color: var(--kiwi-deep);
+  background: var(--kiwi-deep);
+  color: #fff;
+  transform: scale(1.04);
+}
+
+.plan[data-selected] .plan-name {
+  color: var(--ink);
+}
+
+.plan-price {
+  margin-top: 8px;
+  color: var(--ink);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.plan-caption {
+  margin-top: 2px;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.notice {
+  margin: 12px 0 0;
+  color: #b45309;
+  font-size: 13.5px;
+  text-align: center;
+}
+
+.cta {
+  display: flex;
+  width: 100%;
+  min-height: 56px;
+  margin-top: 14px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #357f3c 0%, var(--forest) 100%);
+  box-shadow: 0 10px 22px rgba(23, 67, 47, 0.28);
+  color: #fff;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: transform 200ms var(--ease-out);
+}
+
+.cta:active {
+  transform: scale(0.97);
+  transition-duration: var(--duration-press);
+}
+
+.trust {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+  color: var(--kiwi-deep);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.fine {
+  margin-top: 6px;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 4px;
+  color: var(--ink-3);
+}
+
+.links button {
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 200ms var(--ease-out);
+}
+
+.links button:active {
+  transform: scale(0.95);
+  transition-duration: var(--duration-press);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .links button:hover,
+  .close:hover {
+    opacity: 0.8;
+  }
+}
+
+/* Short phones (iPhone SE): a smaller illustration keeps the plans in view. */
+@media (max-height: 700px) {
+  .art {
+    display: none;
+  }
+  .benefits {
+    gap: 6px 12px;
+    padding-top: 12px;
+  }
+}

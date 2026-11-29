@@ -17,7 +17,7 @@ There's no server and no account. Everything lives on the phone.
 | Storage | Drift (SQLite) on the device |
 | AI | On-device only: Apple Foundation Models (iOS 26+, Apple Intelligence devices), with a template fallback everywhere else |
 | Reminders | flutter_local_notifications |
-| Subscriptions | RevenueCat (entitlements checked on the device) |
+| Subscriptions | Superwall (paywalls as code in `superwall/`, placements, purchases) + StoreKit read on the device |
 | Analytics | PostHog (anonymous; never user text; opt-out in Settings) |
 | Lock | local_auth (Face ID / fingerprint / passcode) |
 
@@ -36,7 +36,7 @@ mobile/
 │   │   └── providers.dart         # Riverpod providers
 │   ├── services/                  # AI, notifications, subscription, analytics, lock, review
 │   └── features/                  # today, week, goals, journal, reflect, onboarding, settings, paywall
-├── ios/Runner/AppDelegate.swift   # on-device AI bridge (`kinwii/ai` channel)
+├── ios/Runner/AppDelegate.swift   # on-device AI (`kinwii/ai`) and StoreKit (`kinwii/store`) bridges
 └── test/                          # repository, backup and AI-fallback tests
 ```
 
@@ -52,12 +52,31 @@ Optional `--dart-define`s:
 
 | Define | Purpose |
 |---|---|
-| `REVENUECAT_IOS_KEY`, `REVENUECAT_ANDROID_KEY` | Enable purchases |
+| `SUPERWALL_IOS_KEY` (`SUPERWALL_ANDROID_KEY`) | Superwall public key; enables paywalls and purchases |
 | `POSTHOG_KEY` (+ `POSTHOG_HOST`) | Enable analytics |
 | `KINWII_PRO=true` | Treat the user as Pro (testing) |
 | `KINWII_DEMO=true` | Debug builds only: fill an empty database with a demo week and skip onboarding |
 
 Open a specific screen on launch with `--route`, e.g. `flutter run --route /week/review`.
+
+Keys live in `mobile/dart_defines.json` (gitignored):
+`flutter run --dart-define-from-file=dart_defines.json`. Fastlane's build lanes
+pass it too.
+
+## Paywalls
+
+Paywalls are React surfaces in `superwall/`, shipped through Superwall without
+an app release. The app registers placements (`onboarding_complete`,
+`goal_limit`, `planning_limit`, `settings_upgrade`, `custom_prompts`,
+`weekly_insights`, `today_note`); the **Kinwii Pro** campaign decides which
+paywall each shows.
+
+```bash
+cd superwall
+npm install
+npm run dev     # studio: preview with real prices
+npm run ship    # push and promote to production
+```
 
 ## Develop
 

@@ -17,7 +17,6 @@ import '../../data/providers.dart';
 import '../../data/repositories/settings_repository.dart';
 import '../../services/analytics_service.dart';
 import '../../services/subscription_service.dart';
-import '../paywall/paywall_screen.dart' show privacyUrl, termsUrl;
 import '../paywall/pro_widgets.dart';
 
 const _appStoreUrl = 'https://apps.apple.com/us/app/kinwii-focus-goal-planner/id6762843003';
@@ -121,7 +120,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
                 if (pro.isPro)
                   ProMemberCard(status: pro)
                 else ...[
-                  ProUpsellCard(onTap: () => showPaywall(context, ref, 'settings')),
+                  ProUpsellCard(onTap: () => showPaywall(ref, ProPlacement.settingsUpgrade)),
                   const SizedBox(height: 10),
                   _purchaseLinks(),
                 ],
@@ -187,7 +186,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
                       tint: const Color(0xFF8B5CF6),
                       title: 'Reflection prompts',
                       badge: pro.isPro ? null : const ProBadge(),
-                      onTap: () => pro.isPro ? _editPrompts(s) : showPaywall(context, ref, 'custom_prompts'),
+                      onTap: () => pro.isPro ? _editPrompts(s) : showPaywall(ref, ProPlacement.customPrompts),
                     ),
                   ],
                 ),

@@ -21,7 +21,7 @@ Future<void> main() async {
   await notifications.init();
   if (settings.remindersConfigured) await notifications.apply(settings);
 
-  await ProAccess.configure();
+  ProAccess.configure();
   await Analytics.init(enabled: settings.analyticsEnabled);
 
   runApp(ProviderScope(
