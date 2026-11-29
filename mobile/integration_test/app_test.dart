@@ -36,6 +36,12 @@ void main() {
     // ---------- Onboarding ----------
     await waitFor(tester, find.text('Get started'));
     await tapOn(tester, find.text('Get started'));
+    // Pain: pick two struggles; the mirror screen answers them.
+    await tapOn(tester, find.text('Busy, but not getting anywhere'));
+    await tapOn(tester, find.text('I keep repeating the same mistakes'));
+    await tapOn(tester, find.text('Continue'));
+    await waitFor(tester, find.text('You\'re not lazy. You\'re missing a loop.'));
+    await tapOn(tester, find.text('Build my plan'));
     await tapOn(tester, find.text('Build a business'));
     await tapOn(tester, find.text('Get my first 10 paying customers'));
     await tapOn(tester, find.text('Continue'));
@@ -49,7 +55,17 @@ void main() {
     report['on-device AI available'] =
         '${await container.read(aiServiceProvider).isAvailable()}';
     await tapOn(tester, find.text('Commit to this week'));
-    await waitFor(tester, find.text('Your week is set'));
+    // Climax: the plan assembles from the goal down to tonight.
+    await waitFor(tester, find.text('Your plan is ready'));
+    await waitFor(tester, find.text('Get my first 10 paying customers'));
+    await settle(tester, 2000); // let the reveal finish
+    await tapOn(tester, find.text('Continue'));
+    // Benefits: one per struggle picked.
+    await waitFor(tester, find.text('What changes for you'));
+    expect(find.text('Three focus tasks a day'), findsOneWidget);
+    expect(find.text('Mistakes become improvements'), findsOneWidget);
+    expect(find.text('A journal you can use'), findsNothing);
+    await tapOn(tester, find.text('Continue'));
 
     // Reminders: skip (the OS permission dialog can't be driven from Flutter).
     await waitFor(tester, find.text('When should we nudge you?'), timeout: 10);
@@ -311,7 +327,13 @@ Finder checkboxFor(String title) {
 
 Future<void> scrollTo(WidgetTester t, Finder f, {Finder? scrollable}) async {
   if (f.evaluate().isNotEmpty) return;
-  await t.scrollUntilVisible(f, 300, scrollable: scrollable ?? find.byType(Scrollable).first);
+  // From the top, so it's found whether it's above or below (Today moves
+  // the reflect card to the top in the evening).
+  final list = scrollable ?? find.byType(Scrollable).first;
+  await t.fling(list, const Offset(0, 4000), 4000);
+  await settle(t, 600);
+  if (f.evaluate().isNotEmpty) return;
+  await t.scrollUntilVisible(f, 300, scrollable: list);
   await settle(t, 300);
 }
 
