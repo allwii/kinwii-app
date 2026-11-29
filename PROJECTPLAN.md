@@ -221,19 +221,25 @@ index is needed; add FTS5 if it ever gets slow.
 
 ## Onboarding
 
-Target: under 90 seconds. Progress bar on steps 1–4. Every step after the first can be
-skipped and has a smart default. There's no sign-up, and no permission prompt before the reminder step.
+Target: under 2 minutes. The flow follows **pain → climax → benefits**: name the
+problem, deliver a personal result, then show how Kinwii fixes what they named.
+Progress bar from the first question to the first week. No sign-up, and no
+permission prompt before the reminder step.
 
 | # | Screen | Purpose |
 |---|---|---|
-| 0 | **Welcome**: "Plan your week. Focus your day. Learn from every day." + Start. Small "Restore from backup" link. | Lead with the benefit |
-| 1 | **What are you working toward?** Build a business · Master a skill · Get fit · Grow my career · Money · Something else | Light personalization |
-| 2 | **Name your goal**: suggestions for the chosen category; target date defaults to 12 weeks | Smart defaults |
-| 3 | **Why it matters** (optional) | Motivation |
-| 4 | **How do you like to reflect?** Answer prompts (default) / Write freely | Sets reflection mode |
-| 5 | **Aha: "Your first week"**: 1–3 priorities (AI or template), editable, plus today's first focus task → **Commit to this week**, with a short celebration | Personalized result, creates real data |
-| 6 | **Reminders**: "When should we remind you to plan, and to reflect?" 8:00 / 21:00 defaults → OS permission only after tapping Enable | Permission asked in context |
-| 7 | **Paywall**: "Keep your momentum", with the trial offer; dismissible | Shown after the aha step |
+| 0 | **Welcome**: "Working on something hard?" + Get started. Small "Restore from a backup" link. | Hook |
+| 1 | **What's been getting in the way?** (multi-select): busy but not getting anywhere · goals fade · plans fall apart midweek · repeating mistakes · journal is a wall of text · no idea where to start | Pain: the user names it |
+| 2 | **Mirror**: "You're not lazy. You're missing a loop." + Plan → Do → Reflect → Improve → **Build my plan** | Reframe the pain; introduce the loop |
+| 3 | **What are you working toward?** Build a business · Master a skill · Get fit · Grow my career · Money · Something else | Light personalization |
+| 4 | **Name your goal**: suggestions for the chosen category; target date defaults to 12 weeks | Smart defaults |
+| 5 | **Why it matters** (optional) | Motivation |
+| 6 | **How do you like to reflect?** Answer prompts (default) / Write freely | Sets reflection mode |
+| 7 | **Your first week**: 1–3 priorities (AI or template), editable, plus today's first focus task → **Commit to this week** | Personalized result, creates real data |
+| 8 | **Climax: "Your plan is ready"**: goal → this week → today's focus → tonight's reflection, revealed one by one | The aha moment |
+| 9 | **Benefits: "What changes for you"**: each struggle from step 1, crossed out, with what Kinwii does about it | Benefits tied to their own pain |
+| 10 | **Reminders**: plan and reflect times, 8:00 / 21:00 defaults → OS permission only after tapping the button | Permission asked in context |
+| 11 | **Paywall** (`onboarding_complete`); closable | After the aha and benefits |
 
 The user lands on Today with their first focus task. Tonight's first reflection,
 ending in a pre-filled tomorrow, is the second aha.
@@ -264,6 +270,7 @@ ending in a pre-filled tomorrow, is the second aha.
 Events:
 - `onboarding_step_viewed` / `onboarding_step_completed` {step}
 - `onboarding_skipped` {step}
+- `onboarding_struggles` {struggles, count}
 - `aha_committed`
 - `notif_permission_result`
 - `paywall_shown` / `trial_started`
