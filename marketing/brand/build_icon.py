@@ -1,21 +1,18 @@
-"""Kinwii's app icon: a bold white K on kiwi green. Its stem is a notepad
-with three ticks (today's focus, done), its upper arm a pencil whose tip
-rests on the pad, and its leg ends at a crescent moon (the evening
-reflection): plan, do, reflect. In the style of Apple's own icons: a single glyph made of
-tools on a bright gradient.
+"""Kinwii's app icon: a plump crescent moon holding today's three ticks, and a
+pencil resting in its curve. Plan, do, reflect, in soft cartoon shapes on a
+quiet night green.
 
     python3 marketing/brand/build_icon.py [--no-install]
 
 Writes two things:
 
-1. AppIcon.icon, the Icon Composer file iOS 26 uses for Liquid Glass. Each
-   stroke is its own flat white layer, so the system stacks them as glass;
-   the ticks are a flat green layer on the pad.
-   The background is the icon's fill, not an image, so iOS can draw the
-   default, dark, clear and tinted looks. Groups, top to bottom: pencil,
-   leg, moon, notepad (ticks over the glass pad).
+1. AppIcon.icon, the Icon Composer file iOS 26 uses for Liquid Glass. The
+   moon, the ticks and the pencil (tip and body) are flat layers that iOS
+   renders as glass, in groups (top to bottom): pencil, ticks, moon. The
+   background is the icon's fill, not an image, so iOS can draw the default,
+   dark, clear and tinted looks.
 2. Flat 1024 PNGs for older iOS and Android (icon-<look>.svg/.png), with the
-   soft shadow and glow drawn in, as Liquid Glass isn't there to add them.
+   glass approximated (gradients, a soft sheen and shadow).
 
 Then (unless --no-install) copies both into the app: AppIcon.icon to
 mobile/ios/Runner/ and the PNGs to mobile/assets/icon/. Run
@@ -33,74 +30,36 @@ from pathlib import Path
 HERE = Path(__file__).parent
 MOBILE = HERE.parent.parent / "mobile"
 
-W = 104            # stroke width
-SCALE = 1.1        # the whole K, about the centre
-OFFSET = (-26, -24)  # nudge so the K and moon together sit centred
-GAP = 20           # the cuts that mark the pencil's tip and band
-TOP, BOTTOM = 262, 762
-STEM_X = 360       # centre of the stem's right-hand stroke width
-PAD_W, PAD_R = 156, 40   # the notepad grows left from the stem's right edge
-TIP = (STEM_X + W / 2 + 10, 566)   # pencil tip, just touching the stem
-END = (690, 300)                   # centre of the pencil's rounded end (45 degrees)
-LEG_FROM = 0.6                     # where on the pencil the leg starts (0 tip, 1 end)
-LEG_TO = (716, BOTTOM - W / 2)
-MOON = (88, 26)    # crescent radius, and how far past LEG_TO (down the leg) it sits
+MOON_C, R1, BITE, R2 = (452, 548), 286, (136, -104), 266   # moon disc, and the disc bitten out of it
+ROUND = 30                                                 # rounds the crescent's horns
+TICKS = [(266, 452), (270, 550), (290, 646)]
+TICK_SIZE, TICK_W = 66, 27
+OFFSET = (24, -40)    # moves the whole glyph; set so it sits centred
+PEN_TIP, PEN_ANG, PEN_LEN, PEN_W = (520, 610), -45, 410, 108
+CONE, GAP = 128, 14
 
 LOOKS = {
-    "default": dict(bg=("#9BE36A", "#5DBB34", "#2F8A22"), glow=0.28, glyph=("#FFFFFF", "#F1FAEA"), tick="#3E9A24",
-                    shadow=0.28, shade="#123A06"),
-    # iOS 26 dark: the glyph takes the colour, the background goes near black.
-    "dark": dict(bg=("#1F3214", "#14230C", "#0A1306"), glow=0.06, glyph=("#B7F08A", "#78C850"), tick="#1E3A10",
-                 shadow=0.5, shade="#000000"),
-    # White on black: iOS colours it with the person's tint.
-    "tinted": dict(bg=("#000000", "#000000", "#000000"), glow=0.0, glyph=("#FFFFFF", "#E6E6E6"), tick="#6E6E6E",
-                   shadow=0.0, shade="#000000"),
+    "default": dict(bg=("#3F7A5A", "#2A5E45", "#173B2C"), glow=0.35, moon=("#FFF6CF", "#F6E7A8"),
+                    tick=("#7CCB52", "#4FA332"), body=("#A6E46F", "#72C447"), wood=("#FFE7C2", "#F5D3A0"),
+                    sheen=0.5, shadow=0.3, shade="#06180F"),
+    # iOS 26 dark: a deeper night behind the same glyph.
+    "dark": dict(bg=("#1C3527", "#12271C", "#08140E"), glow=0.12, moon=("#F3E7B4", "#E2D08A"),
+                 tick=("#5FAE3C", "#3E8A26"), body=("#94D862", "#62B23C"), wood=("#F2DAB2", "#E4C490"),
+                 sheen=0.3, shadow=0.5, shade="#000000"),
+    # Greys on black: iOS colours it with the person's tint.
+    "tinted": dict(bg=("#000000", "#000000", "#000000"), glow=0.0, moon=("#FFFFFF", "#E8E8E8"),
+                   tick=("#6A6A6A", "#5A5A5A"), body=("#D0D0D0", "#BEBEBE"), wood=("#F2F2F2", "#E2E2E2"),
+                   sheen=0.0, shadow=0.0, shade="#000000"),
 }
+# Icon Composer layer colours: (default, dark).
+FILLS = {"moon": ("#FBEFBE", "#EBDB9C"), "ticks": ("#62B83E", "#4E9E30"),
+         "pencil-body": ("#8FD65C", "#7BC64E"), "pencil-tip": ("#FADDB0", "#EBCFA0")}
 
 
-def stem(paint):
-    """The notepad: a rounded rectangle, its right edge where the K's stem
-    stroke would be."""
-    r = STEM_X + W / 2
-    return (f'<rect x="{r - PAD_W}" y="{TOP}" width="{PAD_W}" height="{BOTTOM - TOP}" '
-            f'rx="{PAD_R}" fill="{paint}"/>')
-
-
-def ticks(colour):
-    x = STEM_X + W / 2 - PAD_W + 40
-    return "".join(
-        f'<path d="M{x},{y + 4} L{x + 22},{y + 26} L{x + 62},{y - 18}" fill="none" stroke="{colour}" '
-        f'stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>'
-        for y in (TOP + 120, TOP + 250, TOP + 380))
-
-
-def _leg_line():
-    """Start of the leg (under the pencil), the moon's centre, and the unit
-    vector down the leg."""
-    (tx, ty), (ex, ey) = TIP, END
-    sx, sy = tx + (ex - tx) * LEG_FROM, ty + (ey - ty) * LEG_FROM
-    dx, dy = LEG_TO[0] - 6 - sx, LEG_TO[1] - 10 - sy
-    n = math.hypot(dx, dy)
-    ux, uy = dx / n, dy / n
-    r, past = MOON
-    return (sx, sy), (LEG_TO[0] + ux * past, LEG_TO[1] + uy * past), (ux, uy)
-
-
-def leg(paint):
-    """The leg stops a cut short of the moon."""
-    (sx, sy), (mx, my), (ux, uy) = _leg_line()
-    back = MOON[0] + GAP + W / 2
-    return (f'<path d="M{sx:.1f},{sy:.1f} L{mx - ux * back:.1f},{my - uy * back:.1f}" fill="none" '
-            f'stroke="{paint}" stroke-width="{W}" stroke-linecap="round"/>')
-
-
-def moon(paint):
-    """A crescent opening to the upper right: the moon's disc minus a smaller
-    disc set up and to the right, drawn as one path (no masks, so Icon
+def crescent():
+    """The moon's disc minus the bite, as one path (no masks, so Icon
     Composer can use it)."""
-    _, (cx, cy), _ = _leg_line()
-    r1, r2, (ox, oy) = MOON[0], MOON[0] * 0.8, (40, -34)
-    dx, dy = ox, oy
+    (cx, cy), r1, (dx, dy), r2 = MOON_C, R1, BITE, R2
     d = math.hypot(dx, dy)
     ex, ey = dx / d, dy / d
     a = (r1 * r1 - r2 * r2 + d * d) / (2 * d)
@@ -112,60 +71,74 @@ def moon(paint):
         ang = lambda q: math.atan2(q[1] - centre[1], q[0] - centre[0])
         span = (ang(end) - ang(start)) % (2 * math.pi)
         through = (ang(via) - ang(start)) % (2 * math.pi) < span
-        sweep = 1 if through else 0
         swept = span if through else 2 * math.pi - span
-        return (1 if swept > math.pi else 0), sweep
+        return (1 if swept > math.pi else 0), (1 if through else 0)
 
-    far = (cx - r1 * ex, cy - r1 * ey)                       # the moon's lower-left edge
-    inner = (cx + dx - r2 * ex, cy + dy - r2 * ey)           # the bite's edge nearest the centre
-    l1, s1 = flags((cx, cy), p1, p2, far)
-    l2, s2 = flags((cx + dx, cy + dy), p2, p1, inner)
-    path = (f"M{p1[0]:.1f},{p1[1]:.1f} A{r1},{r1} 0 {l1} {s1} {p2[0]:.1f},{p2[1]:.1f} "
-            f"A{r2:.1f},{r2:.1f} 0 {l2} {s2} {p1[0]:.1f},{p1[1]:.1f} Z")
-    return f'<path d="{path}" fill="{paint}"/>'
+    l1, s1 = flags((cx, cy), p1, p2, (cx - r1 * ex, cy - r1 * ey))
+    l2, s2 = flags((cx + dx, cy + dy), p2, p1, (cx + dx - r2 * ex, cy + dy - r2 * ey))
+    return (f"M{p1[0]:.1f},{p1[1]:.1f} A{r1},{r1} 0 {l1} {s1} {p2[0]:.1f},{p2[1]:.1f} "
+            f"A{r2},{r2} 0 {l2} {s2} {p1[0]:.1f},{p1[1]:.1f} Z")
 
 
-def pencil(paint):
-    """Drawn along +x from the tip, then rotated into place: the sharpened
-    cone, a cut, the body, a cut, the rounded end."""
-    (tx, ty), (ex, ey) = TIP, END
-    length = math.hypot(ex - tx, ey - ty) + W / 2
-    angle = math.degrees(math.atan2(ey - ty, ex - tx))
-    h, cone = W / 2, 118
-    band = length - 96
-    shapes = (
-        f'<path d="M10,-6 Q0,0 10,6 L{cone},{h} L{cone},{-h} Z"/>',
-        f'<rect x="{cone + GAP}" y="{-h}" width="{band - cone - 2 * GAP}" height="{W}"/>',
-        f'<path d="M{band},{-h} H{length - h} A{h},{h} 0 0 1 {length - h},{h} H{band} Z"/>',
-    )
-    return (f'<g transform="translate({tx},{ty}) rotate({angle:.2f})" fill="{paint}">'
-            f'{"".join(shapes)}</g>')
+def moon(paint):
+    # Stroked in its own colour with round joins, which rounds the horns.
+    return (f'<path d="{crescent()}" fill="{paint}" stroke="{paint}" stroke-width="{ROUND}" '
+            f'stroke-linejoin="round"/>')
 
 
-GLYPH_T = f"translate({512 + OFFSET[0]},{512 + OFFSET[1]}) scale({SCALE}) translate(-512,-512)"
+def ticks(paint):
+    s = TICK_SIZE
+    return "".join(
+        f'<path d="M{x - s * .5:.1f},{y:.1f} L{x - s * .12:.1f},{y + s * .36:.1f} L{x + s * .5:.1f},{y - s * .32:.1f}" '
+        f'fill="none" stroke="{paint}" stroke-width="{TICK_W}" stroke-linecap="round" stroke-linejoin="round"/>'
+        for x, y in TICKS)
 
 
-def layer(body):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" '
-            f'viewBox="0 0 1024 1024"><g transform="{GLYPH_T}">{body}</g></svg>\n')
+def _pencil(body):
+    return f'<g transform="translate({PEN_TIP[0]},{PEN_TIP[1]}) rotate({PEN_ANG})">{body}</g>'
+
+
+def pencil_body(paint):
+    h, L = PEN_W / 2, PEN_LEN
+    return _pencil(f'<path d="M{CONE + GAP},{-h} H{L - h} A{h},{h} 0 0 1 {L - h},{h} H{CONE + GAP} Z" '
+                   f'fill="{paint}"/>')
+
+
+def pencil_tip(paint):
+    h = PEN_W / 2
+    return _pencil(f'<path d="M10,-4 L{CONE},{-h + 6} L{CONE},{h - 6} L10,4 Z" fill="{paint}" '
+                   f'stroke="{paint}" stroke-width="20" stroke-linejoin="round"/>')
 
 
 def flat_svg(look):
     c = LOOKS[look]
-    g = "url(#glyph)"
+    g = lambda n: (f'<linearGradient id="{n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c[n][0]}"/>'
+                   f'<stop offset="1" stop-color="{c[n][1]}"/></linearGradient>')
+    sheen = f'<path d="{crescent()}" fill="url(#sheen)"/>' if c["sheen"] else ""
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{c["bg"][0]}"/><stop offset=".55" stop-color="{c["bg"][1]}"/><stop offset="1" stop-color="{c["bg"][2]}"/></linearGradient>
-<radialGradient id="glow" cx=".22" cy=".12" r=".75"><stop offset="0" stop-color="#fff" stop-opacity="{c["glow"]}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-<linearGradient id="glyph" x1="0" y1="0" x2="0" y2="1024" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="{c["glyph"][0]}"/><stop offset="1" stop-color="{c["glyph"][1]}"/></linearGradient>
-<filter id="soft" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="{c["shade"]}" flood-opacity="{c["shadow"]}"/></filter>
+<radialGradient id="glow" cx=".3" cy=".2" r=".75"><stop offset="0" stop-color="#fff" stop-opacity="{c["glow"]}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+{"".join(g(n) for n in ("moon", "tick", "body", "wood"))}
+<linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="{c["sheen"]}"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="sh" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><feDropShadow dx="0" dy="16" stdDeviation="22" flood-color="{c["shade"]}" flood-opacity="{c["shadow"]}"/></filter>
 </defs>
 <rect width="1024" height="1024" fill="url(#bg)"/><rect width="1024" height="1024" fill="url(#glow)"/>
-<g filter="url(#soft)"><g transform="{GLYPH_T}">{stem(g)}{ticks(c["tick"])}</g></g>
-<g filter="url(#soft)"><g transform="{GLYPH_T}">{leg(g)}</g></g>
-<g filter="url(#soft)"><g transform="{GLYPH_T}">{moon(g)}</g></g>
-<g filter="url(#soft)"><g transform="{GLYPH_T}">{pencil(g)}</g></g>
+<g transform="translate({OFFSET[0]},{OFFSET[1]})">
+<g filter="url(#sh)">{moon("url(#moon)")}</g>{sheen}
+{ticks("url(#tick)")}
+<g filter="url(#sh)">{pencil_body("url(#body)")}{pencil_tip("url(#wood)")}</g>
+</g>
 </svg>'''
+
+
+def centred(body):
+    return f'<g transform="translate({OFFSET[0]},{OFFSET[1]})">{body}</g>'
+
+
+def layer(body):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" '
+            f'viewBox="0 0 1024 1024">{centred(body)}</svg>\n')
 
 
 def p3(hex_colour):
@@ -188,27 +161,24 @@ def write_icon_composer():
     assets = icon / "Assets"
     shutil.rmtree(assets, ignore_errors=True)
     assets.mkdir(parents=True)
-    for name, draw in (("pad", stem), ("leg", leg), ("moon", moon), ("pencil", pencil)):
-        (assets / f"{name}.svg").write_text(layer(draw("#FFFFFF")))
-    (assets / "ticks.svg").write_text(layer(ticks(LOOKS["default"]["tick"])))
-    vertical = {"start": {"x": 0.5, "y": 0}, "stop": {"x": 0.5, "y": 1}}
-    group = lambda name: {
-        "layers": [{"image-name": f"{name}.svg", "name": name, "glass": True,
-                    "fill-specializations": [{"appearance": "dark", "value": {"solid": p3("#A6E878")}}]}],
-        "shadow": {"kind": "neutral", "opacity": 0.4},
-        "translucency": {"enabled": True, "value": 0.2},
+    draws = {"moon": moon, "ticks": ticks, "pencil-body": pencil_body, "pencil-tip": pencil_tip}
+    for name, draw in draws.items():
+        (assets / f"{name}.svg").write_text(layer(draw(FILLS[name][0])))
+    lyr = lambda name: {"image-name": f"{name}.svg", "name": name, "glass": True,
+                        "fill-specializations": [{"appearance": "dark", "value": {"solid": p3(FILLS[name][1])}}]}
+    group = lambda names, translucency: {
+        "layers": [lyr(n) for n in names],
+        "shadow": {"kind": "neutral", "opacity": 0.5},
+        "translucency": {"enabled": True, "value": translucency},
     }
-    notepad = group("pad")
-    notepad["layers"].insert(0, {
-        "image-name": "ticks.svg", "name": "ticks", "glass": False,
-        "fill-specializations": [{"appearance": "dark", "value": {"solid": p3(LOOKS["dark"]["tick"])}}]})
+    diagonal = {"start": {"x": 0.2, "y": 0}, "stop": {"x": 0.8, "y": 1}}
     spec = {
-        "fill": {"linear-gradient": [p3("#8FDC5E"), p3("#2F8A22")], "orientation": vertical},
+        "fill": {"linear-gradient": [p3("#3F7A5A"), p3("#173B2C")], "orientation": diagonal},
         "fill-specializations": [
-            {"appearance": "dark", "value": {"linear-gradient": [p3("#1F3214"), p3("#0A1306")],
-                                             "orientation": vertical}},
+            {"appearance": "dark", "value": {"linear-gradient": [p3("#1C3527"), p3("#08140E")],
+                                             "orientation": diagonal}},
         ],
-        "groups": [group("pencil"), group("leg"), group("moon"), notepad],
+        "groups": [group(["pencil-tip", "pencil-body"], 0.15), group(["ticks"], 0.1), group(["moon"], 0.25)],
         "supported-platforms": {"squares": "shared"},
     }
     (icon / "icon.json").write_text(json.dumps(spec, indent=2) + "\n")

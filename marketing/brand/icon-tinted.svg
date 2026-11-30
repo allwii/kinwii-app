@@ -1,13 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000000"/><stop offset=".55" stop-color="#000000"/><stop offset="1" stop-color="#000000"/></linearGradient>
-<radialGradient id="glow" cx=".22" cy=".12" r=".75"><stop offset="0" stop-color="#fff" stop-opacity="0.0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-<linearGradient id="glyph" x1="0" y1="0" x2="0" y2="1024" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E6E6E6"/></linearGradient>
-<filter id="soft" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.0"/></filter>
+<radialGradient id="glow" cx=".3" cy=".2" r=".75"><stop offset="0" stop-color="#fff" stop-opacity="0.0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="moon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8E8E8"/></linearGradient><linearGradient id="tick" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6A6A6A"/><stop offset="1" stop-color="#5A5A5A"/></linearGradient><linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D0D0D0"/><stop offset="1" stop-color="#BEBEBE"/></linearGradient><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F2F2"/><stop offset="1" stop-color="#E2E2E2"/></linearGradient>
+<linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.0"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="sh" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><feDropShadow dx="0" dy="16" stdDeviation="22" flood-color="#000000" flood-opacity="0.0"/></filter>
 </defs>
 <rect width="1024" height="1024" fill="url(#bg)"/><rect width="1024" height="1024" fill="url(#glow)"/>
-<g filter="url(#soft)"><g transform="translate(486,488) scale(1.1) translate(-512,-512)"><rect x="256.0" y="262" width="156" height="500" rx="40" fill="url(#glyph)"/><path d="M296.0,386 L318.0,408 L358.0,364" fill="none" stroke="#6E6E6E" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M296.0,516 L318.0,538 L358.0,494" fill="none" stroke="#6E6E6E" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M296.0,646 L318.0,668 L358.0,624" fill="none" stroke="#6E6E6E" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></g></g>
-<g filter="url(#soft)"><g transform="translate(486,488) scale(1.1) translate(-512,-512)"><path d="M582.8,406.4 L662.7,587.0" fill="none" stroke="url(#glyph)" stroke-width="104" stroke-linecap="round"/></g></g>
-<g filter="url(#soft)"><g transform="translate(486,488) scale(1.1) translate(-512,-512)"><path d="M812.2,753.3 A88,88 0 1 1 721.0,646.0 A70.4,70.4 0 1 0 812.2,753.3 Z" fill="url(#glyph)"/></g></g>
-<g filter="url(#soft)"><g transform="translate(486,488) scale(1.1) translate(-512,-512)"><g transform="translate(422.0,566) rotate(-44.79)" fill="url(#glyph)"><path d="M10,-6 Q0,0 10,6 L118,52.0 L118,-52.0 Z"/><rect x="138" y="-52.0" width="175.59766948433355" height="104"/><path d="M333.59766948433355,-52.0 H377.59766948433355 A52.0,52.0 0 0 1 377.59766948433355,52.0 H333.59766948433355 Z"/></g></g></g>
+<g transform="translate(24,-40)">
+<g filter="url(#sh)"><path d="M703.9,683.4 A286,286 0 1 1 387.3,269.4 A266,266 0 0 0 703.9,683.4 Z" fill="url(#moon)" stroke="url(#moon)" stroke-width="30" stroke-linejoin="round"/></g>
+<path d="M233.0,452.0 L258.1,475.8 L299.0,430.9" fill="none" stroke="url(#tick)" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/><path d="M237.0,550.0 L262.1,573.8 L303.0,528.9" fill="none" stroke="url(#tick)" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/><path d="M257.0,646.0 L282.1,669.8 L323.0,624.9" fill="none" stroke="url(#tick)" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
+<g filter="url(#sh)"><g transform="translate(520,610) rotate(-45)"><path d="M142,-54.0 H356.0 A54.0,54.0 0 0 1 356.0,54.0 H142 Z" fill="url(#body)"/></g><g transform="translate(520,610) rotate(-45)"><path d="M10,-4 L128,-48.0 L128,48.0 L10,4 Z" fill="url(#wood)" stroke="url(#wood)" stroke-width="20" stroke-linejoin="round"/></g></g>
+</g>
 </svg>
