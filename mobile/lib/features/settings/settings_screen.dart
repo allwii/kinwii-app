@@ -139,7 +139,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
                     _ReminderRow(
                       title: 'Plan your day',
                       icon: Icons.wb_sunny,
-                      tint: const Color(0xFFF59E0B),
+                      tint: const Color(0xFFD97706),
                       reminder: s.morning,
                       on: remindersOn && s.morning.enabled,
                       onToggle: (v) => _setReminder(v, (x) => x.copyWith(morning: x.morning.copyWith(enabled: v))),
@@ -175,14 +175,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
                   children: [
                     _Row(
                       icon: Icons.edit_note,
-                      tint: const Color(0xFF0EA5E9),
+                      tint: const Color(0xFF0284C7),
                       title: 'Reflection style',
                       value: s.reflectionMode == ReflectionMode.prompts ? 'Prompts' : 'Free write',
                       onTap: () => _pickReflectionMode(s.reflectionMode),
                     ),
                     _Row(
                       icon: Icons.format_quote,
-                      tint: const Color(0xFF8B5CF6),
+                      tint: const Color(0xFF7C3AED),
                       title: 'Reflection prompts',
                       badge: pro.isPro ? null : const ProBadge(),
                       onTap: () => pro.isPro ? _editPrompts(s) : showPaywall(ref, ProPlacement.customPrompts),
@@ -205,14 +205,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
                       children: [
                         _SwitchRow(
                           icon: Icons.face,
-                          tint: const Color(0xFF22C55E),
+                          tint: const Color(0xFF16A34A),
                           title: 'Lock with Face ID',
                           value: s.lockEnabled && _canLock,
                           onChanged: _canLock ? _setLock : null,
                         ),
                         _SwitchRow(
                           icon: Icons.auto_awesome,
-                          tint: const Color(0xFFA855F7),
+                          tint: const Color(0xFF9333EA),
                           title: 'On-device AI',
                           subtitle: ai ? null : 'Not available on this phone',
                           value: s.aiEnabled && ai,
@@ -220,7 +220,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
                         ),
                         _SwitchRow(
                           icon: Icons.bar_chart,
-                          tint: const Color(0xFF3B82F6),
+                          tint: const Color(0xFF2563EB),
                           title: 'Share usage data',
                           value: s.analyticsEnabled,
                           onChanged: (v) async {
@@ -241,7 +241,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
                   children: [
                     _Row(
                       icon: Icons.ios_share,
-                      tint: const Color(0xFF14B8A6),
+                      tint: const Color(0xFF0D9488),
                       title: 'Export my data',
                       onTap: _export,
                     ),
@@ -261,7 +261,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
                     _Row(icon: Icons.mail, tint: AppColors.kiwi500, title: 'Send feedback', onTap: _sendFeedback),
                     _Row(
                       icon: Icons.star,
-                      tint: const Color(0xFFF97316),
+                      tint: const Color(0xFFEA580C),
                       title: 'Rate Kinwii',
                       external: true,
                       onTap: () => launchUrl(
@@ -270,7 +270,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
                     ),
                     _Row(
                       icon: Icons.ios_share,
-                      tint: const Color(0xFFEC4899),
+                      tint: const Color(0xFFDB2777),
                       title: 'Share Kinwii',
                       onTap: () => SharePlus.instance.share(ShareParams(
                           text: 'Kinwii: plan your week, focus your day, learn from every day.\n'
@@ -285,14 +285,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
                   children: [
                     _Row(
                       icon: Icons.description,
-                      tint: const Color(0xFF94A3B8),
+                      tint: const Color(0xFF64748B),
                       title: 'Terms of Use',
                       external: true,
                       onTap: () => launchUrl(Uri.parse(termsUrl)),
                     ),
                     _Row(
                       icon: Icons.back_hand,
-                      tint: const Color(0xFF94A3B8),
+                      tint: const Color(0xFF64748B),
                       title: 'Privacy Policy',
                       external: true,
                       onTap: () => launchUrl(Uri.parse(privacyUrl)),
@@ -647,7 +647,7 @@ class _Row extends StatelessWidget {
                 child: Text(value!, style: const TextStyle(fontSize: 16, color: AppColors.contentTertiary)),
               ),
             Icon(external ? Icons.north_east : Icons.chevron_right,
-                size: external ? 16 : 20, color: AppColors.contentTertiary.withValues(alpha: 0.8)),
+                size: external ? 16 : 20, color: AppColors.contentTertiary),
           ],
         ),
       ),

@@ -9,10 +9,29 @@ class AppTheme {
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(
           seedColor: AppColors.kiwi400,
+          primary: AppColors.kiwi400,
+          onPrimary: Colors.white,
           surface: Colors.white,
+          onSurface: AppColors.content,
+          onSurfaceVariant: AppColors.contentSecondary,
+          outline: AppColors.contentTertiary,
+          outlineVariant: AppColors.borderSubtle,
+          error: AppColors.danger,
         ),
         scaffoldBackgroundColor: AppColors.background,
-        textTheme: AppTypography.textTheme,
+        textTheme: AppTypography.textTheme.apply(
+          bodyColor: AppColors.content,
+          displayColor: AppColors.content,
+        ),
+        dividerTheme: const DividerThemeData(color: AppColors.borderSubtle),
+        textSelectionTheme: TextSelectionThemeData(
+          cursorColor: AppColors.kiwi400,
+          selectionColor: AppColors.kiwi200.withValues(alpha: 0.6),
+          selectionHandleColor: AppColors.kiwi400,
+        ),
+        textButtonTheme: TextButtonThemeData(
+          style: TextButton.styleFrom(foregroundColor: AppColors.kiwi600),
+        ),
         cardTheme: CardThemeData(
           elevation: 0,
           shape: RoundedRectangleBorder(
@@ -33,6 +52,8 @@ class AppTheme {
         ),
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
+          hintStyle: const TextStyle(color: AppColors.contentTertiary),
+          labelStyle: const TextStyle(color: AppColors.contentSecondary),
           fillColor: Colors.white,
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
@@ -55,6 +76,8 @@ class AppTheme {
           style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.kiwi400,
             foregroundColor: Colors.white,
+            disabledBackgroundColor: AppColors.surfaceAlt,
+            disabledForegroundColor: AppColors.contentTertiary,
             elevation: 0,
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
             shape: RoundedRectangleBorder(

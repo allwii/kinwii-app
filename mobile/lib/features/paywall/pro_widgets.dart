@@ -9,7 +9,7 @@ import '../../services/subscription_service.dart';
 /// Pro's colours: Kinwii's kiwi green deepening to forest, with a lime accent.
 class ProStyle {
   ProStyle._();
-  static const green = Color(0xFF4E9F2D);
+  static const green = Color(0xFF3A8524);
   static const deep = Color(0xFF2F7A3A);
   static const forest = Color(0xFF1E5C45);
   static const lime = Color(0xFFD9F99D);

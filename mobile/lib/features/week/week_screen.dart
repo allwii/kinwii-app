@@ -304,12 +304,13 @@ class _DayStrip extends StatelessWidget {
         decoration: BoxDecoration(
           color: isSel ? AppColors.kiwi400 : Colors.white,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: d == today && !isSel ? AppColors.kiwi300 : Colors.transparent),
+          border: Border.all(color: d == today && !isSel ? AppColors.kiwi400 : Colors.transparent, width: 1.5),
         ),
         child: Column(
           children: [
             Text(DateFormat('E').format(date).substring(0, 1),
-                style: TextStyle(fontSize: 11, color: isSel ? Colors.white : AppColors.contentTertiary)),
+                style: TextStyle(
+                    fontSize: 12, fontWeight: FontWeight.w500, color: isSel ? Colors.white : AppColors.contentSecondary)),
             const SizedBox(height: 2),
             Text('${date.day}',
                 style: TextStyle(
@@ -317,7 +318,8 @@ class _DayStrip extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               focus.isEmpty ? '·' : '$done/${focus.length}',
-              style: TextStyle(fontSize: 10, color: isSel ? Colors.white : AppColors.contentTertiary),
+              style: TextStyle(
+                  fontSize: 11, fontWeight: FontWeight.w500, color: isSel ? Colors.white : AppColors.contentTertiary),
             ),
             const SizedBox(height: 2),
             Icon(Icons.edit_note,

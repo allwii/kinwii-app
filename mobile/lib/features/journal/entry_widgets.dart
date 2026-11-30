@@ -175,7 +175,7 @@ class EntryCard extends ConsumerWidget {
                           if (goal != null) goal.title,
                           if (entry.taskId != null) 'turned into a task',
                         ].join(' · '),
-                        style: TextStyle(fontSize: 12, color: entry.kind.color.withValues(alpha: 0.8)),
+                        style: TextStyle(fontSize: 12, color: entry.kind.color),
                       ),
                     ),
                 ],
