@@ -1,0 +1,55 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:kinwii/main.dart' as app;
+
+import 'app_test.dart' show waitFor, tapOn, settle;
+
+/// Opens each screen for App Store screenshots (see marketing/appstore).
+/// Run on a fresh iPhone 6.9" simulator with KINWII_DEMO=true and
+/// KINWII_PRO=true; capture with `xcrun simctl io <device> screenshot` at
+/// each "SHOT <name>" line into marketing/appstore/raw/.
+void main() {
+  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  testWidgets('store screens', (tester) async {
+    Future<void> hold(String name) async {
+      await settle(tester, 2500);
+      debugPrint('SHOT $name');
+      await tester.pump(const Duration(seconds: 4));
+    }
+
+    GoRouter router() => GoRouter.of(tester.element(find.byType(Scaffold).first));
+    Future<void> open(String route, String name) async {
+      router().go(route);
+      await hold(name);
+    }
+
+    await app.main();
+    await waitFor(tester, find.text('Today'), timeout: 30);
+    await hold('today');
+    await open('/week', 'week');
+    await open('/goals', 'goals');
+    await open('/goals/1', 'goal');
+    await open('/journal', 'journal');
+    await open('/week/review', 'review');
+    await open('/today', 'today2');
+    router().push('/reflect');
+    await hold('reflect1');
+    await tapOn(tester, find.text('Next'));
+    final fields = find.byType(TextField);
+    await waitFor(tester, fields);
+    const texts = [
+      'Customers reply faster to a 2-minute video than to a long email.',
+      'Spent an hour polishing the logo instead of shipping.',
+      'Ship the rough version first, then make it better.',
+    ];
+    for (var i = 0; i < texts.length && i < fields.evaluate().length; i++) {
+      await tester.enterText(fields.at(i), texts[i]);
+    }
+    FocusManager.instance.primaryFocus?.unfocus();
+    await hold('reflect2');
+    await tapOn(tester, find.text('Next'));
+    await hold('reflect3');
+  });
+}

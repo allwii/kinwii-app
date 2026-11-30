@@ -6,9 +6,18 @@
     <string>app-store-connect</string>
     <key>teamID</key>
     <string>R5C9QHP795</string>
+    <!-- Manual: the Apple Distribution certificate and "Kinwii App Store"
+         profile from `fastlane certs` (the API key can't use cloud signing). -->
+    <key>signingStyle</key>
+    <string>manual</string>
+    <key>signingCertificate</key>
+    <string>Apple Distribution</string>
+    <key>provisioningProfiles</key>
+    <dict>
+        <key>com.allvii.kinwii</key>
+        <string>Kinwii App Store</string>
+    </dict>
     <key>uploadSymbols</key>
     <true/>
-    <key>uploadBitcode</key>
-    <false/>
 </dict>
 </plist>

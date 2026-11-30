@@ -64,7 +64,7 @@ Future<void> seedDemoDataIfRequested(AppDatabase db) async {
   for (var i = -3; i < 0; i++) {
     if (day(i).compareTo(weekStart) < 0) continue;
     await task('Write landing page copy (${Dates.dayLabel(day(i))})', day(i), p1, focus: true, done: true);
-    await task('2 sales calls', day(i), p2, focus: true, done: i != -1);
+    await task('2 sales calls', day(i), p2, focus: true, done: true);
     await task('Reply to accountant', day(i), null, done: true);
   }
   await task('Finish pricing section', today, p1, focus: true, carried: 2);
@@ -75,19 +75,41 @@ Future<void> seedDemoDataIfRequested(AppDatabase db) async {
   // Journal.
   Future<void> entry(String date, EntryKind kind, String body) =>
       journal.addEntry(date: date, kind: kind, body: body, goalId: goalId);
+  // A different evening each day, like a real week of reflections.
+  const evenings = [
+    (
+      'Talk to customers before I touch the code',
+      'People don\'t buy features. They buy back an afternoon a week.',
+      'Spent the morning on email before doing the calls.',
+      'Do sales calls before opening email.',
+    ),
+    (
+      'Ship something small today',
+      'Two of three people asked about price first. Put it above the fold.',
+      'Rewrote the headline four times instead of testing one.',
+      'Test two headlines with real visitors instead of guessing.',
+    ),
+    (
+      'Ask every lead for a next step',
+      'Following up the same day doubled my replies.',
+      'Ended a good call without asking for a commitment.',
+      'Close every call with one clear next step.',
+    ),
+  ];
   for (var i = -3; i < 0; i++) {
     final d = day(i);
-    await entry(d, EntryKind.learning,
-        'People don\'t care about features, they care about saving an afternoon a week.');
-    await entry(d, EntryKind.mistake, 'Spent the morning on email before doing the calls.');
-    await entry(d, EntryKind.improvement, 'Do sales calls before opening email.');
-    await journal.setIntention(d, 'Talk to customers before I touch the code');
+    final e = evenings[i + 3];
+    await journal.setIntention(d, e.$1);
+    await entry(d, EntryKind.learning, e.$2);
+    await entry(d, EntryKind.mistake, e.$3);
+    await entry(d, EntryKind.improvement, e.$4);
     await journal.markReflected(d);
   }
   await journal.setFreeWrite(day(-1),
       'Good call with a bakery owner today. She said she\'d pay if it saved her the Sunday '
       'admin. I realized I\'ve been pitching the wrong thing. I wasted an hour polishing the '
       'logo. Next time I will ship the ugly version first.');
+  await journal.setIntention(today, 'Finish the page before I open email');
   await entry(today, EntryKind.learning, 'A short demo video answers most questions before the call.');
 
   await SettingsRepository(db).update((s) => s.copyWith(onboardingComplete: true));
