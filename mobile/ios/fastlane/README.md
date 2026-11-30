@@ -15,6 +15,14 @@ For _fastlane_ installation instructions, see [Installing _fastlane_](https://do
 
 ## iOS
 
+### ios certs
+
+```sh
+[bundle exec] fastlane ios certs
+```
+
+Install or create the App Store distribution certificate and profile
+
 ### ios build
 
 ```sh

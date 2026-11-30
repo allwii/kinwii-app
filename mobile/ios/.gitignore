@@ -40,3 +40,9 @@ fastlane/report.xml
 # Fastlane secrets
 fastlane/.env
 fastlane/AuthKey*.p8
+
+# Signing files fastlane writes (certs lane); never commit
+*.p12
+*.cer
+*.certSigningRequest
+*.mobileprovision

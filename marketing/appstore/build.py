@@ -8,6 +8,7 @@ optional zoomed detail. Renders with headless Chrome.
 """
 
 import html
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -160,7 +161,9 @@ def slide_body(s: dict) -> str:
             f'<div class="row"><div class="ic">{ICON[i]}</div><div><b>{t}</b><span>{d}</span></div></div>'
             for i, t, d in rows
         )
-        icon = (HERE.parent / "brand" / "icon-default.png").as_uri()
+        # KINWII_ICON: the icon file to show (default: the brand icon), so the
+        # slide can match the icon in the build being submitted.
+        icon = Path(os.environ.get("KINWII_ICON", HERE.parent / "brand" / "icon-default.png")).resolve().as_uri()
         return f"""<div class="privacy"><img class="icon" src="{icon}">
 <h1>Private <em>by design</em></h1>
 <p class="sub">Your goals, plans and journal are yours alone.</p>
