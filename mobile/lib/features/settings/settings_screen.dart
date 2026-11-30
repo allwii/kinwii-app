@@ -3,7 +3,6 @@ import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -124,7 +123,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
                   const SizedBox(height: 10),
                   _purchaseLinks(),
                 ],
-                if (kDebugMode) _testingSection(pro),
+                if (testingTools) _testingSection(pro),
 
                 // --- Reminders ---
                 _Section(
@@ -365,7 +364,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
 
   Widget _testingSection(ProStatus pro) => _Section(
         header: 'Testing',
-        footer: const _FooterText('Debug builds only. Opens every Pro feature without buying.'),
+        footer: const _FooterText('Test builds only. Opens every Pro feature without buying.'),
         children: [
           _SwitchRow(
             icon: Icons.bug_report,

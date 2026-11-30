@@ -18,6 +18,10 @@ const _superwallAndroidKey = String.fromEnvironment('SUPERWALL_ANDROID_KEY');
 /// Local testing: --dart-define=KINWII_PRO=true treats the user as Pro.
 const _forcePro = bool.fromEnvironment('KINWII_PRO');
 
+/// The Testing section in Settings (Unlock Pro): debug builds, or a test
+/// build made with --dart-define=KINWII_TESTING=true. Never in App Store builds.
+const testingTools = kDebugMode || bool.fromEnvironment('KINWII_TESTING');
+
 /// The App Store products that unlock Pro.
 const proProductIds = ['kinwii_pro_yearly', 'kinwii_pro_monthly'];
 
@@ -117,7 +121,7 @@ class ProAccess extends StateNotifier<ProStatus> {
   }
 
   Future<void> init() async {
-    if (kDebugMode) {
+    if (testingTools) {
       final debug = await _settings.getJson(_debugKey);
       if (debug?['unlockPro'] == true && mounted) state = state.copyWith(testingUnlock: true);
     }
@@ -257,9 +261,9 @@ class ProAccess extends StateNotifier<ProStatus> {
     await refresh();
   }
 
-  /// Debug builds only.
+  /// Test builds only ([testingTools]).
   Future<void> setTestingUnlock(bool on) async {
-    if (!kDebugMode) return;
+    if (!testingTools) return;
     state = state.copyWith(testingUnlock: on);
     await _settings.setJson(_debugKey, {'unlockPro': on});
   }
