@@ -90,6 +90,31 @@
     {
       "layers": [
         {
+          "image-name": "moon.svg",
+          "name": "moon",
+          "glass": true,
+          "fill-specializations": [
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "display-p3:0.70615,0.90277,0.52306,1.00000"
+              }
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.4
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.2
+      }
+    },
+    {
+      "layers": [
+        {
           "image-name": "ticks.svg",
           "name": "ticks",
           "glass": false,

@@ -1,6 +1,7 @@
 """Kinwii's app icon: a bold white K on kiwi green. Its stem is a notepad
 with three ticks (today's focus, done), its upper arm a pencil whose tip
-rests on the pad. In the style of Apple's own icons: a single glyph made of
+rests on the pad, and its leg ends at a crescent moon (the evening
+reflection): plan, do, reflect. In the style of Apple's own icons: a single glyph made of
 tools on a bright gradient.
 
     python3 marketing/brand/build_icon.py [--no-install]
@@ -12,7 +13,7 @@ Writes two things:
    the ticks are a flat green layer on the pad.
    The background is the icon's fill, not an image, so iOS can draw the
    default, dark, clear and tinted looks. Groups, top to bottom: pencil,
-   leg, notepad (ticks over the glass pad).
+   leg, moon, notepad (ticks over the glass pad).
 2. Flat 1024 PNGs for older iOS and Android (icon-<look>.svg/.png), with the
    soft shadow and glow drawn in, as Liquid Glass isn't there to add them.
 
@@ -34,6 +35,7 @@ MOBILE = HERE.parent.parent / "mobile"
 
 W = 104            # stroke width
 SCALE = 1.1        # the whole K, about the centre
+OFFSET = (-26, -24)  # nudge so the K and moon together sit centred
 GAP = 20           # the cuts that mark the pencil's tip and band
 TOP, BOTTOM = 262, 762
 STEM_X = 360       # centre of the stem's right-hand stroke width
@@ -42,6 +44,7 @@ TIP = (STEM_X + W / 2 + 10, 566)   # pencil tip, just touching the stem
 END = (690, 300)                   # centre of the pencil's rounded end (45 degrees)
 LEG_FROM = 0.6                     # where on the pencil the leg starts (0 tip, 1 end)
 LEG_TO = (716, BOTTOM - W / 2)
+MOON = (88, 26)    # crescent radius, and how far past LEG_TO (down the leg) it sits
 
 LOOKS = {
     "default": dict(bg=("#9BE36A", "#5DBB34", "#2F8A22"), glow=0.28, glyph=("#FFFFFF", "#F1FAEA"), tick="#3E9A24",
@@ -71,11 +74,55 @@ def ticks(colour):
         for y in (TOP + 120, TOP + 250, TOP + 380))
 
 
-def leg(paint):
+def _leg_line():
+    """Start of the leg (under the pencil), the moon's centre, and the unit
+    vector down the leg."""
     (tx, ty), (ex, ey) = TIP, END
     sx, sy = tx + (ex - tx) * LEG_FROM, ty + (ey - ty) * LEG_FROM
-    return (f'<path d="M{sx:.1f},{sy:.1f} L{LEG_TO[0]},{LEG_TO[1]}" fill="none" stroke="{paint}" '
-            f'stroke-width="{W}" stroke-linecap="round"/>')
+    dx, dy = LEG_TO[0] - 6 - sx, LEG_TO[1] - 10 - sy
+    n = math.hypot(dx, dy)
+    ux, uy = dx / n, dy / n
+    r, past = MOON
+    return (sx, sy), (LEG_TO[0] + ux * past, LEG_TO[1] + uy * past), (ux, uy)
+
+
+def leg(paint):
+    """The leg stops a cut short of the moon."""
+    (sx, sy), (mx, my), (ux, uy) = _leg_line()
+    back = MOON[0] + GAP + W / 2
+    return (f'<path d="M{sx:.1f},{sy:.1f} L{mx - ux * back:.1f},{my - uy * back:.1f}" fill="none" '
+            f'stroke="{paint}" stroke-width="{W}" stroke-linecap="round"/>')
+
+
+def moon(paint):
+    """A crescent opening to the upper right: the moon's disc minus a smaller
+    disc set up and to the right, drawn as one path (no masks, so Icon
+    Composer can use it)."""
+    _, (cx, cy), _ = _leg_line()
+    r1, r2, (ox, oy) = MOON[0], MOON[0] * 0.8, (40, -34)
+    dx, dy = ox, oy
+    d = math.hypot(dx, dy)
+    ex, ey = dx / d, dy / d
+    a = (r1 * r1 - r2 * r2 + d * d) / (2 * d)
+    h = math.sqrt(r1 * r1 - a * a)
+    p1 = (cx + a * ex - h * ey, cy + a * ey + h * ex)
+    p2 = (cx + a * ex + h * ey, cy + a * ey - h * ex)
+
+    def flags(centre, start, end, via):
+        ang = lambda q: math.atan2(q[1] - centre[1], q[0] - centre[0])
+        span = (ang(end) - ang(start)) % (2 * math.pi)
+        through = (ang(via) - ang(start)) % (2 * math.pi) < span
+        sweep = 1 if through else 0
+        swept = span if through else 2 * math.pi - span
+        return (1 if swept > math.pi else 0), sweep
+
+    far = (cx - r1 * ex, cy - r1 * ey)                       # the moon's lower-left edge
+    inner = (cx + dx - r2 * ex, cy + dy - r2 * ey)           # the bite's edge nearest the centre
+    l1, s1 = flags((cx, cy), p1, p2, far)
+    l2, s2 = flags((cx + dx, cy + dy), p2, p1, inner)
+    path = (f"M{p1[0]:.1f},{p1[1]:.1f} A{r1},{r1} 0 {l1} {s1} {p2[0]:.1f},{p2[1]:.1f} "
+            f"A{r2:.1f},{r2:.1f} 0 {l2} {s2} {p1[0]:.1f},{p1[1]:.1f} Z")
+    return f'<path d="{path}" fill="{paint}"/>'
 
 
 def pencil(paint):
@@ -95,7 +142,7 @@ def pencil(paint):
             f'{"".join(shapes)}</g>')
 
 
-GLYPH_T = f"translate(512,512) scale({SCALE}) translate(-512,-512)"
+GLYPH_T = f"translate({512 + OFFSET[0]},{512 + OFFSET[1]}) scale({SCALE}) translate(-512,-512)"
 
 
 def layer(body):
@@ -116,6 +163,7 @@ def flat_svg(look):
 <rect width="1024" height="1024" fill="url(#bg)"/><rect width="1024" height="1024" fill="url(#glow)"/>
 <g filter="url(#soft)"><g transform="{GLYPH_T}">{stem(g)}{ticks(c["tick"])}</g></g>
 <g filter="url(#soft)"><g transform="{GLYPH_T}">{leg(g)}</g></g>
+<g filter="url(#soft)"><g transform="{GLYPH_T}">{moon(g)}</g></g>
 <g filter="url(#soft)"><g transform="{GLYPH_T}">{pencil(g)}</g></g>
 </svg>'''
 
@@ -140,7 +188,7 @@ def write_icon_composer():
     assets = icon / "Assets"
     shutil.rmtree(assets, ignore_errors=True)
     assets.mkdir(parents=True)
-    for name, draw in (("pad", stem), ("leg", leg), ("pencil", pencil)):
+    for name, draw in (("pad", stem), ("leg", leg), ("moon", moon), ("pencil", pencil)):
         (assets / f"{name}.svg").write_text(layer(draw("#FFFFFF")))
     (assets / "ticks.svg").write_text(layer(ticks(LOOKS["default"]["tick"])))
     vertical = {"start": {"x": 0.5, "y": 0}, "stop": {"x": 0.5, "y": 1}}
@@ -160,7 +208,7 @@ def write_icon_composer():
             {"appearance": "dark", "value": {"linear-gradient": [p3("#1F3214"), p3("#0A1306")],
                                              "orientation": vertical}},
         ],
-        "groups": [group("pencil"), group("leg"), notepad],
+        "groups": [group("pencil"), group("leg"), group("moon"), notepad],
         "supported-platforms": {"squares": "shared"},
     }
     (icon / "icon.json").write_text(json.dumps(spec, indent=2) + "\n")
