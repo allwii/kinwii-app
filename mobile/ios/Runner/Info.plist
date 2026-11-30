@@ -49,6 +49,12 @@
 	</dict>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Kinwii uses Face ID to keep your journal private.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Kinwii only opens your photo library if you choose to pick a file from it, such as a backup to restore. Nothing leaves your phone.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Kinwii doesn't use the camera. Nothing is ever captured or saved.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Kinwii doesn't use your location. Nothing is ever collected.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSBonjourServices</key>
