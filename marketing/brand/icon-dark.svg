@@ -7,9 +7,9 @@
 <filter id="sh" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><feDropShadow dx="0" dy="16" stdDeviation="22" flood-color="#000000" flood-opacity="0.5"/></filter>
 </defs>
 <rect width="1024" height="1024" fill="url(#bg)"/><rect width="1024" height="1024" fill="url(#glow)"/>
-<g transform="translate(24,-40)">
+<g transform="translate(63,-56)">
 <g filter="url(#sh)"><path d="M703.9,683.4 A286,286 0 1 1 387.3,269.4 A266,266 0 0 0 703.9,683.4 Z" fill="url(#moon)" stroke="url(#moon)" stroke-width="30" stroke-linejoin="round"/></g><path d="M703.9,683.4 A286,286 0 1 1 387.3,269.4 A266,266 0 0 0 703.9,683.4 Z" fill="url(#sheen)"/>
 <path d="M233.0,452.0 L258.1,475.8 L299.0,430.9" fill="none" stroke="url(#tick)" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/><path d="M237.0,550.0 L262.1,573.8 L303.0,528.9" fill="none" stroke="url(#tick)" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/><path d="M257.0,646.0 L282.1,669.8 L323.0,624.9" fill="none" stroke="url(#tick)" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
-<g filter="url(#sh)"><g transform="translate(520,610) rotate(-45)"><path d="M142,-54.0 H356.0 A54.0,54.0 0 0 1 356.0,54.0 H142 Z" fill="url(#body)"/></g><g transform="translate(520,610) rotate(-45)"><path d="M10,-4 L128,-48.0 L128,48.0 L10,4 Z" fill="url(#wood)" stroke="url(#wood)" stroke-width="20" stroke-linejoin="round"/></g></g>
+<g filter="url(#sh)"><g transform="translate(447,585) rotate(-45)"><path d="M142,-54.0 H346.0 A54.0,54.0 0 0 1 346.0,54.0 H142 Z" fill="url(#body)"/></g><g transform="translate(447,585) rotate(-45)"><path d="M10,-4 L128,-48.0 L128,48.0 L10,4 Z" fill="url(#wood)" stroke="url(#wood)" stroke-width="20" stroke-linejoin="round"/></g></g>
 </g>
 </svg>

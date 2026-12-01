@@ -34,8 +34,8 @@ MOON_C, R1, BITE, R2 = (452, 548), 286, (136, -104), 266   # moon disc, and the 
 ROUND = 30                                                 # rounds the crescent's horns
 TICKS = [(266, 452), (270, 550), (290, 646)]
 TICK_SIZE, TICK_W = 66, 27
-OFFSET = (24, -40)    # moves the whole glyph; set so it sits centred
-PEN_TIP, PEN_ANG, PEN_LEN, PEN_W = (520, 610), -45, 410, 108
+OFFSET = (63, -56)    # moves the whole glyph; set so it sits centred
+PEN_TIP, PEN_ANG, PEN_LEN, PEN_W = (447, 585), -45, 400, 108
 CONE, GAP = 128, 14
 
 LOOKS = {
