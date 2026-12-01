@@ -1,10 +1,16 @@
 """App Store screenshots for Kinwii.
 
 Composes each raw simulator capture (raw/*.png, 1320x2868 from an iPhone
-6.9" simulator) into a store screenshot: headline, device frame, and an
-optional zoomed detail. Renders with headless Chrome.
+6.9" simulator) into a store screenshot: a short bold headline on a bright
+pastel background, a large phone that runs off the bottom edge, and one key
+piece of the screen lifted out of the phone and enlarged (a "pop"), so the
+point of each slide reads at thumbnail size. Renders with headless Chrome.
 
-    python3 marketing/appstore/build.py          # all sizes into out/
+    python3 marketing/appstore/build.py             # all slides, all sizes
+    python3 marketing/appstore/build.py 01-today    # just one slide
+
+Raw captures: run integration_test/store_shots_test.dart with KINWII_DEMO,
+KINWII_PRO and KINWII_DEMO_DATE=2026-12-03 (see that file).
 """
 
 import html
@@ -17,136 +23,158 @@ HERE = Path(__file__).parent
 RAW = HERE / "raw"
 OUT = HERE / "out"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+ICON = Path(os.environ.get("KINWII_ICON", HERE.parent / "brand" / "icon-default.png")).resolve()
 
 # Store sizes: design size is 1320x2868 (6.9"); 6.5" is the same page zoomed.
 SIZES = {"6.9": (1320, 2868), "6.5": (1284, 2778)}
 
-# Each slide: headline (accent words in *stars*), subline, raw screen, and an
-# optional zoom card: the raw-screen crop (x, y, w, h) and where it floats.
+# Phone geometry on the 1320-wide canvas. The screen is the raw capture
+# scaled to SCREEN_W; the phone is taller than the canvas and is cut off.
+PHONE_TOP = 700
+SCREEN_W = 1056
+BEZEL = 30
+SCALE = SCREEN_W / 1320
+
+# Each slide: headline ("|" = line break), subline, background (top, bottom),
+# the raw screen, and optional pops: a crop (x, y, w, h) of the raw screen
+# shown enlarged over the phone, or a notification banner.
 SLIDES = [
     dict(
         id="01-today",
-        head="Turn big goals into *today's focus*",
-        sub="Weekly priorities, daily focus and an evening reflection, in one calm loop.",
+        head="Big goals.|Clear days.",
+        sub="Three focus tasks a day, tied to your goal.",
+        bg=("#D9F2C4", "#F3FBEA"),
         screen="today.png",
-        chips=["No account", "Private", "On your iPhone"],
+        pop=dict(crop=(40, 880, 960, 300)),
     ),
     dict(
         id="02-week",
-        head="Plan a week that *moves your goal*",
-        sub="Two or three priorities, not a forty-item list.",
+        head="Busy isn't|progress.",
+        sub="Plan 2 or 3 priorities, not 40 tasks.",
+        bg=("#D4E9FF", "#EEF6FF"),
         screen="week.png",
+        pop=dict(crop=(40, 1600, 1240, 350)),
     ),
     dict(
         id="03-reflect",
-        head="Reflect in *5 minutes*",
-        sub="Each evening: what you learned, what went wrong, and what you'll do differently.",
+        head="Reflect in|5 minutes.",
+        sub="Learn from today. Do better tomorrow.",
+        bg=("#FFE3C7", "#FFF4EA"),
         screen="reflect2.png",
+        notify=("Time to reflect", "What did you learn today? What will you do differently?"),
     ),
     dict(
         id="04-journal",
-        head="A journal you'll *actually reread*",
-        sub="Every lesson sorted and searchable. No more walls of text.",
+        head="Lessons that|stick.",
+        sub="Every lesson sorted and searchable.",
+        bg=("#E6DEFF", "#F5F1FF"),
         screen="journal.png",
+        pop=dict(crop=(40, 1660, 1240, 330)),
     ),
     dict(
         id="05-review",
-        head="See what *keeps slipping*",
-        sub="Your weekly review spots the tasks you keep pushing, so you can fix them.",
+        head="See what keeps|slipping.",
+        sub="Your weekly review spots the pattern.",
+        bg=("#FFF0B8", "#FFF9E3"),
         screen="review.png",
-        zoom=dict(crop=(30, 1470, 1260, 380), top=1700),
+        pop=dict(crop=(30, 1490, 1260, 350)),
     ),
     dict(
         id="06-goal",
-        head="Never lose sight of *your why*",
-        sub="Each goal keeps its reason, its progress and every lesson you've learned.",
+        head="Never lose|your why.",
+        sub="Your reason, progress and lessons in one place.",
+        bg=("#CDEFE6", "#EDF9F5"),
         screen="goal.png",
+        pop=dict(crop=(40, 1100, 1240, 350)),
     ),
-    dict(id="07-private", privacy=True),
+    dict(id="07-private", privacy=True, bg=("#D9F2C4", "#F3FBEA")),
 ]
 
 CSS = """
-:root {
-  --forest-900: #0E2B20; --forest-800: #133A2B; --forest-700: #1E5C45;
-  --kiwi: #78C850; --lime: #C8F07A; --cream: #F8F9F6;
-}
+:root { --ink: #14201A; --green: #2E6B1D; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 1320px; height: 2868px; overflow: hidden; }
-body {
-  font-family: "Inter", -apple-system, sans-serif;
-  background:
-    radial-gradient(1100px 900px at 80% 8%, rgba(120,200,80,.30), transparent 60%),
-    radial-gradient(900px 900px at 0% 75%, rgba(120,200,80,.16), transparent 60%),
-    linear-gradient(170deg, var(--forest-700) 0%, var(--forest-800) 45%, var(--forest-900) 100%);
-  color: #fff; position: relative;
-}
-.grain { position: absolute; inset: 0; opacity: .06; background-image:
-  radial-gradient(rgba(255,255,255,.9) 1px, transparent 1px); background-size: 22px 22px; }
-.text { position: absolute; top: 190px; left: 100px; right: 100px; text-align: center; }
-h1 { font-size: 112px; line-height: 1.04; font-weight: 800; letter-spacing: -0.035em; }
-h1 em { font-style: normal; color: var(--lime); }
-.sub { margin: 38px auto 0; max-width: 1000px; font-size: 46px; line-height: 1.38;
-  font-weight: 450; color: rgba(255,255,255,.78); letter-spacing: -0.01em; }
-.chips { display: flex; gap: 18px; justify-content: center; margin-top: 44px; }
-.chip { display: flex; align-items: center; gap: 12px; padding: 16px 28px; border-radius: 999px;
-  background: rgba(255,255,255,.10); border: 1.5px solid rgba(255,255,255,.18);
-  font-size: 34px; font-weight: 600; color: #fff; }
-.chip svg { width: 30px; height: 30px; }
+body { font-family: "Inter", -apple-system, sans-serif; color: var(--ink); position: relative; }
+.blob { position: absolute; border-radius: 50%; background: rgba(255,255,255,.55); filter: blur(10px); }
+.text { position: absolute; top: 175px; left: 60px; right: 60px; text-align: center; }
+h1 { font-size: 140px; line-height: 1.02; font-weight: 800; letter-spacing: -0.045em; }
+.sub { margin: 40px auto 0; max-width: 1080px; font-size: 50px; line-height: 1.3; font-weight: 600;
+  color: var(--green); letter-spacing: -0.015em; text-wrap: balance; }
 
-/* iPhone frame: 1320x2868 screen scaled to 960 wide. */
-.phone { position: absolute; left: 50%; transform: translateX(-50%); width: 1024px;
-  padding: 32px; border-radius: 172px; background: #0B0F0D;
-  box-shadow: 0 0 0 5px #2C3631, 0 0 0 8px #0B0F0D, 0 80px 160px rgba(0,0,0,.55); }
-.phone .screen { position: relative; width: 960px; height: 2086px; border-radius: 142px; overflow: hidden;
-  background: var(--cream); }
-.phone .screen img { width: 100%; display: block; }
-.island { position: absolute; top: 30px; left: 50%; transform: translateX(-50%); width: 272px;
-  height: 80px; border-radius: 40px; background: #000; }
+.phone { position: absolute; left: 50%; transform: translateX(-50%); padding: 30px;
+  border-radius: 170px; background: #0D110F;
+  box-shadow: 0 0 0 4px #39433E, 0 0 0 7px #0D110F, 0 70px 140px rgba(20,32,26,.28); }
+.screen { position: relative; overflow: hidden; border-radius: 142px; background: #F5F7F3; }
+.screen img { width: 100%; display: block; }
+.island { position: absolute; top: 28px; left: 50%; transform: translateX(-50%); width: 300px;
+  height: 88px; border-radius: 44px; background: #000; }
 
-.zoom { position: absolute; left: 70px; right: 70px; border-radius: 48px; overflow: hidden;
-  background: var(--cream); box-shadow: 0 60px 120px rgba(0,0,0,.5), 0 0 0 6px var(--lime);
-  transform: rotate(-1.5deg); }
-.zoom img { position: absolute; display: block; }
+.pop { position: absolute; left: 50%; overflow: hidden; border-radius: 46px; background: #fff;
+  box-shadow: 0 50px 110px rgba(20,32,26,.30), 0 8px 24px rgba(20,32,26,.12); }
+.pop img { position: absolute; display: block; }
+
+.notify { position: absolute; left: 50%; width: 1200px; display: flex; gap: 34px; align-items: center;
+  padding: 40px 44px; border-radius: 64px; background: rgba(255,255,255,.96);
+  box-shadow: 0 50px 110px rgba(20,32,26,.28), 0 8px 24px rgba(20,32,26,.10); }
+.notify img { width: 124px; height: 124px; border-radius: 28px; flex: none; }
+.notify .meta { display: flex; justify-content: space-between; font-size: 34px; font-weight: 600;
+  color: #6A736D; letter-spacing: .02em; }
+.notify b { display: block; margin-top: 6px; font-size: 46px; font-weight: 700; letter-spacing: -0.015em; }
+.notify span { display: block; margin-top: 4px; font-size: 40px; line-height: 1.3; color: #3E4742; }
 
 /* Privacy slide */
 .privacy { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
-  justify-content: center; padding: 0 100px 80px; text-align: center; }
-.icon { width: 340px; height: 340px; border-radius: 76px; box-shadow: 0 50px 120px rgba(0,0,0,.45); }
-.privacy h1 { margin-top: 120px; font-size: 128px; }
-.privacy .sub { margin-top: 34px; }
-.rows { margin-top: 110px; width: 100%; display: flex; flex-direction: column; gap: 34px; }
-.row { display: flex; align-items: center; gap: 44px; padding: 54px 56px; border-radius: 48px;
-  background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.14); text-align: left; }
+  justify-content: center; padding: 0 80px 40px; text-align: center; }
+.privacy .icon { width: 360px; height: 360px; border-radius: 82px;
+  box-shadow: 0 50px 110px rgba(20,32,26,.28); }
+.privacy h1 { margin-top: 110px; }
+.rows { margin-top: 100px; width: 100%; display: flex; flex-direction: column; gap: 30px; }
+.row { display: flex; align-items: center; gap: 44px; padding: 50px 54px; border-radius: 52px;
+  background: #fff; text-align: left; box-shadow: 0 24px 60px rgba(20,32,26,.10); }
 .row .ic { flex: none; width: 116px; height: 116px; border-radius: 34px; display: grid; place-items: center;
-  background: rgba(200,240,122,.16); color: var(--lime); }
+  background: #E3F5D3; color: var(--green); }
 .row .ic svg { width: 60px; height: 60px; }
 .row b { display: block; font-size: 50px; font-weight: 700; letter-spacing: -0.02em; }
-.row span { display: block; margin-top: 8px; font-size: 38px; line-height: 1.35; color: rgba(255,255,255,.72); }
+.row span { display: block; margin-top: 8px; font-size: 38px; line-height: 1.35; color: #4A534D; }
 """
 
-ICON = {
-    "lock": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
-    "user": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/><path d="M3 3l18 18"/></svg>',
-    "phone": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>',
-    "face": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9v1M15 9v1M12 9v4h-1M9.5 16a3.5 3.5 0 0 0 5 0"/></svg>',
-    "spark": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg>',
-    "export": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>',
+SVG = {
+    "user": '<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M4 21a8 8 0 0 1 16 0"/><path d="M3 3l18 18"/>',
+    "phone": '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',
+    "face": '<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9v1M15 9v1M12 9v4h-1M9.5 16a3.5 3.5 0 0 0 5 0"/>',
+    "spark": '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
 }
 
-CHIP_ICON = {"No account": "user", "Private": "lock", "On your iPhone": "phone"}
+
+def svg(name: str) -> str:
+    return ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+            f'stroke-linecap="round" stroke-linejoin="round">{SVG[name]}</svg>')
 
 
 def headline(text: str) -> str:
-    parts = html.escape(text).split("*")
-    return "".join(f"<em>{p}</em>" if i % 2 else p for i, p in enumerate(parts))
+    return "<br>".join(html.escape(p) for p in text.split("|"))
 
 
-def page(body: str, zoom: float) -> str:
+def page(s: dict, body: str, zoom: float) -> str:
+    top, bottom = s["bg"]
     return f"""<!doctype html><html><head><meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=block" rel="stylesheet">
-<style>{CSS} html {{ zoom: {zoom}; }}</style></head>
-<body><div class="grain"></div>{body}</body></html>"""
+<style>{CSS} html {{ zoom: {zoom}; }} body {{ background: linear-gradient(180deg, {top} 0%, {bottom} 70%); }}</style></head>
+<body><div class="blob" style="width:900px;height:900px;left:-380px;top:1150px"></div>
+<div class="blob" style="width:700px;height:700px;right:-300px;top:420px"></div>{body}</body></html>"""
+
+
+def pop_html(screen: str, crop: tuple, rotate: float = -1.5) -> str:
+    """The crop, enlarged to 1220 wide and centred on where it sits in the phone."""
+    x, y, w, h = crop
+    width = 1220
+    k = width / w
+    in_phone = PHONE_TOP + BEZEL + (y + h / 2) * SCALE  # centre of the crop on the canvas
+    top = in_phone - h * k / 2
+    return (f'<div class="pop" style="top:{top:.0f}px;width:{width}px;height:{h * k:.0f}px;'
+            f'transform:translateX(-50%) rotate({rotate}deg)">'
+            f'<img src="{screen}" style="width:{1320 * k:.0f}px;left:{-x * k:.0f}px;top:{-y * k:.0f}px"></div>')
 
 
 def slide_body(s: dict) -> str:
@@ -158,35 +186,25 @@ def slide_body(s: dict) -> str:
             ("spark", "AI that runs on-device", "Private summaries on supported iPhones."),
         ]
         rows_html = "".join(
-            f'<div class="row"><div class="ic">{ICON[i]}</div><div><b>{t}</b><span>{d}</span></div></div>'
-            for i, t, d in rows
-        )
-        # KINWII_ICON: the icon file to show (default: the brand icon), so the
-        # slide can match the icon in the build being submitted.
-        icon = Path(os.environ.get("KINWII_ICON", HERE.parent / "brand" / "icon-default.png")).resolve().as_uri()
-        return f"""<div class="privacy"><img class="icon" src="{icon}">
-<h1>Private <em>by design</em></h1>
+            f'<div class="row"><div class="ic">{svg(i)}</div><div><b>{t}</b><span>{d}</span></div></div>'
+            for i, t, d in rows)
+        return f"""<div class="privacy"><img class="icon" src="{ICON.as_uri()}">
+<h1>Private<br>by design.</h1>
 <p class="sub">Your goals, plans and journal are yours alone.</p>
 <div class="rows">{rows_html}</div></div>"""
 
     screen = (RAW / s["screen"]).as_uri()
-    chips = ""
-    if s.get("chips"):
-        chips = '<div class="chips">' + "".join(
-            f'<div class="chip">{ICON[CHIP_ICON[c]]}{c}</div>' for c in s["chips"]
-        ) + "</div>"
-    phone_top = 790 if s.get("chips") else 700
-    zoom = ""
-    if s.get("zoom"):
-        x, y, w, h = s["zoom"]["crop"]
-        scale = (1320 - 140) / w
-        zoom = (
-            f'<div class="zoom" style="top:{s["zoom"]["top"]}px;height:{h * scale:.0f}px">'
-            f'<img src="{screen}" style="width:{1320 * scale:.0f}px;left:{-x * scale:.0f}px;top:{-y * scale:.0f}px"></div>'
-        )
-    return f"""<div class="text"><h1>{headline(s["head"])}</h1><p class="sub">{html.escape(s["sub"])}</p>{chips}</div>
-<div class="phone" style="top:{phone_top}px"><div class="screen"><img src="{screen}"><div class="island"></div></div></div>
-{zoom}"""
+    out = (f'<div class="text"><h1>{headline(s["head"])}</h1><p class="sub">{html.escape(s["sub"])}</p></div>'
+           f'<div class="phone" style="top:{PHONE_TOP}px"><div class="screen" style="width:{SCREEN_W}px">'
+           f'<img src="{screen}"><div class="island"></div></div></div>')
+    if s.get("pop"):
+        out += pop_html(screen, s["pop"]["crop"])
+    if s.get("notify"):
+        title, body = s["notify"]
+        out += (f'<div class="notify" style="top:{PHONE_TOP + 150}px;transform:translateX(-50%) rotate(-1.5deg)">'
+                f'<img src="{ICON.as_uri()}"><div style="flex:1"><div class="meta"><span>KINWII</span>'
+                f'<span>now</span></div><b>{html.escape(title)}</b><span>{html.escape(body)}</span></div></div>')
+    return out
 
 
 def render(only: set[str] | None = None) -> None:
@@ -197,12 +215,12 @@ def render(only: set[str] | None = None) -> None:
             if only and s["id"] not in only:
                 continue
             src = out / f"{s['id']}.html"
-            src.write_text(page(slide_body(s), w / 1320))
+            src.write_text(page(s, slide_body(s), w / 1320))
             png = out / f"{s['id']}.png"
             subprocess.run(
                 [CHROME, "--headless=new", "--hide-scrollbars", "--force-device-scale-factor=1",
                  f"--window-size={w},{h}", "--virtual-time-budget=6000",
-                 "--default-background-color=00000000", f"--screenshot={png}", src.as_uri()],
+                 f"--screenshot={png}", src.as_uri()],
                 check=True, capture_output=True,
             )
             src.unlink()

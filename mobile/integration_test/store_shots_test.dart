@@ -8,7 +8,8 @@ import 'app_test.dart' show waitFor, tapOn, settle;
 
 /// Opens each screen for App Store screenshots (see marketing/appstore).
 /// Run on a fresh iPhone 6.9" simulator with KINWII_DEMO=true and
-/// KINWII_PRO=true; capture with `xcrun simctl io <device> screenshot` at
+/// KINWII_PRO=true (and KINWII_DEMO_DATE=2026-12-03, a Thursday, for a
+/// lived-in week); capture with `xcrun simctl io <device> screenshot` at
 /// each "SHOT <name>" line into marketing/appstore/raw/.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();

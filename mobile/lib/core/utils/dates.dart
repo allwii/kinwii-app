@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:intl/intl.dart';
 
 /// Date helpers. Days and weeks are stored as ISO `YYYY-MM-DD` strings so
@@ -8,7 +9,12 @@ class Dates {
 
   static final _keyFormat = DateFormat('yyyy-MM-dd');
 
-  static DateTime today() => dateOnly(DateTime.now());
+  /// Debug only (store screenshots): --dart-define=KINWII_DEMO_DATE=2026-12-03
+  /// pins "today", so the demo week looks the same on any day.
+  static const _demoDate = String.fromEnvironment('KINWII_DEMO_DATE');
+
+  static DateTime today() =>
+      kDebugMode && _demoDate.isNotEmpty ? DateTime.parse(_demoDate) : dateOnly(DateTime.now());
 
   static DateTime dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);
 
