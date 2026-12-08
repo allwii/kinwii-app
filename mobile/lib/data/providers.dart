@@ -10,6 +10,7 @@ import 'database.dart';
 import 'plan_limits.dart';
 import 'repositories/goal_repository.dart';
 import 'repositories/journal_repository.dart';
+import 'repositories/routine_repository.dart';
 import 'repositories/settings_repository.dart';
 import 'repositories/task_repository.dart';
 import 'repositories/week_repository.dart';
@@ -31,6 +32,7 @@ final settingsRepoProvider =
 final backupServiceProvider =
     Provider((ref) => BackupService(ref.watch(databaseProvider)));
 final aiServiceProvider = Provider((ref) => AiService());
+final routineRepoProvider = Provider((ref) => RoutineRepository(ref.watch(databaseProvider)));
 final planLimitsProvider = Provider((ref) => PlanLimits(ref.watch(databaseProvider)));
 
 /// Days planned so far (counts toward the free plan's limit).
@@ -77,6 +79,8 @@ final weekTasksProvider = StreamProvider.family<List<TaskItem>, String>(
 final reflectedDaysProvider = StreamProvider.family<Set<String>, String>(
     (ref, weekStart) =>
         ref.watch(journalRepoProvider).watchReflectedDays(weekStart));
+final weekDaysProvider = StreamProvider.family<List<Day>, String>(
+    (ref, weekStart) => ref.watch(journalRepoProvider).watchDaysOfWeek(weekStart));
 final weekEntriesProvider = StreamProvider.family<List<Entry>, String>(
     (ref, weekStart) =>
         ref.watch(journalRepoProvider).watchEntriesForWeek(weekStart));
@@ -93,3 +97,20 @@ final dayProvider = StreamProvider.family<Day?, String>(
     (ref, date) => ref.watch(journalRepoProvider).watchDay(date));
 final dayEntriesProvider = StreamProvider.family<List<Entry>, String>(
     (ref, date) => ref.watch(journalRepoProvider).watchEntriesForDay(date));
+
+// --- Routines ---
+
+final activeRoutinesProvider = StreamProvider<List<Routine>>(
+    (ref) => ref.watch(routineRepoProvider).watchActive());
+final allRoutinesProvider = StreamProvider<List<Routine>>(
+    (ref) => ref.watch(routineRepoProvider).watchAll());
+
+/// Routine ids done on a day.
+final routinesDoneProvider = StreamProvider.family<Set<int>, String>(
+    (ref, date) => ref.watch(routineRepoProvider).watchDoneOn(date));
+
+/// The week's checks, by routine id.
+final weekRoutineChecksProvider = StreamProvider.family<Map<int, Set<String>>, String>(
+    (ref, weekStart) => ref
+        .watch(routineRepoProvider)
+        .watchChecks(weekStart, Dates.addDaysKey(weekStart, 6)));

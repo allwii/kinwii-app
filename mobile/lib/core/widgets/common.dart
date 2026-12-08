@@ -12,6 +12,7 @@ extension EntryKindUi on EntryKind {
         EntryKind.mistake => 'Mistake',
         EntryKind.improvement => 'Improvement',
         EntryKind.note => 'Note',
+        EntryKind.decision => 'Decision',
       };
 
   String get pluralLabel => switch (this) {
@@ -19,6 +20,7 @@ extension EntryKindUi on EntryKind {
         EntryKind.mistake => 'Mistakes',
         EntryKind.improvement => 'Improvements',
         EntryKind.note => 'Notes',
+        EntryKind.decision => 'Decisions',
       };
 
   IconData get icon => switch (this) {
@@ -26,6 +28,7 @@ extension EntryKindUi on EntryKind {
         EntryKind.mistake => Icons.error_outline,
         EntryKind.improvement => Icons.trending_up,
         EntryKind.note => Icons.notes,
+        EntryKind.decision => Icons.alt_route,
       };
 
   Color get color => switch (this) {
@@ -33,6 +36,7 @@ extension EntryKindUi on EntryKind {
         EntryKind.mistake => AppColors.mistake,
         EntryKind.improvement => AppColors.improvement,
         EntryKind.note => AppColors.note,
+        EntryKind.decision => AppColors.decision,
       };
 
   Color get background => switch (this) {
@@ -40,6 +44,7 @@ extension EntryKindUi on EntryKind {
         EntryKind.mistake => AppColors.mistakeBg,
         EntryKind.improvement => AppColors.improvementBg,
         EntryKind.note => AppColors.noteBg,
+        EntryKind.decision => AppColors.decisionBg,
       };
 }
 

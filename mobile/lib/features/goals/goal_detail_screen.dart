@@ -146,7 +146,7 @@ class _GoalDetailScreenState extends ConsumerState<GoalDetailScreen> {
                 selected: _kind == null,
                 onSelected: (_) => setState(() => _kind = null),
               ),
-              for (final k in [EntryKind.learning, EntryKind.mistake, EntryKind.improvement])
+              for (final k in [EntryKind.learning, EntryKind.mistake, EntryKind.improvement, EntryKind.decision])
                 KindChip(k, selected: _kind == k, onTap: () => setState(() => _kind = _kind == k ? null : k)),
             ],
           ),

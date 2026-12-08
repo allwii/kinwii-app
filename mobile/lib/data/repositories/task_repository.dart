@@ -25,6 +25,9 @@ class TaskRepository {
         ..orderBy(_order))
       .get();
 
+  Future<TaskItem?> byId(int id) =>
+      (_db.select(_db.tasks)..where((t) => t.id.equals(id))).getSingleOrNull();
+
   /// All tasks dated within the week starting [weekStart].
   Stream<List<TaskItem>> watchWeek(String weekStart) {
     final end = Dates.addDaysKey(weekStart, 6);

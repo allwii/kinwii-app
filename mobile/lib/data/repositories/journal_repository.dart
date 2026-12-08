@@ -42,6 +42,34 @@ class JournalRepository {
         .write(DaysCompanion(reflectedAt: Value(DateTime.now())));
   }
 
+  /// Mood, 1 (low) to 5 (great); null clears it.
+  Future<void> setMood(String date, int? mood) async {
+    await _ensureDay(date);
+    await (_db.update(_db.days)..where((d) => d.date.equals(date)))
+        .write(DaysCompanion(mood: Value(mood)));
+  }
+
+  Future<void> setSteady(String date, Steadiness? steady) async {
+    await _ensureDay(date);
+    await (_db.update(_db.days)..where((d) => d.date.equals(date)))
+        .write(DaysCompanion(steady: Value(steady)));
+  }
+
+  Future<void> setMoodNote(String date, String? note) async {
+    await _ensureDay(date);
+    await (_db.update(_db.days)..where((d) => d.date.equals(date)))
+        .write(DaysCompanion(moodNote: Value(_blankToNull(note))));
+  }
+
+  /// The week's day rows (only days that have one), in date order.
+  Stream<List<Day>> watchDaysOfWeek(String weekStart) {
+    final end = Dates.addDaysKey(weekStart, 6);
+    return (_db.select(_db.days)
+          ..where((d) => d.date.isBiggerOrEqualValue(weekStart) & d.date.isSmallerOrEqualValue(end))
+          ..orderBy([(d) => OrderingTerm(expression: d.date)]))
+        .watch();
+  }
+
   /// Day keys within the week that have a completed reflection.
   Stream<Set<String>> watchReflectedDays(String weekStart) {
     final end = Dates.addDaysKey(weekStart, 6);
@@ -95,6 +123,7 @@ class JournalRepository {
     required String body,
     int? goalId,
     EntrySource source = EntrySource.typed,
+    bool? longTerm,
   }) async {
     await _ensureDay(date);
     return _db.into(_db.entries).insert(EntriesCompanion.insert(
@@ -103,16 +132,18 @@ class JournalRepository {
           body: body.trim(),
           goalId: Value(goalId),
           source: Value(source),
+          longTerm: Value(kind == EntryKind.decision ? longTerm : null),
         ));
   }
 
   Future<void> updateEntry(int id,
-          {required String body, required EntryKind kind, int? goalId}) =>
+          {required String body, required EntryKind kind, int? goalId, bool? longTerm}) =>
       (_db.update(_db.entries)..where((e) => e.id.equals(id))).write(
         EntriesCompanion(
           body: Value(body.trim()),
           kind: Value(kind),
           goalId: Value(goalId),
+          longTerm: Value(kind == EntryKind.decision ? longTerm : null),
         ),
       );
 

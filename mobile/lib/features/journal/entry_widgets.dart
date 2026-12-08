@@ -35,6 +35,7 @@ class _EntrySheetState extends ConsumerState<_EntrySheet> {
   late final _text = TextEditingController(text: widget.entry?.body ?? '');
   late EntryKind _kind = widget.kind;
   late int? _goalId = widget.entry?.goalId;
+  late bool? _longTerm = widget.entry?.longTerm;
   bool _goalTouched = false;
 
   @override
@@ -49,10 +50,16 @@ class _EntrySheetState extends ConsumerState<_EntrySheet> {
     final repo = ref.read(journalRepoProvider);
     if (widget.entry == null) {
       await repo.addEntry(
-          date: widget.date, kind: _kind, body: body, goalId: _goalId, source: widget.source);
+          date: widget.date,
+          kind: _kind,
+          body: body,
+          goalId: _goalId,
+          source: widget.source,
+          longTerm: _longTerm);
       Analytics.track('entry_added', {'kind': _kind.name, 'source': widget.source.name});
     } else {
-      await repo.updateEntry(widget.entry!.id, body: body, kind: _kind, goalId: _goalId);
+      await repo.updateEntry(widget.entry!.id,
+          body: body, kind: _kind, goalId: _goalId, longTerm: _longTerm);
     }
     if (mounted) Navigator.pop(context);
   }
@@ -87,6 +94,10 @@ class _EntrySheetState extends ConsumerState<_EntrySheet> {
           style: const TextStyle(fontSize: 16, height: 1.6),
           decoration: InputDecoration(hintText: _hint(_kind)),
         ),
+        if (_kind == EntryKind.decision) ...[
+          const SizedBox(height: 12),
+          LongTermChoice(value: _longTerm, onChanged: (v) => setState(() => _longTerm = v)),
+        ],
         if (goals.isNotEmpty) ...[
           const SizedBox(height: 12),
           Wrap(
@@ -130,6 +141,7 @@ String _hint(EntryKind kind) => switch (kind) {
       EntryKind.mistake => 'What went wrong? Be honest, not harsh.',
       EntryKind.improvement => 'What will you do differently?',
       EntryKind.note => 'Anything worth remembering',
+      EntryKind.decision => 'What did you decide, and why?',
     };
 
 /// A journal entry card: kind marker, body, optional goal and task link.
@@ -166,11 +178,13 @@ class EntryCard extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(entry.body, style: const TextStyle(fontSize: 15, height: 1.5)),
-                  if (showDate || goal != null || entry.taskId != null)
+                  if (showDate || goal != null || entry.taskId != null || entry.longTerm != null)
                     Padding(
                       padding: const EdgeInsets.only(top: 4),
                       child: Text(
                         [
+                          if (entry.longTerm == true) 'thought long term',
+                          if (entry.longTerm == false) 'rushed',
                           if (showDate) entry.date,
                           if (goal != null) goal.title,
                           if (entry.taskId != null) 'turned into a task',
@@ -185,6 +199,36 @@ class EntryCard extends ConsumerWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// For a decision: was it thought through for the long term, or rushed?
+class LongTermChoice extends StatelessWidget {
+  const LongTermChoice({super.key, required this.value, required this.onChanged});
+  final bool? value;
+  final ValueChanged<bool?> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        const Text('I thought it through:',
+            style: TextStyle(fontSize: 13, color: AppColors.contentSecondary)),
+        ChoiceChip(
+          label: const Text('Long term'),
+          selected: value == true,
+          onSelected: (sel) => onChanged(sel ? true : null),
+        ),
+        ChoiceChip(
+          label: const Text('Rushed'),
+          selected: value == false,
+          onSelected: (sel) => onChanged(sel ? false : null),
+        ),
+      ],
     );
   }
 }

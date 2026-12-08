@@ -13,8 +13,12 @@ enum PriorityStatus { open, done, dropped }
 
 enum TaskStatus { open, done, dropped }
 
-/// Journal entry kinds. `note` is a free capture that isn't one of the three.
-enum EntryKind { learning, mistake, improvement, note }
+/// Journal entry kinds. `note` is a free capture that isn't one of the others.
+/// New kinds go at the end: entries store the name.
+enum EntryKind { learning, mistake, improvement, note, decision }
+
+/// Whether you stayed steady under pressure, from the evening reflection.
+enum Steadiness { no, mostly, yes }
 
 enum EntrySource { typed, captured, aiSorted }
 
@@ -91,6 +95,13 @@ class Days extends Table {
   TextColumn get freeWrite => text().nullable()();
   DateTimeColumn get reflectedAt => dateTime().nullable()();
 
+  /// Mood, 1 (low) to 5 (great).
+  IntColumn get mood => integer().nullable()();
+  TextColumn get steady => textEnum<Steadiness>().nullable()();
+
+  /// What moved the mood (optional).
+  TextColumn get moodNote => text().nullable()();
+
   @override
   Set<Column> get primaryKey => {date};
 }
@@ -109,11 +120,46 @@ class Entries extends Table {
   TextColumn get source =>
       textEnum<EntrySource>().withDefault(Constant(EntrySource.typed.name))();
 
+  /// Decisions only: thought through for the long term (true) or rushed (false).
+  BoolColumn get longTerm => boolean().nullable()();
+
   /// Set when an improvement was turned into a task.
   IntColumn get taskId => integer()
       .nullable()
       .references(Tasks, #id, onDelete: KeyAction.setNull)();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+}
+
+/// Something you do again and again (post a video, an hour of SEO), on set
+/// weekdays. Unlike a task it never carries over: a missed day is just missed.
+class Routines extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get title => text()();
+  IntColumn get goalId => integer()
+      .nullable()
+      .references(Goals, #id, onDelete: KeyAction.setNull)();
+
+  /// Weekdays it's on, as bits: Monday = 1 << 0 … Sunday = 1 << 6.
+  IntColumn get weekdays => integer().withDefault(const Constant(127))();
+  BoolColumn get active => boolean().withDefault(const Constant(true))();
+  IntColumn get sortOrder => integer().withDefault(const Constant(0))();
+
+  /// YYYY-MM-DD: days before this don't count against it.
+  TextColumn get startDate => text()();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+}
+
+/// A routine done on a day.
+class RoutineChecks extends Table {
+  IntColumn get routineId =>
+      integer().references(Routines, #id, onDelete: KeyAction.cascade)();
+
+  /// YYYY-MM-DD
+  TextColumn get date => text()();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+
+  @override
+  Set<Column> get primaryKey => {routineId, date};
 }
 
 /// Key-value app settings. Values are JSON-encoded.
@@ -126,7 +172,7 @@ class Settings extends Table {
 }
 
 @DriftDatabase(
-    tables: [Goals, Weeks, Priorities, Tasks, Days, Entries, Settings])
+    tables: [Goals, Weeks, Priorities, Tasks, Days, Entries, Settings, Routines, RoutineChecks])
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
@@ -134,10 +180,23 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.memory() : super(NativeDatabase.memory());
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
+        onCreate: (m) => m.createAll(),
+        onUpgrade: (m, from, to) async {
+          if (from < 2) {
+            await m.createTable(routines);
+            await m.createTable(routineChecks);
+          }
+          if (from < 3) {
+            await m.addColumn(days, days.mood);
+            await m.addColumn(days, days.steady);
+            await m.addColumn(days, days.moodNote);
+            await m.addColumn(entries, entries.longTerm);
+          }
+        },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');
         },

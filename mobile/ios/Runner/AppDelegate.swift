@@ -121,6 +121,8 @@ struct SortedJournal {
   var mistakes: [String]
   @Guide(description: "Things the person says they will do differently next time", .maximumCount(3))
   var improvements: [String]
+  @Guide(description: "Decisions the person made or committed to today, each with what they chose", .maximumCount(2))
+  var decisions: [String]
 }
 
 @available(iOS 26.0, *)
@@ -154,7 +156,7 @@ enum KinwiiGenerator {
     case "sort":
       let r = try await session.respond(to: prompt, generating: SortedJournal.self)
       return items("learning", r.content.learnings) + items("mistake", r.content.mistakes)
-        + items("improvement", r.content.improvements)
+        + items("improvement", r.content.improvements) + items("decision", r.content.decisions)
     case "task":
       let r = try await session.respond(to: prompt, generating: TaskDraft.self)
       return items("task", [r.content.task])

@@ -10,6 +10,9 @@ class PlanLimits {
 
   static const freeGoals = 1;
 
+  /// Active routines on the free plan.
+  static const freeRoutines = 1;
+
   /// Days the free plan can plan: a day counts once it has a task dated on it
   /// or a finished reflection. Days without planning don't use any up, so
   /// skipping a weekend costs nothing.

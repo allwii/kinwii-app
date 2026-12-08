@@ -38,6 +38,7 @@ const defaultPrompts = [
   'What did I learn today?',
   'What went wrong, or what mistake did I make?',
   'What will I do differently?',
+  'What did I decide today? Did I think long term?',
 ];
 
 class AppSettings {
@@ -113,7 +114,11 @@ class AppSettings {
 
   factory AppSettings.fromJson(Map<String, dynamic> j) {
     const d = AppSettings();
-    final prompts = (j['prompts'] as List?)?.cast<String>();
+    // Prompts saved before a kind was added get its default.
+    final saved = (j['prompts'] as List?)?.cast<String>();
+    final prompts = saved == null
+        ? null
+        : [...saved, ...defaultPrompts.skip(saved.length)].take(defaultPrompts.length).toList();
     return AppSettings(
       onboardingComplete: j['onboardingComplete'] as bool? ?? false,
       reflectionMode: ReflectionMode.values.firstWhere(
@@ -127,7 +132,7 @@ class AppSettings {
       lockEnabled: j['lockEnabled'] as bool? ?? false,
       analyticsEnabled: j['analyticsEnabled'] as bool? ?? true,
       aiEnabled: j['aiEnabled'] as bool? ?? true,
-      prompts: (prompts != null && prompts.length == 3) ? prompts : defaultPrompts,
+      prompts: prompts ?? defaultPrompts,
     );
   }
 }

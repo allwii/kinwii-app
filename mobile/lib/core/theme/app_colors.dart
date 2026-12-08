@@ -34,6 +34,8 @@ class AppColors {
   static const mistakeBg = Color(0xFFFEF3E2);
   static const improvement = Color(0xFF1D4ED8); // 5.9:1
   static const improvementBg = Color(0xFFEAF1FE);
+  static const decision = Color(0xFF6D28D9);
+  static const decisionBg = Color(0xFFF3EEFE);
   static const note = Color(0xFF4A534D);
   static const noteBg = Color(0xFFEEF1EB);
 

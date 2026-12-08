@@ -76,6 +76,27 @@ class JournalDayScreen extends ConsumerWidget {
                 ),
               ),
           ],
+          if (day?.mood != null || day?.steady != null) ...[
+            const SizedBox(height: 24),
+            const SectionLabel('Mood'),
+            Text(
+              [
+                if (day!.mood != null) const ['Low', 'Down', 'Okay', 'Good', 'Great'][day.mood! - 1],
+                if (day.steady != null)
+                  switch (day.steady!) {
+                    Steadiness.yes => 'stayed steady',
+                    Steadiness.mostly => 'mostly steady',
+                    Steadiness.no => 'not steady',
+                  },
+              ].join(' · '),
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+            ),
+            if (day.moodNote != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(day.moodNote!, style: const TextStyle(color: AppColors.contentSecondary, height: 1.5)),
+              ),
+          ],
           if (day?.freeWrite != null) ...[
             const SizedBox(height: 24),
             const SectionLabel('Journal'),

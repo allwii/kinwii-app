@@ -16,6 +16,7 @@ import '../../services/analytics_service.dart';
 import '../../services/subscription_service.dart';
 import '../journal/entry_widgets.dart';
 import '../paywall/pro_widgets.dart';
+import '../routines/routine_widgets.dart';
 import 'priority_sheet.dart';
 
 /// Sunday flow: look back → entries → write → plan next week.
@@ -172,12 +173,14 @@ class _LookBackStep extends ConsumerWidget {
             _Stat(value: '${reflected.length}/7', label: 'days reflected'),
           ],
         ),
+        _MoodAndDecisions(weekStart: weekStart),
         const SizedBox(height: 24),
         const SectionLabel('Priorities'),
         if (priorities.isEmpty)
           const Text('No priorities were set this week.',
               style: TextStyle(color: AppColors.contentSecondary)),
         for (final p in priorities) _PriorityReviewRow(item: p, tasks: tasks),
+        RoutinesReview(weekStart: weekStart),
         if (isPro && carried.isNotEmpty) ...[
           const SizedBox(height: 24),
           const SectionLabel('Kept getting pushed'),
@@ -218,6 +221,107 @@ class _LookBackStep extends ConsumerWidget {
             ),
         ],
       ],
+    );
+  }
+}
+
+/// The week's mood (a bar per day), how steady it was, and how many
+/// decisions were thought through for the long term.
+class _MoodAndDecisions extends ConsumerWidget {
+  const _MoodAndDecisions({required this.weekStart});
+  final String weekStart;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final days = ref.watch(weekDaysProvider(weekStart)).valueOrNull ?? [];
+    final entries = ref.watch(weekEntriesProvider(weekStart)).valueOrNull ?? [];
+    final byDate = {for (final d in days) d.date: d};
+    final moods = days.where((d) => d.mood != null).toList();
+    final steadyDays = days.where((d) => d.steady != null).toList();
+    final decisions = entries.where((e) => e.kind == EntryKind.decision).toList();
+    if (moods.isEmpty && steadyDays.isEmpty && decisions.isEmpty) return const SizedBox.shrink();
+
+    final avg = moods.isEmpty ? null : moods.map((d) => d.mood!).reduce((a, b) => a + b) / moods.length;
+    final steady = steadyDays.where((d) => d.steady == Steadiness.yes).length;
+    final lowest = moods.isEmpty ? null : (moods.toList()..sort((a, b) => a.mood!.compareTo(b.mood!))).first;
+    final longTerm = decisions.where((e) => e.longTerm == true).length;
+    final rushed = decisions.where((e) => e.longTerm == false).length;
+    const letters = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const SectionLabel('Mood & decisions'),
+          KinwiiCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (moods.isNotEmpty) ...[
+                  SizedBox(
+                    height: 64,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        for (var i = 0; i < 7; i++)
+                          Expanded(
+                            child: Builder(builder: (context) {
+                              final mood = byDate[Dates.addDaysKey(weekStart, i)]?.mood;
+                              return Column(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                children: [
+                                  Container(
+                                    width: 18,
+                                    height: mood == null ? 3 : mood * 8.0,
+                                    decoration: BoxDecoration(
+                                      color: mood == null
+                                          ? AppColors.borderSubtle
+                                          : mood <= 2
+                                              ? AppColors.mistake
+                                              : AppColors.kiwi400,
+                                      borderRadius: BorderRadius.circular(4),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(letters[i],
+                                      style: const TextStyle(fontSize: 11, color: AppColors.contentTertiary)),
+                                ],
+                              );
+                            }),
+                          ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+                Text(
+                  [
+                    if (avg != null) 'Mood ${avg.toStringAsFixed(1)} of 5',
+                    if (steadyDays.isNotEmpty) 'steady $steady of ${steadyDays.length} days',
+                  ].join(' · '),
+                  style: const TextStyle(fontWeight: FontWeight.w500),
+                ),
+                if (lowest != null && lowest.mood! <= 3 && lowest.moodNote != null) ...[
+                  const SizedBox(height: 4),
+                  Text('Lowest: ${Dates.dayLabel(lowest.date)} — ${lowest.moodNote}',
+                      style: const TextStyle(fontSize: 13, color: AppColors.contentSecondary)),
+                ],
+                if (decisions.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    '${decisions.length} decision${decisions.length == 1 ? '' : 's'}'
+                    '${longTerm > 0 ? ' · $longTerm thought long term' : ''}'
+                    '${rushed > 0 ? ' · $rushed rushed' : ''}',
+                    style: TextStyle(
+                        fontSize: 13, color: rushed > longTerm ? AppColors.mistake : AppColors.contentSecondary),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -394,7 +498,7 @@ class _EntriesStepState extends ConsumerState<_EntriesStep> {
             'No learnings, mistakes or improvements this week. That\'s what the evening reflection is for. Even two lines a day add up.',
             style: TextStyle(color: AppColors.contentSecondary, height: 1.5),
           ),
-        for (final kind in [EntryKind.learning, EntryKind.mistake, EntryKind.improvement, EntryKind.note])
+        for (final kind in [EntryKind.learning, EntryKind.mistake, EntryKind.improvement, EntryKind.decision, EntryKind.note])
           if (entries.any((e) => e.kind == kind)) ...[
             SectionLabel('${kind.pluralLabel} · ${entries.where((e) => e.kind == kind).length}'),
             for (final e in entries.where((e) => e.kind == kind))

@@ -487,8 +487,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   'Each evening takes about 5 minutes. You can switch any time.'),
               _OptionTile(
                 icon: Icons.checklist_rtl,
-                label: 'Answer three questions',
-                detail: 'What did I learn? What went wrong? What will I do differently?',
+                label: 'Answer a few questions',
+                detail: 'How was my mood? What did I learn? What went wrong? What will I do differently? What did I decide?',
                 selected: _mode == ReflectionMode.prompts,
                 onTap: () => setState(() => _mode = ReflectionMode.prompts),
               ),

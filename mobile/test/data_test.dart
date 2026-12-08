@@ -1,6 +1,9 @@
 import 'dart:convert';
 
+import 'dart:io';
+
 import 'package:drift/drift.dart' show driftRuntimeOptions;
+import 'package:drift/native.dart';
 import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,6 +13,7 @@ import 'package:kinwii/data/database.dart';
 import 'package:kinwii/data/plan_limits.dart';
 import 'package:kinwii/data/repositories/goal_repository.dart';
 import 'package:kinwii/data/repositories/journal_repository.dart';
+import 'package:kinwii/data/repositories/routine_repository.dart';
 import 'package:kinwii/data/repositories/settings_repository.dart';
 import 'package:kinwii/data/repositories/task_repository.dart';
 import 'package:kinwii/data/repositories/week_repository.dart';
@@ -261,6 +265,11 @@ void main() {
       expect(r.value.map((i) => i.kind), [EntryKind.learning, EntryKind.mistake, EntryKind.improvement]);
     });
 
+    test('keyword sort spots a decision', () async {
+      final r = await ai.sortFreeWrite('I decided to build referrals before running more ads.');
+      expect(r.value.single.kind, EntryKind.decision);
+    });
+
     test('turns an improvement into a short task', () async {
       final r = await ai.improvementToTask('Next time I will block mornings for deep work.');
       expect(r.value, 'Block mornings for deep work');
@@ -270,6 +279,147 @@ void main() {
       final r = await ai.weeklySummary(
           entries: const [], focusDone: 2, focusPlanned: 3, priorities: const ['x'], mostCarried: const []);
       expect(r, isNull);
+    });
+  });
+
+  group('Routines', () {
+    test('weekday masks and labels', () {
+      expect(Weekdays.includes(Weekdays.workdays, '2026-12-07'), isTrue); // Monday
+      expect(Weekdays.includes(Weekdays.workdays, '2026-12-12'), isFalse); // Saturday
+      expect(Weekdays.label(Weekdays.everyDay), 'Every day');
+      expect(Weekdays.label(Weekdays.workdays), 'Weekdays');
+      expect(Weekdays.label(Weekdays.bit(1) | Weekdays.bit(3) | Weekdays.bit(5)), 'Mon, Wed, Fri');
+    });
+
+    test('checks toggle once per day and never carry over', () async {
+      final repo = RoutineRepository(db);
+      final id = await repo.add(title: 'Post a video');
+      final today = Dates.todayKey();
+      await repo.setDone(id, today, true);
+      await repo.setDone(id, today, true); // a second tap the same day is a no-op
+      expect(await repo.watchDoneOn(today).first, {id});
+      expect(await repo.watchDoneOn(Dates.addDaysKey(today, 1)).first, isEmpty);
+      await repo.setDone(id, today, false);
+      expect(await repo.watchDoneOn(today).first, isEmpty);
+      expect(await tasks.watchOverdue(Dates.addDaysKey(today, 1)).first, isEmpty);
+    });
+
+    test('tally counts scheduled days from the start up to today', () async {
+      final repo = RoutineRepository(db);
+      final id = await repo.add(title: 'SEO', weekdays: Weekdays.workdays);
+      final r = (await repo.watchActive().first).single.copyWith(startDate: '2026-12-08');
+      final days = Dates.daysOfWeek('2026-12-07');
+      // Started Tuesday; it's Friday: Tue–Thu are due, and Friday isn't
+      // missed until it ends. Done Tue and Thu, plus an unscheduled Saturday.
+      final t = RoutineRepository.tally(r, days, {'2026-12-08', '2026-12-10', '2026-12-12'}, '2026-12-11');
+      expect(t.due, 3);
+      expect(t.done, 3);
+      // Done today: today counts.
+      expect(RoutineRepository.tally(r, days, {'2026-12-11'}, '2026-12-11').due, 4);
+      expect(id, r.id);
+    });
+
+    test('deleting a routine removes its checks', () async {
+      final repo = RoutineRepository(db);
+      final id = await repo.add(title: 'Walk');
+      await repo.setDone(id, Dates.todayKey(), true);
+      await repo.delete(id);
+      expect(await repo.watchChecks('2000-01-01', '2100-01-01').first, isEmpty);
+      expect(await repo.countActive(), 0);
+    });
+
+    test('backups include routines', () async {
+      final repo = RoutineRepository(db);
+      final id = await repo.add(title: 'Post a video');
+      await repo.setDone(id, Dates.todayKey(), true);
+      final backup = BackupService(db);
+      final json = jsonEncode(await backup.exportJson());
+
+      final other = AppDatabase.memory();
+      await BackupService(other).importJson(json);
+      expect((await RoutineRepository(other).watchActive().first).single.title, 'Post a video');
+      expect(await RoutineRepository(other).watchDoneOn(Dates.todayKey()).first, {id});
+      await other.close();
+    });
+
+    test('a version 1 database upgrades and keeps its data', () async {
+      final dir = await Directory.systemTemp.createTemp('kinwii_migration');
+      final file = File('${dir.path}/kinwii.sqlite');
+      final v2 = AppDatabase(NativeDatabase(file));
+      await GoalRepository(v2).create(title: 'Launch', targetDate: '2027-01-01');
+      // Make it look like the shipped version 1 schema.
+      await v2.customStatement('DROP TABLE routine_checks');
+      await v2.customStatement('DROP TABLE routines');
+      await v2.customStatement('ALTER TABLE days DROP COLUMN mood');
+      await v2.customStatement('ALTER TABLE days DROP COLUMN steady');
+      await v2.customStatement('ALTER TABLE days DROP COLUMN mood_note');
+      await v2.customStatement('ALTER TABLE entries DROP COLUMN long_term');
+      await v2.customStatement('PRAGMA user_version = 1');
+      await v2.close();
+
+      final upgraded = AppDatabase(NativeDatabase(file));
+      expect((await GoalRepository(upgraded).watchActive().first).single.title, 'Launch');
+      final repo = RoutineRepository(upgraded);
+      await repo.add(title: 'Post a video');
+      expect(await repo.countActive(), 1);
+      await upgraded.close();
+      await dir.delete(recursive: true);
+    });
+  });
+
+  group('Mood & decisions', () {
+    test('mood, steadiness and note save on the day', () async {
+      const d = '2026-12-07';
+      await journal.setMood(d, 4);
+      await journal.setSteady(d, Steadiness.mostly);
+      await journal.setMoodNote(d, '  Calm after the walk ');
+      final day = await journal.day(d);
+      expect(day!.mood, 4);
+      expect(day.steady, Steadiness.mostly);
+      expect(day.moodNote, 'Calm after the walk');
+      await journal.setMood(d, null);
+      expect((await journal.day(d))!.mood, isNull);
+      expect((await journal.watchDaysOfWeek('2026-12-07').first).single.date, d);
+    });
+
+    test('only decisions keep a long-term answer', () async {
+      final id = await journal.addEntry(
+          date: '2026-12-07', kind: EntryKind.decision, body: 'Build referrals first', longTerm: true);
+      final other = await journal.addEntry(
+          date: '2026-12-07', kind: EntryKind.learning, body: 'x', longTerm: true);
+      final entries = await journal.entriesForDay('2026-12-07');
+      expect(entries.firstWhere((e) => e.id == id).longTerm, isTrue);
+      expect(entries.firstWhere((e) => e.id == other).longTerm, isNull);
+      await journal.updateEntry(id, body: 'Build referrals first', kind: EntryKind.decision, longTerm: false);
+      expect((await journal.entriesForDay('2026-12-07')).firstWhere((e) => e.id == id).longTerm, isFalse);
+    });
+
+    test('prompts saved before decisions get the decision prompt', () {
+      final s = AppSettings.fromJson({
+        'prompts': ['A?', 'B?', 'C?']
+      });
+      expect(s.prompts, ['A?', 'B?', 'C?', defaultPrompts[3]]);
+    });
+
+    test('a version 2 database upgrades to mood and decisions', () async {
+      final dir = await Directory.systemTemp.createTemp('kinwii_v2');
+      final file = File('${dir.path}/kinwii.sqlite');
+      final db3 = AppDatabase(NativeDatabase(file));
+      await JournalRepository(db3).addEntry(date: '2026-12-01', kind: EntryKind.learning, body: 'Old');
+      await db3.customStatement('ALTER TABLE days DROP COLUMN mood');
+      await db3.customStatement('ALTER TABLE days DROP COLUMN steady');
+      await db3.customStatement('ALTER TABLE days DROP COLUMN mood_note');
+      await db3.customStatement('ALTER TABLE entries DROP COLUMN long_term');
+      await db3.customStatement('PRAGMA user_version = 2');
+      await db3.close();
+
+      final upgraded = AppDatabase(NativeDatabase(file));
+      final j = JournalRepository(upgraded);
+      expect((await j.entriesForDay('2026-12-01')).single.body, 'Old');
+      await j.setMood('2026-12-01', 5);
+      expect((await j.day('2026-12-01'))!.mood, 5);
+      await upgraded.close();
+      await dir.delete(recursive: true);
     });
   });
 }

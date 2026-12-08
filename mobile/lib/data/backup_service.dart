@@ -24,6 +24,8 @@ class BackupService {
         _db.days,
         _db.entries,
         _db.settings,
+        _db.routines,
+        _db.routineChecks,
       ];
 
   Future<Map<String, dynamic>> exportJson() async {

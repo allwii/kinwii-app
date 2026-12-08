@@ -5,6 +5,7 @@ import '../core/utils/dates.dart';
 import 'database.dart';
 import 'repositories/goal_repository.dart';
 import 'repositories/journal_repository.dart';
+import 'repositories/routine_repository.dart';
 import 'repositories/settings_repository.dart';
 import 'repositories/task_repository.dart';
 import 'repositories/week_repository.dart';
@@ -113,4 +114,41 @@ Future<void> seedDemoDataIfRequested(AppDatabase db) async {
   await entry(today, EntryKind.learning, 'A short demo video answers most questions before the call.');
 
   await SettingsRepository(db).update((s) => s.copyWith(onboardingComplete: true));
+
+  // Routines, started last week, done on most days so far.
+  final routines = RoutineRepository(db);
+  Future<void> routine(String title, int weekdays, List<int> doneOffsets) async {
+    final id = await routines.add(title: title, goalId: goalId, weekdays: weekdays);
+    await (db.update(db.routines)..where((r) => r.id.equals(id)))
+        .write(RoutinesCompanion(startDate: Value(lastWeek)));
+    for (final o in doneOffsets) {
+      await routines.setDone(id, day(o), true);
+    }
+  }
+
+  await routine('Post a promo video', Weekdays.everyDay, [-3, -2, -1, 0]);
+  await routine('1 hour of SEO', Weekdays.workdays, [-3, -1]);
+
+  // Mood and decisions on the days already reflected.
+  for (final (o, mood, steady, note) in [
+    (-3, 4, Steadiness.yes, null),
+    (-2, 2, Steadiness.no, 'Rushed three calls back to back, no break'),
+    (-1, 4, Steadiness.mostly, null),
+  ]) {
+    await journal.setMood(day(o), mood);
+    await journal.setSteady(day(o), steady);
+    await journal.setMoodNote(day(o), note);
+  }
+  await journal.addEntry(
+      date: day(-1),
+      kind: EntryKind.decision,
+      body: 'Build a referral loop before paying for more ads.',
+      goalId: goalId,
+      longTerm: true);
+  await journal.addEntry(
+      date: day(-2),
+      kind: EntryKind.decision,
+      body: 'Gave a 50% discount on the spot to close a deal.',
+      goalId: goalId,
+      longTerm: false);
 }

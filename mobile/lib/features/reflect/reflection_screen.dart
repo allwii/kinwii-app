@@ -30,7 +30,12 @@ class ReflectionScreen extends ConsumerStatefulWidget {
 
 class _ReflectionScreenState extends ConsumerState<ReflectionScreen> {
   static const _steps = ['Close the day', 'Write', 'Set up tomorrow'];
-  static const _promptKinds = [EntryKind.learning, EntryKind.mistake, EntryKind.improvement];
+  static const _promptKinds = [
+    EntryKind.learning,
+    EntryKind.mistake,
+    EntryKind.improvement,
+    EntryKind.decision,
+  ];
 
   int _step = 0;
   // Captured up front: drafts are also saved in dispose(), where ref is gone.
@@ -39,6 +44,9 @@ class _ReflectionScreenState extends ConsumerState<ReflectionScreen> {
 
   // Prompts mode drafts, one per kind.
   final _drafts = {for (final k in _promptKinds) k: TextEditingController()};
+
+  /// The decision draft's "thought it through" answer.
+  bool? _longTerm;
 
   // Free-write mode.
   final _freeWrite = TextEditingController();
@@ -85,7 +93,14 @@ class _ReflectionScreenState extends ConsumerState<ReflectionScreen> {
       final text = entry.value.text.trim();
       if (text.isEmpty) continue;
       entry.value.clear();
-      await _journal.addEntry(date: widget.date, kind: entry.key, body: text, goalId: await _defaultGoalId());
+      final isDecision = entry.key == EntryKind.decision;
+      await _journal.addEntry(
+          date: widget.date,
+          kind: entry.key,
+          body: text,
+          goalId: await _defaultGoalId(),
+          longTerm: isDecision ? _longTerm : null);
+      if (isDecision) _longTerm = null;
     }
   }
 
@@ -119,6 +134,8 @@ class _ReflectionScreenState extends ConsumerState<ReflectionScreen> {
       'learnings': entries.where((e) => e.kind == EntryKind.learning).length,
       'mistakes': entries.where((e) => e.kind == EntryKind.mistake).length,
       'improvements': entries.where((e) => e.kind == EntryKind.improvement).length,
+      'decisions': entries.where((e) => e.kind == EntryKind.decision).length,
+      'mood_logged': (await _journal.day(widget.date))?.mood != null,
     });
     unawaited(ref.read(reviewServiceProvider).recordMeaningfulAction());
     if (!mounted) return;
@@ -153,6 +170,8 @@ class _ReflectionScreenState extends ConsumerState<ReflectionScreen> {
                       key: const ValueKey(1),
                       date: widget.date,
                       drafts: _drafts,
+                      longTerm: _longTerm,
+                      onLongTerm: (v) => setState(() => _longTerm = v),
                       freeWrite: _freeWrite,
                       freeWriteLoaded: _freeWriteLoaded,
                       onFreeWriteChanged: () {
@@ -252,6 +271,8 @@ class _CloseDayStep extends ConsumerWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
       children: [
+        _MoodCheck(date: date),
+        const SizedBox(height: 28),
         Text(
           done.isEmpty && open.isEmpty
               ? 'No tasks today.'
@@ -348,12 +369,16 @@ class _WriteStep extends ConsumerWidget {
     super.key,
     required this.date,
     required this.drafts,
+    required this.longTerm,
+    required this.onLongTerm,
     required this.freeWrite,
     required this.freeWriteLoaded,
     required this.onFreeWriteChanged,
   });
   final String date;
   final Map<EntryKind, TextEditingController> drafts;
+  final bool? longTerm;
+  final ValueChanged<bool?> onLongTerm;
   final TextEditingController freeWrite;
   final bool freeWriteLoaded;
   final VoidCallback onFreeWriteChanged;
@@ -397,6 +422,7 @@ class _WriteStep extends ConsumerWidget {
             hint: switch (kinds[i]) {
               EntryKind.learning => 'Write as much as you like…',
               EntryKind.mistake => 'Be honest, not harsh…',
+              EntryKind.decision => 'Skip it on a day without a real decision…',
               _ => 'Next time, I will…',
             },
             onAdd: () async {
@@ -409,9 +435,15 @@ class _WriteStep extends ConsumerWidget {
                     kind: kinds[i],
                     body: text,
                     goalId: goals.length == 1 ? goals.first.id : null,
+                    longTerm: kinds[i] == EntryKind.decision ? longTerm : null,
                   );
+              if (kinds[i] == EntryKind.decision) onLongTerm(null);
             },
           ),
+          if (kinds[i] == EntryKind.decision) ...[
+            const SizedBox(height: 4),
+            LongTermChoice(value: longTerm, onChanged: onLongTerm),
+          ],
           const SizedBox(height: 28),
         ],
         if (notes.isNotEmpty) ...[
@@ -580,7 +612,7 @@ class _FreeWriteState extends ConsumerState<_FreeWrite> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               KindChip(s.kind, onTap: () {
-                                const cycle = [EntryKind.learning, EntryKind.mistake, EntryKind.improvement];
+                                const cycle = [EntryKind.learning, EntryKind.mistake, EntryKind.improvement, EntryKind.decision];
                                 setState(() => s.kind = cycle[(cycle.indexOf(s.kind) + 1) % cycle.length]);
                               }),
                               const SizedBox(height: 4),
@@ -707,6 +739,108 @@ class _TomorrowStep extends ConsumerWidget {
             ],
           ),
         ),
+      ],
+    );
+  }
+}
+
+/// Mood (1–5), whether you stayed steady, and what moved it. Each saves as
+/// it's tapped.
+class _MoodCheck extends ConsumerWidget {
+  const _MoodCheck({required this.date});
+  final String date;
+
+  static const _faces = [
+    (Icons.sentiment_very_dissatisfied, 'Low'),
+    (Icons.sentiment_dissatisfied, 'Down'),
+    (Icons.sentiment_neutral, 'Okay'),
+    (Icons.sentiment_satisfied, 'Good'),
+    (Icons.sentiment_very_satisfied, 'Great'),
+  ];
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final day = ref.watch(dayProvider(date));
+    final mood = day.valueOrNull?.mood;
+    final steady = day.valueOrNull?.steady;
+    // Captured now: WritingField also saves in dispose(), when ref can't be used.
+    final journal = ref.read(journalRepoProvider);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('How was your mood today?', style: Theme.of(context).textTheme.titleLarge),
+        const SizedBox(height: 12),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            for (var i = 0; i < _faces.length; i++)
+              Semantics(
+                button: true,
+                selected: mood == i + 1,
+                label: 'Mood: ${_faces[i].$2}',
+                excludeSemantics: true,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () {
+                    journal.setMood(date, mood == i + 1 ? null : i + 1);
+                    if (mood == null) Analytics.track('mood_logged');
+                  },
+                  child: Column(
+                    children: [
+                      AnimatedContainer(
+                        duration: const Duration(milliseconds: 150),
+                        width: 54,
+                        height: 54,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: mood == i + 1 ? AppColors.kiwi400 : AppColors.surfaceAlt,
+                        ),
+                        child: Icon(_faces[i].$1,
+                            size: 30,
+                            color: mood == i + 1 ? Colors.white : AppColors.contentSecondary),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(_faces[i].$2,
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: mood == i + 1 ? FontWeight.w600 : FontWeight.w400,
+                            color: mood == i + 1 ? AppColors.kiwi600 : AppColors.contentTertiary,
+                          )),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 20),
+        const Text('Did I stay steady under pressure?',
+            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final (value, label) in [
+              (Steadiness.yes, 'Yes'),
+              (Steadiness.mostly, 'Mostly'),
+              (Steadiness.no, 'No'),
+            ])
+              ChoiceChip(
+                label: Text(label),
+                selected: steady == value,
+                onSelected: (sel) => journal.setSteady(date, sel ? value : null),
+              ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        if (day.hasValue)
+          WritingField(
+            key: ValueKey('mood-note-$date'),
+            initialText: day.value?.moodNote ?? '',
+            minLines: 1,
+            hint: 'What moved your mood? (optional)',
+            onSave: (t) => journal.setMoodNote(date, t),
+          ),
       ],
     );
   }

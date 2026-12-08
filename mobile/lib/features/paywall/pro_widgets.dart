@@ -19,6 +19,7 @@ class ProStyle {
 enum ProBenefit {
   goals(Icons.flag_outlined, 'Unlimited goals', 'Work on every goal at once'),
   days(Icons.all_inclusive, 'Unlimited days', 'Plan and reflect every day, no limit'),
+  routines(Icons.repeat, 'Routines', 'Unlimited daily routines, tracked week by week'),
   insights(Icons.insights_outlined, 'Insights', 'See what keeps getting pushed, week by week'),
   prompts(Icons.edit_note, 'Your prompts', 'Ask yourself your own reflection questions'),
   ai(Icons.auto_awesome_outlined, 'AI summaries', 'A private summary of your week, on your phone');
@@ -108,8 +109,9 @@ class ProBenefitIcons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Four tiles, one row; AI summaries is listed on the paywall instead.
-    final benefits = ProBenefit.values.where((b) => b != ProBenefit.ai).toList();
+    // Four tiles, one row; prompts and AI summaries are listed on the paywall instead.
+    final benefits =
+        ProBenefit.values.where((b) => b != ProBenefit.ai && b != ProBenefit.prompts).toList();
     return LayoutBuilder(builder: (context, c) {
       const perRow = 4;
       final width = (c.maxWidth - 6 * (perRow - 1)) / perRow;
@@ -426,4 +428,13 @@ Future<bool> ensureCanAddGoal(BuildContext context, WidgetRef ref) async {
   final count = await ref.read(goalRepoProvider).countActive();
   if (count < PlanLimits.freeGoals) return true;
   return showPaywall(ref, ProPlacement.goalLimit);
+}
+
+/// Before adding (or resuming) a routine: [PlanLimits.freeRoutines] on the
+/// free plan, unlimited on Pro.
+Future<bool> ensureCanAddRoutine(BuildContext context, WidgetRef ref) async {
+  if (ref.read(isProProvider)) return true;
+  final count = await ref.read(routineRepoProvider).countActive();
+  if (count < PlanLimits.freeRoutines) return true;
+  return showPaywall(ref, ProPlacement.routineLimit);
 }

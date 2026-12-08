@@ -15,6 +15,7 @@ import '../../data/plan_limits.dart';
 import '../../services/subscription_service.dart';
 import '../journal/entry_widgets.dart';
 import '../paywall/pro_widgets.dart';
+import '../routines/routine_widgets.dart';
 import '../tasks/task_widgets.dart';
 
 /// Today: one page per day — Plan, Do (tasks + capture), Reflect.
@@ -103,6 +104,8 @@ class TodayScreen extends ConsumerWidget {
                 ],
               ),
             ),
+            const SizedBox(height: 16),
+            RoutinesCard(today: today),
             const SizedBox(height: 24),
             SectionLabel('Capture',
                 trailing: entries.isEmpty
@@ -331,7 +334,7 @@ class _ReflectCard extends StatelessWidget {
   Widget build(BuildContext context) {
     if (reflected) {
       final counts = {
-        for (final k in [EntryKind.learning, EntryKind.mistake, EntryKind.improvement])
+        for (final k in [EntryKind.learning, EntryKind.mistake, EntryKind.improvement, EntryKind.decision])
           k: entries.where((e) => e.kind == k).length,
       };
       return KinwiiCard(

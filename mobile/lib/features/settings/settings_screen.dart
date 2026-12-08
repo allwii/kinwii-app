@@ -171,7 +171,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
                 _Section(
                   header: 'Reflection',
                   footer: const _FooterText(
-                      'Answer three questions each evening, or write freely and let Kinwii pull out your learnings, mistakes and improvements.'),
+                      'Check your mood and answer four questions each evening, or write freely and let Kinwii pull out your learnings, mistakes, improvements and decisions.'),
                   children: [
                     _Row(
                       icon: Icons.edit_note,
@@ -405,7 +405,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
           Text('Reflection style', style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 8),
           for (final (mode, title, detail) in [
-            (ReflectionMode.prompts, 'Answer prompts', 'Three questions: what you learned, what went wrong, what you\'ll do differently.'),
+            (ReflectionMode.prompts, 'Answer prompts', 'Four questions: what you learned, what went wrong, what you\'ll do differently, and what you decided.'),
             (ReflectionMode.freeWrite, 'Write freely', 'A blank page. Kinwii pulls out the learnings, mistakes and improvements.'),
           ])
             ListTile(
@@ -461,7 +461,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
         children: [
           Text('Reflection prompts', style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 4),
-          const Text('The three questions you answer each evening: a learning, a mistake, an improvement.',
+          const Text('The four questions you answer each evening: a learning, a mistake, an improvement, a decision.',
               style: TextStyle(color: AppColors.contentSecondary)),
           const SizedBox(height: 16),
           for (final c in controllers) ...[
@@ -472,7 +472,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
             children: [
               TextButton(
                 onPressed: () {
-                  for (var i = 0; i < 3; i++) {
+                  for (var i = 0; i < defaultPrompts.length; i++) {
                     controllers[i].text = defaultPrompts[i];
                   }
                 },
@@ -487,7 +487,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
     );
     if (saved == true) {
       final prompts = [
-        for (var i = 0; i < 3; i++)
+        for (var i = 0; i < defaultPrompts.length; i++)
           controllers[i].text.trim().isEmpty ? defaultPrompts[i] : controllers[i].text.trim()
       ];
       await _update((x) => x.copyWith(prompts: prompts));

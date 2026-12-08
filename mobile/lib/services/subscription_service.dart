@@ -30,6 +30,7 @@ const proProductIds = ['kinwii_pro_yearly', 'kinwii_pro_monthly'];
 enum ProPlacement {
   onboardingComplete('onboarding_complete'),
   goalLimit('goal_limit'),
+  routineLimit('routine_limit'),
   planningLimit('planning_limit'),
   settingsUpgrade('settings_upgrade'),
   customPrompts('custom_prompts'),

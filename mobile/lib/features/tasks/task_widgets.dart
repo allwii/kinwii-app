@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -255,6 +257,13 @@ class _TaskSheetState extends ConsumerState<_TaskSheet> {
   late String? _date = widget.date;
   bool _showNotes = false;
 
+  /// Captured now: edits also save in dispose(), when ref can't be used.
+  late final TaskRepository _repo = ref.read(taskRepoProvider);
+
+  /// The task as last saved (editing applies each change as it's made).
+  late TaskItem? _task = widget.task;
+  bool _deleted = false;
+
   bool get _isEdit => widget.task != null;
 
   @override
@@ -265,26 +274,64 @@ class _TaskSheetState extends ConsumerState<_TaskSheet> {
 
   @override
   void dispose() {
+    // Editing saves the title and notes on the way out (no Save button).
+    if (_isEdit && !_deleted) unawaited(_saveFields());
     _title.dispose();
     _notes.dispose();
     super.dispose();
   }
 
+  /// Editing: writes the title, notes, focus and priority as they stand.
+  Future<void> _saveFields() {
+    final t = _task!;
+    final title = _title.text.trim();
+    return _repo.edit(t.id,
+        title: title.isEmpty ? t.title : title,
+        notes: _notes.text,
+        priorityId: _priorityId,
+        isFocus: _focus);
+  }
+
+  /// Editing: a new day applies at once (and counts as carrying it forward).
+  Future<void> _changeDate(String? date) async {
+    if (!_isEdit) {
+      setState(() => _date = date);
+      return;
+    }
+    if (date == _date) return;
+    if (!await ensureCanPlan(context, ref, date)) return;
+    final moved = date != null &&
+        (await _repo.day(date))
+                .where((t) => t.isFocus && t.id != _task!.id && t.status != TaskStatus.dropped)
+                .length >=
+            TaskRepository.maxFocusPerDay;
+    if (!mounted) return;
+    setState(() {
+      _date = date;
+      // That day's focus list is full: keep it, as an other task.
+      if (moved && _focus) _focus = false;
+    });
+    await _saveFields();
+    await _repo.moveTo(_task!, date);
+    _task = await _repo.byId(_task!.id);
+  }
+
+  void _set(VoidCallback change) {
+    setState(change);
+    if (_isEdit) unawaited(_saveFields());
+  }
+
   Future<void> _save({bool keepOpen = false}) async {
+    if (_isEdit) {
+      Navigator.pop(context); // dispose() saves the title and notes
+      return;
+    }
     final title = _title.text.trim();
     if (title.isEmpty) return;
-    final repo = ref.read(taskRepoProvider);
-    final newDay = !_isEdit || _date != widget.task!.date;
-    if (newDay && !await ensureCanPlan(context, ref, _date)) return;
-    if (_isEdit) {
-      await repo.edit(widget.task!.id,
-          title: title, notes: _notes.text, priorityId: _priorityId, isFocus: _focus);
-      if (_date != widget.task!.date) await repo.moveTo(widget.task!, _date);
-    } else {
-      await repo.add(
-          title: title, date: _date, priorityId: _priorityId, isFocus: _focus, notes: _notes.text);
-      Analytics.track('task_added', {'focus': _focus});
-    }
+    if (!await ensureCanPlan(context, ref, _date)) return;
+    await _repo.add(
+        title: title, date: _date, priorityId: _priorityId, isFocus: _focus, notes: _notes.text);
+    Analytics.track('task_added', {'focus': _focus});
     if (!mounted) return;
     if (keepOpen) {
       _title.clear();
@@ -344,7 +391,7 @@ class _TaskSheetState extends ConsumerState<_TaskSheet> {
         SwitchListTile.adaptive(
           contentPadding: EdgeInsets.zero,
           value: _focus,
-          onChanged: focusFull ? null : (v) => setState(() => _focus = v),
+          onChanged: focusFull ? null : (v) => _set(() => _focus = v),
           title: const Text('Focus task'),
           subtitle: Text(focusFull
               ? 'You already have ${TaskRepository.maxFocusPerDay} focus tasks this day'
@@ -360,33 +407,34 @@ class _TaskSheetState extends ConsumerState<_TaskSheet> {
               ChoiceChip(
                 label: const Text('None'),
                 selected: _priorityId == null,
-                onSelected: (_) => setState(() => _priorityId = null),
+                onSelected: (_) => _set(() => _priorityId = null),
               ),
               for (final p in priorities)
                 ChoiceChip(
                   label: Text(p.priority.title),
                   selected: _priorityId == p.priority.id,
-                  onSelected: (_) => setState(() => _priorityId = p.priority.id),
+                  onSelected: (_) => _set(() => _priorityId = p.priority.id),
                 ),
             ],
           ),
         ],
         const SizedBox(height: 12),
         const SectionLabel('When'),
-        _DateChoice(date: _date, onChanged: (d) => setState(() => _date = d)),
+        _DateChoice(date: _date, onChanged: _changeDate),
         const SizedBox(height: 20),
         Row(
           children: [
             if (_isEdit)
               TextButton(
                 onPressed: () async {
-                  await ref.read(taskRepoProvider).delete(widget.task!.id);
+                  _deleted = true;
+                  await _repo.delete(widget.task!.id);
                   if (context.mounted) Navigator.pop(context);
                 },
                 child: const Text('Delete', style: TextStyle(color: AppColors.danger)),
               ),
             const Spacer(),
-            ElevatedButton(onPressed: _save, child: Text(_isEdit ? 'Save' : 'Add')),
+            ElevatedButton(onPressed: _save, child: Text(_isEdit ? 'Done' : 'Add')),
           ],
         ),
       ],

@@ -147,6 +147,7 @@ class AiService {
         'learning' || 'learnings' || 'lesson' => EntryKind.learning,
         'mistake' || 'mistakes' => EntryKind.mistake,
         'improvement' || 'improvements' => EntryKind.improvement,
+        'decision' || 'decisions' => EntryKind.decision,
         _ => null,
       };
 
@@ -155,6 +156,9 @@ class AiService {
       caseSensitive: false);
   static final _improveWords = RegExp(
       r"\b(next time|tomorrow|i will|i'll|going to|from now on|i should|plan to|need to|start)",
+      caseSensitive: false);
+  static final _decideWords = RegExp(
+      r"\b(decided|decide to|decision|chose|chosen|committed to|opted|went with)",
       caseSensitive: false);
   static final _learnWords = RegExp(
       r'\b(learned|learnt|realized|realised|noticed|discovered|found out|turns out|understood|lesson|insight)',
@@ -169,7 +173,9 @@ class AiService {
         .where((s) => s.length > 8);
     final result = <({EntryKind kind, String text})>[];
     for (final s in sentences) {
-      final kind = _learnWords.hasMatch(s)
+      final kind = _decideWords.hasMatch(s)
+          ? EntryKind.decision
+          : _learnWords.hasMatch(s)
           ? EntryKind.learning
           : _mistakeWords.hasMatch(s)
               ? EntryKind.mistake
