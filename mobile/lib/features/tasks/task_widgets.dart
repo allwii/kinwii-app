@@ -257,8 +257,8 @@ class _TaskSheetState extends ConsumerState<_TaskSheet> {
   late String? _date = widget.date;
   bool _showNotes = false;
 
-  /// Captured now: edits also save in dispose(), when ref can't be used.
-  late final TaskRepository _repo = ref.read(taskRepoProvider);
+  /// Read in initState: edits also save in dispose(), when ref can't be used.
+  late final TaskRepository _repo;
 
   /// The task as last saved (editing applies each change as it's made).
   late TaskItem? _task = widget.task;
@@ -269,6 +269,7 @@ class _TaskSheetState extends ConsumerState<_TaskSheet> {
   @override
   void initState() {
     super.initState();
+    _repo = ref.read(taskRepoProvider);
     _showNotes = (widget.task?.notes ?? '').isNotEmpty;
   }
 

@@ -262,8 +262,14 @@ class _RoutineSheetState extends ConsumerState<_RoutineSheet> {
   bool get _isEdit => widget.routine != null;
   bool _deleted = false;
 
-  /// Captured now: edits also save in dispose(), when ref can't be used.
-  late final RoutineRepository _repo = ref.read(routineRepoProvider);
+  /// Read in initState: edits also save in dispose(), when ref can't be used.
+  late final RoutineRepository _repo;
+
+  @override
+  void initState() {
+    super.initState();
+    _repo = ref.read(routineRepoProvider);
+  }
 
   @override
   void dispose() {
