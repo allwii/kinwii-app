@@ -322,7 +322,7 @@ class _TaskSheetState extends ConsumerState<_TaskSheet> {
     if (_isEdit) unawaited(_saveFields());
   }
 
-  Future<void> _save({bool keepOpen = false}) async {
+  Future<void> _save() async {
     if (_isEdit) {
       Navigator.pop(context); // dispose() saves the title and notes
       return;
@@ -333,14 +333,7 @@ class _TaskSheetState extends ConsumerState<_TaskSheet> {
     await _repo.add(
         title: title, date: _date, priorityId: _priorityId, isFocus: _focus, notes: _notes.text);
     Analytics.track('task_added', {'focus': _focus});
-    if (!mounted) return;
-    if (keepOpen) {
-      _title.clear();
-      _notes.clear();
-      setState(() => _focus = false);
-    } else {
-      Navigator.pop(context);
-    }
+    if (mounted) Navigator.pop(context);
   }
 
   @override
@@ -368,7 +361,7 @@ class _TaskSheetState extends ConsumerState<_TaskSheet> {
           textCapitalization: TextCapitalization.sentences,
           textInputAction: TextInputAction.done,
           decoration: const InputDecoration(hintText: 'What needs doing?'),
-          onSubmitted: (_) => _save(keepOpen: !_isEdit),
+          onSubmitted: (_) => _save(),
         ),
         const SizedBox(height: 12),
         if (_showNotes)
