@@ -1,0 +1,22 @@
+ABOUT KINWII
+
+Kinwii is a private, on-device planner and journal. Users set a goal, choose 2-3 weekly priorities, pick up to 3 focus tasks a day, reflect each evening, and review the week.
+
+HOW TO REVIEW
+
+- No login or account. No test credentials are needed.
+- Complete the short onboarding to reach the main app.
+- New in 2.1.0: Routines (Today tab, Routines card), a mood check-in and a decision question in the evening reflection, and a Mood & decisions section in the weekly review.
+
+SUBSCRIPTION
+
+- The free plan includes one goal, one routine and 10 days of planning.
+- Kinwii Pro (monthly or yearly, auto-renewing) removes those limits and adds weekly insights, custom reflection prompts and AI week summaries.
+- To see the paywall: go to Settings and tap the Kinwii Pro banner, or add a second goal. Restore Purchases is in Settings.
+
+DATA AND SERVICES
+
+- All goals, plans, moods and journal entries are stored only on the device. There is no backend.
+- AI features use Apple's on-device Foundation Models on supported iPhones. On other devices the app uses built-in templates. No user text is sent to any AI service.
+- Superwall presents the paywall. Purchases use Apple In-App Purchase.
+- Mood is a simple personal journal note. The app gives no medical or mental health advice.
