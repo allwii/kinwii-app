@@ -19,12 +19,14 @@ export default {
   spotlight: {
     ai: {
       label: "Pelatih AI mingguan",
-      example: "Menunda telepon tindak lanjut lagi",
-      caption: "Menemukan kesalahan yang terus kamu ulangi. Privat, di iPhone-mu.",
+      example: "Sabar, pikir jangka panjang.",
+      detail: "Hari terbaikmu dimulai dengan rencana dari malam sebelumnya.",
+      caption: "Belajar dari refleksimu dan melatihmu setiap minggu. Privat, di iPhone-mu.",
     },
     prompts: {
       label: "Pertanyaan refleksimu sendiri",
       example: "Apa yang menguras energiku hari ini?",
+      detail: "Telepon beruntun. Besok, istirahat 10 menit",
       caption: "Ajukan pertanyaan yang penting bagimu, setiap malam.",
     },
   },

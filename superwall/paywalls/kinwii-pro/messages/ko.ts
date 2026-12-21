@@ -19,12 +19,14 @@ export default {
   spotlight: {
     ai: {
       label: "AI 주간 코치",
-      example: "후속 통화를 또 미뤘어요",
-      caption: "자꾸 반복하는 실수를 찾아줘요. iPhone 안에서만, 비공개로.",
+      example: "조급해하지 말고, 길게 보세요.",
+      detail: "가장 좋았던 날은 전날 밤 세운 계획으로 시작됐어요.",
+      caption: "회고에서 배우고 매주 코칭해줘요. iPhone 안에서만, 비공개로.",
     },
     prompts: {
       label: "나만의 회고 질문",
       example: "오늘 내 에너지를 빼앗은 건 뭐였지?",
+      detail: "연달아 이어진 통화. 내일은 10분 쉬기",
       caption: "매일 저녁, 나에게 중요한 질문을 스스로에게 던지세요.",
     },
   },

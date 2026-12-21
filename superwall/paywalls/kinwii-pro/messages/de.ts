@@ -19,12 +19,14 @@ export default {
   spotlight: {
     ai: {
       label: "KI-Wochencoach",
-      example: "Nachfass-Anrufe wieder aufgeschoben",
-      caption: "Erkennt die Fehler, die du immer wieder machst. Privat, auf deinem iPhone.",
+      example: "Geduld. Denk langfristig.",
+      detail: "Deine besten Tage begannen mit einem Plan am Vorabend.",
+      caption: "Lernt aus deinen Reflexionen und coacht dich jede Woche. Privat, auf deinem iPhone.",
     },
     prompts: {
       label: "Eigene Reflexionsfragen",
       example: "Was hat mir heute Energie geraubt?",
+      detail: "Calls ohne Pause. Morgen eine 10-Minuten-Pause",
       caption: "Stell dir jeden Abend die Fragen, die dir wichtig sind.",
     },
   },

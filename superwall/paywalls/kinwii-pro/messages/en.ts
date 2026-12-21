@@ -17,16 +17,18 @@ export default {
     prompts: "Write your own evening questions, and keep every goal and planning day open.",
     insights: "See which tasks keep slipping and why, with every goal and planning day open.",
   },
-  /** One Pro feature shown working: a label and one example line (the AI's repeated-mistake chip, or the person's own question). */
+  /** One Pro feature shown working: a label, an example line (a tip from the AI coach, or the person's own question) and a detail line (the coach's summary, or the answer being typed). */
   spotlight: {
     ai: {
       label: "AI weekly coach",
-      example: "Put off the follow-up calls again",
-      caption: "Spots the mistakes you keep repeating. Private, on your iPhone.",
+      example: "Stay patient. Think long term.",
+      detail: "Your best days started with a plan the night before.",
+      caption: "Learns from your reflections and coaches you every week. Private, on your iPhone.",
     },
     prompts: {
       label: "Your own reflection prompts",
       example: "What drained my energy today?",
+      detail: "Back-to-back calls. Tomorrow, a 10-minute break",
       caption: "Ask yourself the questions that matter to you, every evening.",
     },
   },

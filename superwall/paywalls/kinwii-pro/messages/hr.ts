@@ -19,12 +19,14 @@ export default {
   spotlight: {
     ai: {
       label: "Tjedni AI trener",
-      example: "Opet odgođeni povratni pozivi",
-      caption: "Uočava pogreške koje stalno ponavljate. Privatno, na vašem iPhoneu.",
+      example: "Polako. Mislite dugoročno.",
+      detail: "Vaši najbolji dani počeli su planom večer prije.",
+      caption: "Uči iz vaših razmišljanja i svaki vas tjedan usmjerava. Privatno, na vašem iPhoneu.",
     },
     prompts: {
       label: "Vaša pitanja za osvrt",
       example: "Što mi je danas iscrpilo energiju?",
+      detail: "Pozivi jedan za drugim. Sutra 10 minuta pauze",
       caption: "Svake večeri postavljajte sebi pitanja koja su vam važna.",
     },
   },

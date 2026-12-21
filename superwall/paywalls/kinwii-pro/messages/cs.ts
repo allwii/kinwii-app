@@ -19,12 +19,14 @@ export default {
   spotlight: {
     ai: {
       label: "Týdenní kouč s AI",
-      example: "Opět odložené telefonáty klientům",
-      caption: "Odhalí chyby, které opakujete. Soukromě, ve vašem iPhonu.",
+      example: "Trpělivost. Myslete dopředu.",
+      detail: "Vaše nejlepší dny začínaly plánem z předchozího večera.",
+      caption: "Učí se z vašich reflexí a každý týden vás koučuje. Soukromě, ve vašem iPhonu.",
     },
     prompts: {
       label: "Vaše vlastní otázky k reflexi",
       example: "Co mi dnes vzalo energii?",
+      detail: "Hovory jeden za druhým. Zítra 10minutová pauza",
       caption: "Ptejte se každý večer sami sebe na to, na čem vám záleží.",
     },
   },

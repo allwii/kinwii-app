@@ -19,12 +19,14 @@ export default {
   spotlight: {
     ai: {
       label: "Viikon tekoälyvalmentaja",
-      example: "Lykkäsin taas seurantapuhelut",
-      caption: "Huomaa virheet, joita toistat. Yksityinen, iPhonessasi.",
+      example: "Malta mielesi. Katso kauas.",
+      detail: "Parhaat päiväsi alkoivat edellisillan suunnitelmasta.",
+      caption: "Oppii pohdinnoistasi ja valmentaa sinua joka viikko. Yksityinen, iPhonessasi.",
     },
     prompts: {
       label: "Omat pohdintakysymyksesi",
       example: "Mikä vei energiani tänään?",
+      detail: "Puhelut peräkkäin. Huomenna 10 minuutin tauko",
       caption: "Kysy itseltäsi joka ilta kysymykset, jotka ovat sinulle tärkeitä.",
     },
   },

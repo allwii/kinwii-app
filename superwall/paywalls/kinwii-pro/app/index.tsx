@@ -121,6 +121,7 @@ export default function Index() {
               label: t(`spotlight.${spotlight}.label`),
               caption: t(`spotlight.${spotlight}.caption`),
               example: t(`spotlight.${spotlight}.example`),
+              detail: t(`spotlight.${spotlight}.detail`),
             }}
           />
           <button

@@ -19,12 +19,14 @@ export default {
   spotlight: {
     ai: {
       label: "Coach AI săptămânal",
-      example: "Apelurile de revenire, amânate din nou",
-      caption: "Observă greșelile pe care le tot repeți. Privat, pe iPhone-ul tău.",
+      example: "Răbdare. Privește departe.",
+      detail: "Cele mai bune zile au început cu un plan făcut de cu seară.",
+      caption: "Învață din reflecțiile tale și te ghidează în fiecare săptămână. Privat, pe iPhone-ul tău.",
     },
     prompts: {
       label: "Întrebările tale de reflecție",
       example: "Ce mi-a consumat energia azi?",
+      detail: "Apeluri unul după altul. Mâine, o pauză de 10 minute",
       caption: "Pune-ți în fiecare seară întrebările care contează pentru tine.",
     },
   },

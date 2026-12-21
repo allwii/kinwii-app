@@ -19,12 +19,14 @@ export default {
   spotlight: {
     ai: {
       label: "Coach semanal con IA",
-      example: "Volví a aplazar las llamadas pendientes",
-      caption: "Detecta los errores que sigues repitiendo. Privado, en tu iPhone.",
+      example: "Ten paciencia. Mira lejos.",
+      detail: "Tus mejores días empezaron con un plan la noche anterior.",
+      caption: "Aprende de tus reflexiones y te orienta cada semana. Privado, en tu iPhone.",
     },
     prompts: {
       label: "Tus preguntas de reflexión",
       example: "¿Qué me quitó energía hoy?",
+      detail: "Llamadas seguidas. Mañana, una pausa de 10 minutos",
       caption: "Hazte cada noche las preguntas que te importan.",
     },
   },

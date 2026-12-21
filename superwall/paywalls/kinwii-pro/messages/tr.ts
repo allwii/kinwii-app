@@ -19,12 +19,14 @@ export default {
   spotlight: {
     ai: {
       label: "Haftalık yapay zekâ koçu",
-      example: "Takip aramalarını yine erteledim",
-      caption: "Tekrarladığın hataları fark eder. Gizli, iPhone'unda.",
+      example: "Sabırlı ol. Uzun vadeli düşün.",
+      detail: "En iyi günlerin, önceki akşam yapılan bir planla başladı.",
+      caption: "Düşüncelerinden öğrenir ve her hafta sana koçluk yapar. Gizli, iPhone'unda.",
     },
     prompts: {
       label: "Kendi değerlendirme soruların",
       example: "Bugün enerjimi ne tüketti?",
+      detail: "Arka arkaya aramalar. Yarın 10 dakikalık bir mola",
       caption: "Her akşam kendine senin için önemli olan soruları sor.",
     },
   },

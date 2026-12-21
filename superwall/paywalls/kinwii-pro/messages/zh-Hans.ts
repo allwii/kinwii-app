@@ -19,12 +19,14 @@ export default {
   spotlight: {
     ai: {
       label: "AI 每周教练",
-      example: "又把跟进电话往后推了",
-      caption: "帮你发现反复犯的失误。私密，只在你的 iPhone 上。",
+      example: "保持耐心，着眼长远。",
+      detail: "你状态最好的几天，都是前一晚就做好了计划。",
+      caption: "从你的反思中学习，每周为你提供指导。私密，只在你的 iPhone 上。",
     },
     prompts: {
       label: "自定义反思问题",
       example: "今天是什么消耗了我的精力？",
+      detail: "电话一个接一个。明天留出 10 分钟休息",
       caption: "每晚，问自己真正在意的问题。",
     },
   },

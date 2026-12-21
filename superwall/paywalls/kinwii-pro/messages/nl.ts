@@ -19,12 +19,14 @@ export default {
   spotlight: {
     ai: {
       label: "AI-weekcoach",
-      example: "Terugbelafspraken weer uitgesteld",
-      caption: "Ziet welke fouten je steeds herhaalt. Privé, op je iPhone.",
+      example: "Wees geduldig. Denk vooruit.",
+      detail: "Je beste dagen begonnen met een plan de avond ervoor.",
+      caption: "Leert van je reflecties en coacht je elke week. Privé, op je iPhone.",
     },
     prompts: {
       label: "Je eigen reflectievragen",
       example: "Wat kostte me vandaag energie?",
+      detail: "Gesprekken achter elkaar. Morgen 10 minuten pauze",
       caption: "Stel jezelf elke avond de vragen die voor jou tellen.",
     },
   },

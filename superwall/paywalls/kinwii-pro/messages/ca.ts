@@ -19,12 +19,14 @@ export default {
   spotlight: {
     ai: {
       label: "Coach setmanal amb IA",
-      example: "Vaig tornar a ajornar les trucades",
-      caption: "Detecta els errors que sempre repeteixes. Privat, al teu iPhone.",
+      example: "Paciència. Mira lluny.",
+      detail: "Els teus millors dies van començar amb un pla el vespre abans.",
+      caption: "Aprèn de les teves reflexions i t'orienta cada setmana. Privat, al teu iPhone.",
     },
     prompts: {
       label: "Les teves preguntes de reflexió",
       example: "Què m'ha tret energia avui?",
+      detail: "Trucades seguides. Demà, una pausa de 10 minuts",
       caption: "Fes-te cada vespre les preguntes que t'importen.",
     },
   },

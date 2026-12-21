@@ -19,12 +19,14 @@ export default {
   spotlight: {
     ai: {
       label: "AI-veckocoach",
-      example: "Sköt upp uppföljningssamtalen igen",
-      caption: "Ser vilka misstag du gör om och om igen. Privat, på din iPhone.",
+      example: "Ha tålamod. Tänk långsiktigt.",
+      detail: "Dina bästa dagar började med en plan kvällen innan.",
+      caption: "Lär sig av dina reflektioner och coachar dig varje vecka. Privat, på din iPhone.",
     },
     prompts: {
       label: "Egna reflektionsfrågor",
       example: "Vad tog min energi i dag?",
+      detail: "Samtal efter samtal. I morgon en paus på 10 minuter",
       caption: "Ställ dig själv frågorna som betyder något för dig, varje kväll.",
     },
   },
