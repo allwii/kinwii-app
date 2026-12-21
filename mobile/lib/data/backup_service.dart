@@ -8,6 +8,8 @@ import 'package:path_provider/path_provider.dart';
 import '../core/utils/dates.dart';
 import 'database.dart';
 
+import '../l10n/l10n.dart';
+
 /// Export / import all user data as a single JSON file.
 class BackupService {
   BackupService(this._db);
@@ -62,7 +64,7 @@ class BackupService {
     if (decoded is! Map<String, dynamic> ||
         decoded['app'] != 'kinwii' ||
         decoded['data'] is! Map<String, dynamic>) {
-      throw const FormatException('This file is not a Kinwii backup.');
+      throw FormatException(L10n.current.backupNotKinwii);
     }
     final data = decoded['data'] as Map<String, dynamic>;
 

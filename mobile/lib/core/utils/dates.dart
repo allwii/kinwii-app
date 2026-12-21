@@ -7,7 +7,8 @@ import 'package:intl/intl.dart';
 class Dates {
   Dates._();
 
-  static final _keyFormat = DateFormat('yyyy-MM-dd');
+  // Always Latin digits: keys are stored and compared, never shown.
+  static final _keyFormat = DateFormat('yyyy-MM-dd', 'en_US');
 
   /// Debug only (store screenshots): --dart-define=KINWII_DEMO_DATE=2026-12-03
   /// pins "today", so the demo week looks the same on any day.
@@ -43,26 +44,26 @@ class Dates {
 
   /// "Thu, Nov 28"
   static String dayLabel(String key) =>
-      DateFormat('EEE, MMM d').format(parse(key));
+      DateFormat.MMMEd().format(parse(key));
 
   /// "Thursday, November 28"
   static String longDayLabel(String key) =>
-      DateFormat('EEEE, MMMM d').format(parse(key));
+      DateFormat.MMMMEEEEd().format(parse(key));
 
   /// "Nov 24 – 30" or "Nov 28 – Dec 4"
   static String weekLabel(String weekStartKey) {
     final start = parse(weekStartKey);
     final end = addDays(start, 6);
-    final startLabel = DateFormat('MMM d').format(start);
+    final startLabel = DateFormat.MMMd().format(start);
     final endLabel = start.month == end.month
-        ? DateFormat('d').format(end)
-        : DateFormat('MMM d').format(end);
+        ? DateFormat.d().format(end)
+        : DateFormat.MMMd().format(end);
     return '$startLabel – $endLabel';
   }
 
   /// "Mar 2, 2027"
   static String shortDate(String key) =>
-      DateFormat('MMM d, y').format(parse(key));
+      DateFormat.yMMMd().format(parse(key));
 
   /// Whole weeks between today and [key] (negative if past).
   static int weeksUntil(String key) =>

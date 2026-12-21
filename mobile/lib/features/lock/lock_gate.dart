@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../data/providers.dart';
+import '../../l10n/l10n.dart';
 
 /// Covers the app with a lock screen when Face ID lock is on: at launch,
 /// and when returning after more than a minute in the background.
@@ -77,10 +78,11 @@ class _LockGateState extends ConsumerState<LockGate> with WidgetsBindingObserver
                     children: [
                       const Icon(Icons.lock_outline, size: 48, color: AppColors.kiwi500),
                       const SizedBox(height: 16),
-                      const Text('Your journal is locked',
-                          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+                      Text(context.l10n.lockTitle,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
                       const SizedBox(height: 24),
-                      ElevatedButton(onPressed: _unlock, child: const Text('Unlock')),
+                      ElevatedButton(onPressed: _unlock, child: Text(context.l10n.lockUnlock)),
                     ],
                   ),
                 ),

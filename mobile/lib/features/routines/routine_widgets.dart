@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/dates.dart';
@@ -8,6 +9,7 @@ import '../../core/widgets/kinwii_card.dart';
 import '../../data/database.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/routine_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../services/analytics_service.dart';
 import '../paywall/pro_widgets.dart';
 
@@ -27,6 +29,7 @@ class RoutinesCard extends ConsumerWidget {
 
     final due = routines.where((r) => Weekdays.includes(r.weekdays, today)).toList();
     final doneCount = due.where((r) => done.contains(r.id)).length;
+    final l = context.l10n;
 
     return KinwiiCard(
       padding: const EdgeInsets.fromLTRB(16, 12, 8, 8),
@@ -37,26 +40,30 @@ class RoutinesCard extends ConsumerWidget {
             padding: const EdgeInsets.only(bottom: 4, right: 8),
             child: Row(
               children: [
-                const Text('Routines', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
-                const Spacer(),
+                Expanded(
+                  child: Text(l.routinesTitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
+                ),
                 if (due.isNotEmpty)
-                  Text('$doneCount of ${due.length}',
+                  Text(l.routinesDoneCount(doneCount, due.length),
                       style: const TextStyle(fontSize: 12, color: AppColors.contentTertiary)),
               ],
             ),
           ),
           if (routines.isEmpty)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 8),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
               child: Text(
-                'Things you do again and again, like posting a video or an hour of SEO. Tick them off each day; they never pile up.',
-                style: TextStyle(color: AppColors.contentSecondary),
+                l.routinesEmpty,
+                style: const TextStyle(color: AppColors.contentSecondary),
               ),
             )
           else if (due.isEmpty)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text('No routines today.', style: TextStyle(color: AppColors.contentSecondary)),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Text(l.routinesNoneToday, style: const TextStyle(color: AppColors.contentSecondary)),
             ),
           for (final r in due)
             RoutineTile(
@@ -73,7 +80,7 @@ class RoutinesCard extends ConsumerWidget {
               if (context.mounted) await showRoutineSheet(context);
             },
             icon: const Icon(Icons.add, size: 18),
-            label: const Text('Add routine'),
+            label: Text(l.routinesAddRoutine),
             style: TextButton.styleFrom(
               foregroundColor: AppColors.kiwi600,
               padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -201,7 +208,7 @@ class WeekDots extends StatelessWidget {
     final days = Dates.daysOfWeek(weekStart);
     final tally = RoutineRepository.tally(routine, days, done, today);
     return Semantics(
-      label: '${tally.done} of ${tally.due} days this week',
+      label: context.l10n.routinesWeekSemantics(tally.done, tally.due),
       excludeSemantics: true,
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -309,18 +316,21 @@ class _RoutineSheetState extends ConsumerState<_RoutineSheet> {
   @override
   Widget build(BuildContext context) {
     final goals = ref.watch(activeGoalsProvider).valueOrNull ?? [];
-    const letters = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
-    const names = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    final l = context.l10n;
+    // Monday to Sunday in the user's language (1 Jan 2024 was a Monday).
+    final weekdays = [for (var i = 0; i < 7; i++) DateTime(2024, 1, 1 + i)];
+    final letters = [for (final d in weekdays) DateFormat.EEEEE().format(d)];
+    final names = [for (final d in weekdays) DateFormat.EEEE().format(d)];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(_isEdit ? 'Edit routine' : 'New routine', style: Theme.of(context).textTheme.titleLarge),
+        Text(_isEdit ? l.routinesEditTitle : l.routinesNewTitle, style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 6),
-        const Text(
-          'Something you do again and again. It shows up on Today and never carries over.',
-          style: TextStyle(color: AppColors.contentSecondary, fontSize: 13),
+        Text(
+          l.routinesSheetIntro,
+          style: const TextStyle(color: AppColors.contentSecondary, fontSize: 13),
         ),
         const SizedBox(height: 16),
         TextField(
@@ -328,17 +338,17 @@ class _RoutineSheetState extends ConsumerState<_RoutineSheet> {
           autofocus: !_isEdit,
           textCapitalization: TextCapitalization.sentences,
           textInputAction: TextInputAction.done,
-          decoration: const InputDecoration(hintText: 'e.g. Post a promo video'),
+          decoration: InputDecoration(hintText: l.routinesTitleHint),
           onSubmitted: (_) => _save(),
         ),
         const SizedBox(height: 16),
-        const SectionLabel('How often'),
+        SectionLabel(l.routinesHowOften),
         Wrap(
           spacing: 8,
           runSpacing: 8,
           children: [
             ChoiceChip(
-              label: const Text('Every day'),
+              label: Text(l.routinesEveryDay),
               selected: _schedule == _Schedule.everyDay,
               onSelected: (_) => _set(() {
                 _schedule = _Schedule.everyDay;
@@ -346,7 +356,7 @@ class _RoutineSheetState extends ConsumerState<_RoutineSheet> {
               }),
             ),
             ChoiceChip(
-              label: const Text('Weekdays'),
+              label: Text(l.routinesWeekdays),
               selected: _schedule == _Schedule.weekdays,
               onSelected: (_) => _set(() {
                 _schedule = _Schedule.weekdays;
@@ -354,7 +364,7 @@ class _RoutineSheetState extends ConsumerState<_RoutineSheet> {
               }),
             ),
             ChoiceChip(
-              label: const Text('Pick days'),
+              label: Text(l.routinesPickDays),
               selected: _schedule == _Schedule.custom,
               onSelected: (_) => setState(() => _schedule = _Schedule.custom),
             ),
@@ -395,21 +405,21 @@ class _RoutineSheetState extends ConsumerState<_RoutineSheet> {
             ],
           ),
           if (_mask == 0)
-            const Padding(
-              padding: EdgeInsets.only(top: 8),
-              child: Text('Pick at least one day.',
-                  style: TextStyle(fontSize: 13, color: AppColors.mistake)),
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(l.routinesPickOneDay,
+                  style: const TextStyle(fontSize: 13, color: AppColors.mistake)),
             ),
         ],
         if (goals.isNotEmpty) ...[
           const SizedBox(height: 16),
-          const SectionLabel('Goal'),
+          SectionLabel(l.routinesGoal),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
               ChoiceChip(
-                label: const Text('None'),
+                label: Text(l.routinesNone),
                 selected: _goalId == null,
                 onSelected: (_) => _set(() => _goalId = null),
               ),
@@ -429,17 +439,17 @@ class _RoutineSheetState extends ConsumerState<_RoutineSheet> {
               TextButton(
                 onPressed: () async {
                   final ok = await confirm(context,
-                      title: 'Delete this routine?',
-                      message: 'Its history goes too. Your weekly reviews will no longer show it.');
+                      title: l.routinesDeleteTitle,
+                      message: l.routinesDeleteMessage);
                   if (!ok) return;
                   _deleted = true;
                   await _repo.delete(widget.routine!.id);
                   if (context.mounted) Navigator.pop(context);
                 },
-                child: const Text('Delete', style: TextStyle(color: AppColors.danger)),
+                child: Text(l.routinesDelete, style: const TextStyle(color: AppColors.danger)),
               ),
             const Spacer(),
-            ElevatedButton(onPressed: _save, child: Text(_isEdit ? 'Done' : 'Add')),
+            ElevatedButton(onPressed: _save, child: Text(_isEdit ? l.routinesDone : l.routinesAdd)),
           ],
         ),
       ],
@@ -467,7 +477,7 @@ class RoutinesReview extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 24),
-        const SectionLabel('Routines'),
+        SectionLabel(context.l10n.routinesTitle),
         for (final r in routines)
           Builder(builder: (context) {
             final done = checks[r.id] ?? const <String>{};
@@ -489,7 +499,7 @@ class RoutinesReview extends ConsumerWidget {
                       ),
                     ),
                     Text(
-                      '${t.done}/${t.due}',
+                      context.l10n.routinesReviewTally(t.done, t.due),
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,

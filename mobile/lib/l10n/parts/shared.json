@@ -1,0 +1,223 @@
+{
+  "aiPriorityBusiness1": "Talk to 5 potential customers",
+  "@aiPriorityBusiness1": {
+    "description": "Offline suggestion for a weekly priority (shown when on-device AI is unavailable), for someone whose goal is about building a business. A concrete outcome finishable this week; imperative, under 8 words."
+  },
+  "aiPriorityBusiness2": "Ship one small piece of the product",
+  "@aiPriorityBusiness2": {
+    "description": "Offline suggestion for a weekly priority (shown when on-device AI is unavailable), for someone whose goal is about building a business. A concrete outcome finishable this week; imperative, under 8 words."
+  },
+  "aiPriorityBusiness3": "Set up one way to reach new people",
+  "@aiPriorityBusiness3": {
+    "description": "Offline suggestion for a weekly priority (shown when on-device AI is unavailable), for someone whose goal is about building a business. A concrete outcome finishable this week; imperative, under 8 words."
+  },
+  "aiPrioritySkill1": "Practice 4 focused sessions",
+  "@aiPrioritySkill1": {
+    "description": "Offline suggestion for a weekly priority (shown when on-device AI is unavailable), for someone whose goal is about learning a skill. A concrete outcome finishable this week; imperative, under 8 words."
+  },
+  "aiPrioritySkill2": "Finish one lesson, chapter or module",
+  "@aiPrioritySkill2": {
+    "description": "Offline suggestion for a weekly priority (shown when on-device AI is unavailable), for someone whose goal is about learning a skill. A concrete outcome finishable this week; imperative, under 8 words."
+  },
+  "aiPrioritySkill3": "Make one small thing using the skill",
+  "@aiPrioritySkill3": {
+    "description": "Offline suggestion for a weekly priority (shown when on-device AI is unavailable), for someone whose goal is about learning a skill. A concrete outcome finishable this week; imperative, under 8 words."
+  },
+  "aiPriorityFitness1": "Complete 3 workouts",
+  "@aiPriorityFitness1": {
+    "description": "Offline suggestion for a weekly priority (shown when on-device AI is unavailable), for someone whose goal is about getting fit. A concrete outcome finishable this week; imperative, under 8 words."
+  },
+  "aiPriorityFitness2": "Sleep 7+ hours on 5 nights",
+  "@aiPriorityFitness2": {
+    "description": "Offline suggestion for a weekly priority (shown when on-device AI is unavailable), for someone whose goal is about getting fit. A concrete outcome finishable this week; imperative, under 8 words."
+  },
+  "aiPriorityFitness3": "Plan and prep healthy meals",
+  "@aiPriorityFitness3": {
+    "description": "Offline suggestion for a weekly priority (shown when on-device AI is unavailable), for someone whose goal is about getting fit. A concrete outcome finishable this week; imperative, under 8 words."
+  },
+  "aiPriorityCareer1": "Finish one visible piece of work",
+  "@aiPriorityCareer1": {
+    "description": "Offline suggestion for a weekly priority (shown when on-device AI is unavailable), for someone whose goal is about their career. A concrete outcome finishable this week; imperative, under 8 words."
+  },
+  "aiPriorityCareer2": "Have one career conversation",
+  "@aiPriorityCareer2": {
+    "description": "Offline suggestion for a weekly priority (shown when on-device AI is unavailable), for someone whose goal is about their career. A concrete outcome finishable this week; imperative, under 8 words."
+  },
+  "aiPriorityCareer3": "Learn one thing that moves you up",
+  "@aiPriorityCareer3": {
+    "description": "Offline suggestion for a weekly priority (shown when on-device AI is unavailable), for someone whose goal is about their career. A concrete outcome finishable this week; imperative, under 8 words."
+  },
+  "aiPriorityMoney1": "Review every expense from last week",
+  "@aiPriorityMoney1": {
+    "description": "Offline suggestion for a weekly priority (shown when on-device AI is unavailable), for someone whose goal is about their money. A concrete outcome finishable this week; imperative, under 8 words."
+  },
+  "aiPriorityMoney2": "Move money to savings or debt",
+  "@aiPriorityMoney2": {
+    "description": "Offline suggestion for a weekly priority (shown when on-device AI is unavailable), for someone whose goal is about their money. A concrete outcome finishable this week; imperative, under 8 words."
+  },
+  "aiPriorityMoney3": "Cut or renegotiate one cost",
+  "@aiPriorityMoney3": {
+    "description": "Offline suggestion for a weekly priority (shown when on-device AI is unavailable), for someone whose goal is about their money. A concrete outcome finishable this week; imperative, under 8 words."
+  },
+  "aiPriorityAny1": "Take the first concrete step on \"{goal}\"",
+  "@aiPriorityAny1": {
+    "description": "Offline weekly priority suggestion for any goal. {goal} is the user's own goal title; use the language's normal quotation marks.",
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "aiPriorityAny2": "Block 3 focused sessions for it",
+  "@aiPriorityAny2": {
+    "description": "Offline weekly priority suggestion: reserve 3 focused work sessions this week for the goal. Imperative, short."
+  },
+  "aiPriorityAny3": "Remove one thing that gets in the way",
+  "@aiPriorityAny3": {
+    "description": "Offline weekly priority suggestion: remove one obstacle to the goal. Imperative, short."
+  },
+  "aiKeywordsLearning": "learned|learnt|realized|realised|noticed|discovered|found out|turns out|understood|lesson|insight",
+  "@aiKeywordsLearning": {
+    "description": "NOT shown to users. Pipe-separated words or word beginnings (stems) that a person writing an evening journal in this language would use in a sentence that describes something they learned or realised. Matched case-insensitively anywhere in a sentence, so use stems that catch inflections and avoid very short, ambiguous ones. 8-15 entries. Keep the | separators, no spaces around them."
+  },
+  "aiKeywordsMistake": "mistake|wrong|failed|fail|should have|shouldn't have|forgot|missed|wasted|procrastinat|didn't|did not|too late|distracted",
+  "@aiKeywordsMistake": {
+    "description": "NOT shown to users. Pipe-separated words or word beginnings (stems) that a person writing an evening journal in this language would use in a sentence that describes a mistake or something that went wrong. Matched case-insensitively anywhere in a sentence, so use stems that catch inflections and avoid very short, ambiguous ones. 8-15 entries. Keep the | separators, no spaces around them."
+  },
+  "aiKeywordsImprovement": "next time|tomorrow|i will|i'll|going to|from now on|i should|plan to|need to|start",
+  "@aiKeywordsImprovement": {
+    "description": "NOT shown to users. Pipe-separated words or word beginnings (stems) that a person writing an evening journal in this language would use in a sentence that says what they will do differently next time. Matched case-insensitively anywhere in a sentence, so use stems that catch inflections and avoid very short, ambiguous ones. 8-15 entries. Keep the | separators, no spaces around them."
+  },
+  "aiKeywordsDecision": "decided|decide to|decision|chose|chosen|committed to|opted|went with",
+  "@aiKeywordsDecision": {
+    "description": "NOT shown to users. Pipe-separated words or word beginnings (stems) that a person writing an evening journal in this language would use in a sentence that states a decision they made. Matched case-insensitively anywhere in a sentence, so use stems that catch inflections and avoid very short, ambiguous ones. 8-15 entries. Keep the | separators, no spaces around them."
+  },
+  "aiTaskPrefixes": "next time|tomorrow|i will|i'll|i should|i need to|i'm going to|going to",
+  "@aiTaskPrefixes": {
+    "description": "NOT shown to users. Pipe-separated phrases that often START a sentence about what someone will do differently (like 'next time', 'tomorrow', 'I will'), lowercase. They are stripped to turn the sentence into a task. Keep the | separators."
+  },
+  "notifyMorningTitle": "Plan your day",
+  "@notifyMorningTitle": {
+    "description": "Morning reminder notification title. Short."
+  },
+  "notifyMorningBody": "Pick today's focus. Two minutes is enough.",
+  "@notifyMorningBody": {
+    "description": "Morning reminder notification body: choose today's focus tasks; it only takes two minutes. Calm, not pushy."
+  },
+  "notifyEveningTitle": "Time to reflect",
+  "@notifyEveningTitle": {
+    "description": "Evening reminder notification title. Short."
+  },
+  "notifyEveningBody": "What did you learn today? What will you do differently?",
+  "@notifyEveningBody": {
+    "description": "Evening reminder notification body: two gentle reflection questions."
+  },
+  "notifyWeeklyTitle": "Weekly review",
+  "@notifyWeeklyTitle": {
+    "description": "Sunday reminder notification title. Short."
+  },
+  "notifyWeeklyBody": "Look back on your week and plan the next one.",
+  "@notifyWeeklyBody": {
+    "description": "Sunday reminder notification body."
+  },
+  "notifyChannelName": "Kinwii Reminders",
+  "@notifyChannelName": {
+    "description": "Android notification channel name shown in system settings. Keep 'Kinwii'."
+  },
+  "notifyChannelDescription": "Planning, reflection and weekly review reminders",
+  "@notifyChannelDescription": {
+    "description": "Android notification channel description in system settings."
+  },
+  "entryKindLearning": "Learning",
+  "@entryKindLearning": {
+    "description": "Label (chip, one or two words) for a journal entry type: something the person learned or realised. Singular."
+  },
+  "entryKindLearnings": "Learnings",
+  "@entryKindLearnings": {
+    "description": "Section heading for all journal entries of the type 'Learning' (something the person learned or realised). Plural, one or two words."
+  },
+  "entryKindMistake": "Mistake",
+  "@entryKindMistake": {
+    "description": "Label (chip, one or two words) for a journal entry type: something that went wrong or a mistake they made. Singular."
+  },
+  "entryKindMistakes": "Mistakes",
+  "@entryKindMistakes": {
+    "description": "Section heading for all journal entries of the type 'Mistake' (something that went wrong or a mistake they made). Plural, one or two words."
+  },
+  "entryKindImprovement": "Improvement",
+  "@entryKindImprovement": {
+    "description": "Label (chip, one or two words) for a journal entry type: something they will do differently next time. Singular."
+  },
+  "entryKindImprovements": "Improvements",
+  "@entryKindImprovements": {
+    "description": "Section heading for all journal entries of the type 'Improvement' (something they will do differently next time). Plural, one or two words."
+  },
+  "entryKindNote": "Note",
+  "@entryKindNote": {
+    "description": "Label (chip, one or two words) for a journal entry type: a free journal note. Singular."
+  },
+  "entryKindNotes": "Notes",
+  "@entryKindNotes": {
+    "description": "Section heading for all journal entries of the type 'Note' (a free journal note). Plural, one or two words."
+  },
+  "entryKindDecision": "Decision",
+  "@entryKindDecision": {
+    "description": "Label (chip, one or two words) for a journal entry type: a decision they made. Singular."
+  },
+  "entryKindDecisions": "Decisions",
+  "@entryKindDecisions": {
+    "description": "Section heading for all journal entries of the type 'Decision' (a decision they made). Plural, one or two words."
+  },
+  "commonCancel": "Cancel",
+  "@commonCancel": {
+    "description": "Dialog button that closes without changes."
+  },
+  "commonSave": "Save",
+  "@commonSave": {
+    "description": "Dialog button that saves the typed text."
+  },
+  "commonDelete": "Delete",
+  "@commonDelete": {
+    "description": "Destructive dialog button (red) that deletes the item."
+  },
+  "routineEveryDay": "Every day",
+  "@routineEveryDay": {
+    "description": "Shown under a routine (a recurring habit) that repeats daily. Short."
+  },
+  "routineWeekdays": "Weekdays",
+  "@routineWeekdays": {
+    "description": "Shown under a routine that repeats Monday to Friday. Short."
+  },
+  "routineWeekends": "Weekends",
+  "@routineWeekends": {
+    "description": "Shown under a routine that repeats Saturday and Sunday. Short."
+  },
+  "listSeparator": ", ",
+  "@listSeparator": {
+    "description": "Separator between short weekday names in a list like 'Mon, Wed, Fri'. Use the language's usual list separator, including any space (e.g. '、' in Japanese/Chinese, '، ' in Arabic)."
+  },
+  "lockReason": "Unlock your Kinwii journal",
+  "@lockReason": {
+    "description": "Shown by iOS in the Face ID / passcode prompt when opening the locked app. Keep 'Kinwii'."
+  },
+  "backupNotKinwii": "This file is not a Kinwii backup.",
+  "@backupNotKinwii": {
+    "description": "Error shown when the user picks a file to restore that isn't a Kinwii backup."
+  },
+  "promptDefaultLearned": "What did I learn today?",
+  "@promptDefaultLearned": {
+    "description": "Default evening reflection question 1, which the user asks themselves (first person, 'I'). Collects learnings."
+  },
+  "promptDefaultMistake": "What went wrong, or what mistake did I make?",
+  "@promptDefaultMistake": {
+    "description": "Default evening reflection question 2 (first person). Collects mistakes, gently and honestly, without blame."
+  },
+  "promptDefaultDifferently": "What will I do differently?",
+  "@promptDefaultDifferently": {
+    "description": "Default evening reflection question 3 (first person). Collects improvements for next time."
+  },
+  "promptDefaultDecided": "What did I decide today? Did I think long term?",
+  "@promptDefaultDecided": {
+    "description": "Default evening reflection question 4 (first person). Collects decisions, and whether they were made with the long term in mind rather than rushed."
+  }
+}

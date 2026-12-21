@@ -3,24 +3,25 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../data/database.dart';
+import '../../l10n/l10n.dart';
 import '../theme/app_colors.dart';
 
 /// Display info for journal entry kinds.
 extension EntryKindUi on EntryKind {
   String get label => switch (this) {
-        EntryKind.learning => 'Learning',
-        EntryKind.mistake => 'Mistake',
-        EntryKind.improvement => 'Improvement',
-        EntryKind.note => 'Note',
-        EntryKind.decision => 'Decision',
+        EntryKind.learning => L10n.current.entryKindLearning,
+        EntryKind.mistake => L10n.current.entryKindMistake,
+        EntryKind.improvement => L10n.current.entryKindImprovement,
+        EntryKind.note => L10n.current.entryKindNote,
+        EntryKind.decision => L10n.current.entryKindDecision,
       };
 
   String get pluralLabel => switch (this) {
-        EntryKind.learning => 'Learnings',
-        EntryKind.mistake => 'Mistakes',
-        EntryKind.improvement => 'Improvements',
-        EntryKind.note => 'Notes',
-        EntryKind.decision => 'Decisions',
+        EntryKind.learning => L10n.current.entryKindLearnings,
+        EntryKind.mistake => L10n.current.entryKindMistakes,
+        EntryKind.improvement => L10n.current.entryKindImprovements,
+        EntryKind.note => L10n.current.entryKindNotes,
+        EntryKind.decision => L10n.current.entryKindDecisions,
       };
 
   IconData get icon => switch (this) {
@@ -61,7 +62,7 @@ class SectionLabel extends StatelessWidget {
         children: [
           Expanded(
             child: Text(
-              text.toUpperCase(),
+              L10n.upper(text),
               style: const TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
@@ -251,7 +252,7 @@ Future<String?> promptText(
   required String title,
   String? hint,
   String initial = '',
-  String action = 'Save',
+  String? action,
 }) {
   final controller = TextEditingController(text: initial);
   return showDialog<String>(
@@ -267,10 +268,10 @@ Future<String?> promptText(
         decoration: InputDecoration(hintText: hint),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(context.l10n.commonCancel)),
         TextButton(
           onPressed: () => Navigator.pop(context, controller.text.trim()),
-          child: Text(action),
+          child: Text(action ?? context.l10n.commonSave),
         ),
       ],
     ),
@@ -281,7 +282,7 @@ Future<bool> confirm(
   BuildContext context, {
   required String title,
   String? message,
-  String action = 'Delete',
+  String? action,
   bool destructive = true,
 }) async {
   final result = await showDialog<bool>(
@@ -290,10 +291,10 @@ Future<bool> confirm(
       title: Text(title),
       content: message == null ? null : Text(message),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.pop(context, false), child: Text(context.l10n.commonCancel)),
         TextButton(
           onPressed: () => Navigator.pop(context, true),
-          child: Text(action,
+          child: Text(action ?? context.l10n.commonDelete,
               style: TextStyle(color: destructive ? AppColors.danger : null)),
         ),
       ],

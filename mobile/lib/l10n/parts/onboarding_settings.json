@@ -1,0 +1,778 @@
+{
+  "onboardingCategoryBusiness": "Build a business",
+  "@onboardingCategoryBusiness": {
+    "description": "Onboarding, 'What are you working toward?' screen: option tile for goals about starting or growing a business. Short, fits one line on a phone."
+  },
+  "onboardingCategorySkill": "Master a skill",
+  "@onboardingCategorySkill": {
+    "description": "Onboarding category option tile: goals about learning a difficult skill (a language, coding, an instrument). Short."
+  },
+  "onboardingCategoryFitness": "Get fit",
+  "@onboardingCategoryFitness": {
+    "description": "Onboarding category option tile: health and fitness goals. Short."
+  },
+  "onboardingCategoryCareer": "Grow my career",
+  "@onboardingCategoryCareer": {
+    "description": "Onboarding category option tile: career goals (promotion, new job). Short, first person."
+  },
+  "onboardingCategoryMoney": "Money",
+  "@onboardingCategoryMoney": {
+    "description": "Onboarding category option tile: personal finance goals (saving, paying off debt, investing). One or two words."
+  },
+  "onboardingCategoryOther": "Something else",
+  "@onboardingCategoryOther": {
+    "description": "Onboarding category option tile: any goal that fits none of the other categories. Short."
+  },
+  "onboardingSuggestBusiness1": "Get my first 10 paying customers",
+  "@onboardingSuggestBusiness1": {
+    "description": "Onboarding 'Name your goal' screen: tappable suggestion chip for the 'business' category. Tapping it fills the goal field, so it becomes the user's goal title. First person, written as a goal the user wants done in about 12 weeks. Short. Adapt amounts, units, currency and examples (e.g. Spanish, guitar) to what is natural for the locale."
+  },
+  "onboardingSuggestBusiness2": "Launch my product",
+  "@onboardingSuggestBusiness2": {
+    "description": "Onboarding 'Name your goal' screen: tappable suggestion chip for the 'business' category. Tapping it fills the goal field, so it becomes the user's goal title. First person, written as a goal the user wants done in about 12 weeks. Short. Adapt amounts, units, currency and examples (e.g. Spanish, guitar) to what is natural for the locale."
+  },
+  "onboardingSuggestBusiness3": "Reach $1,000 in monthly revenue",
+  "@onboardingSuggestBusiness3": {
+    "description": "Onboarding 'Name your goal' screen: tappable suggestion chip for the 'business' category. Tapping it fills the goal field, so it becomes the user's goal title. First person, written as a goal the user wants done in about 12 weeks. Short. Adapt amounts, units, currency and examples (e.g. Spanish, guitar) to what is natural for the locale."
+  },
+  "onboardingSuggestSkill1": "Become conversational in Spanish",
+  "@onboardingSuggestSkill1": {
+    "description": "Onboarding 'Name your goal' screen: tappable suggestion chip for the 'skill' category. Tapping it fills the goal field, so it becomes the user's goal title. First person, written as a goal the user wants done in about 12 weeks. Short. Adapt amounts, units, currency and examples (e.g. Spanish, guitar) to what is natural for the locale."
+  },
+  "onboardingSuggestSkill2": "Ship my first app",
+  "@onboardingSuggestSkill2": {
+    "description": "Onboarding 'Name your goal' screen: tappable suggestion chip for the 'skill' category. Tapping it fills the goal field, so it becomes the user's goal title. First person, written as a goal the user wants done in about 12 weeks. Short. Adapt amounts, units, currency and examples (e.g. Spanish, guitar) to what is natural for the locale."
+  },
+  "onboardingSuggestSkill3": "Play 10 songs on guitar",
+  "@onboardingSuggestSkill3": {
+    "description": "Onboarding 'Name your goal' screen: tappable suggestion chip for the 'skill' category. Tapping it fills the goal field, so it becomes the user's goal title. First person, written as a goal the user wants done in about 12 weeks. Short. Adapt amounts, units, currency and examples (e.g. Spanish, guitar) to what is natural for the locale."
+  },
+  "onboardingSuggestFitness1": "Run a 10K",
+  "@onboardingSuggestFitness1": {
+    "description": "Onboarding 'Name your goal' screen: tappable suggestion chip for the 'fitness' category. Tapping it fills the goal field, so it becomes the user's goal title. First person, written as a goal the user wants done in about 12 weeks. Short. Adapt amounts, units, currency and examples (e.g. Spanish, guitar) to what is natural for the locale."
+  },
+  "onboardingSuggestFitness2": "Work out 3 times a week",
+  "@onboardingSuggestFitness2": {
+    "description": "Onboarding 'Name your goal' screen: tappable suggestion chip for the 'fitness' category. Tapping it fills the goal field, so it becomes the user's goal title. First person, written as a goal the user wants done in about 12 weeks. Short. Adapt amounts, units, currency and examples (e.g. Spanish, guitar) to what is natural for the locale."
+  },
+  "onboardingSuggestFitness3": "Lose 5 kg the healthy way",
+  "@onboardingSuggestFitness3": {
+    "description": "Onboarding 'Name your goal' screen: tappable suggestion chip for the 'fitness' category. Tapping it fills the goal field, so it becomes the user's goal title. First person, written as a goal the user wants done in about 12 weeks. Short. Adapt amounts, units, currency and examples (e.g. Spanish, guitar) to what is natural for the locale."
+  },
+  "onboardingSuggestCareer1": "Get promoted",
+  "@onboardingSuggestCareer1": {
+    "description": "Onboarding 'Name your goal' screen: tappable suggestion chip for the 'career' category. Tapping it fills the goal field, so it becomes the user's goal title. First person, written as a goal the user wants done in about 12 weeks. Short. Adapt amounts, units, currency and examples (e.g. Spanish, guitar) to what is natural for the locale."
+  },
+  "onboardingSuggestCareer2": "Land a new job I love",
+  "@onboardingSuggestCareer2": {
+    "description": "Onboarding 'Name your goal' screen: tappable suggestion chip for the 'career' category. Tapping it fills the goal field, so it becomes the user's goal title. First person, written as a goal the user wants done in about 12 weeks. Short. Adapt amounts, units, currency and examples (e.g. Spanish, guitar) to what is natural for the locale."
+  },
+  "onboardingSuggestCareer3": "Lead my first big project",
+  "@onboardingSuggestCareer3": {
+    "description": "Onboarding 'Name your goal' screen: tappable suggestion chip for the 'career' category. Tapping it fills the goal field, so it becomes the user's goal title. First person, written as a goal the user wants done in about 12 weeks. Short. Adapt amounts, units, currency and examples (e.g. Spanish, guitar) to what is natural for the locale."
+  },
+  "onboardingSuggestMoney1": "Save a 3-month emergency fund",
+  "@onboardingSuggestMoney1": {
+    "description": "Onboarding 'Name your goal' screen: tappable suggestion chip for the 'money' category. Tapping it fills the goal field, so it becomes the user's goal title. First person, written as a goal the user wants done in about 12 weeks. Short. Adapt amounts, units, currency and examples (e.g. Spanish, guitar) to what is natural for the locale."
+  },
+  "onboardingSuggestMoney2": "Pay off my credit card",
+  "@onboardingSuggestMoney2": {
+    "description": "Onboarding 'Name your goal' screen: tappable suggestion chip for the 'money' category. Tapping it fills the goal field, so it becomes the user's goal title. First person, written as a goal the user wants done in about 12 weeks. Short. Adapt amounts, units, currency and examples (e.g. Spanish, guitar) to what is natural for the locale."
+  },
+  "onboardingSuggestMoney3": "Start investing monthly",
+  "@onboardingSuggestMoney3": {
+    "description": "Onboarding 'Name your goal' screen: tappable suggestion chip for the 'money' category. Tapping it fills the goal field, so it becomes the user's goal title. First person, written as a goal the user wants done in about 12 weeks. Short. Adapt amounts, units, currency and examples (e.g. Spanish, guitar) to what is natural for the locale."
+  },
+  "onboardingSuggestOther1": "Write a book",
+  "@onboardingSuggestOther1": {
+    "description": "Onboarding 'Name your goal' screen: tappable suggestion chip for the 'other (any kind of personal goal)' category. Tapping it fills the goal field, so it becomes the user's goal title. First person, written as a goal the user wants done in about 12 weeks. Short. Adapt amounts, units, currency and examples (e.g. Spanish, guitar) to what is natural for the locale."
+  },
+  "onboardingSuggestOther2": "Build a daily writing habit",
+  "@onboardingSuggestOther2": {
+    "description": "Onboarding 'Name your goal' screen: tappable suggestion chip for the 'other (any kind of personal goal)' category. Tapping it fills the goal field, so it becomes the user's goal title. First person, written as a goal the user wants done in about 12 weeks. Short. Adapt amounts, units, currency and examples (e.g. Spanish, guitar) to what is natural for the locale."
+  },
+  "onboardingSuggestOther3": "Finish my degree",
+  "@onboardingSuggestOther3": {
+    "description": "Onboarding 'Name your goal' screen: tappable suggestion chip for the 'other (any kind of personal goal)' category. Tapping it fills the goal field, so it becomes the user's goal title. First person, written as a goal the user wants done in about 12 weeks. Short. Adapt amounts, units, currency and examples (e.g. Spanish, guitar) to what is natural for the locale."
+  },
+  "onboardingStruggleBusy": "Busy, but not getting anywhere",
+  "@onboardingStruggleBusy": {
+    "description": "Onboarding 'What's been getting in the way?' screen: a multi-select option describing a struggle, in the user's own first-person voice. Also shown struck through above its matching benefit later. Keep to one or two lines."
+  },
+  "onboardingStruggleBusyBenefit": "Three focus tasks a day",
+  "@onboardingStruggleBusyBenefit": {
+    "description": "Onboarding benefits screen: bold headline of what Kinwii does about the struggle \"Busy, but not getting anywhere\". Short, a few words."
+  },
+  "onboardingStruggleBusyDetail": "Each one tied to a weekly priority, so busy work turns into progress.",
+  "@onboardingStruggleBusyDetail": {
+    "description": "Onboarding benefits screen: one sentence under the headline \"Three focus tasks a day\", explaining how Kinwii helps. Tone: calm, plain, second person, never hype."
+  },
+  "onboardingStruggleFading": "My goals fade after a few weeks",
+  "@onboardingStruggleFading": {
+    "description": "Onboarding 'What's been getting in the way?' screen: a multi-select option describing a struggle, in the user's own first-person voice. Also shown struck through above its matching benefit later. Keep to one or two lines."
+  },
+  "onboardingStruggleFadingBenefit": "Your goal in every week",
+  "@onboardingStruggleFadingBenefit": {
+    "description": "Onboarding benefits screen: bold headline of what Kinwii does about the struggle \"My goals fade after a few weeks\". Short, a few words."
+  },
+  "onboardingStruggleFadingDetail": "Each week starts from your goal and why, so it never drifts out of sight.",
+  "@onboardingStruggleFadingDetail": {
+    "description": "Onboarding benefits screen: one sentence under the headline \"Your goal in every week\", explaining how Kinwii helps. Tone: calm, plain, second person, never hype."
+  },
+  "onboardingStruggleMidweek": "My plans fall apart midweek",
+  "@onboardingStruggleMidweek": {
+    "description": "Onboarding 'What's been getting in the way?' screen: a multi-select option describing a struggle, in the user's own first-person voice. Also shown struck through above its matching benefit later. Keep to one or two lines."
+  },
+  "onboardingStruggleMidweekBenefit": "Plans that bend, not break",
+  "@onboardingStruggleMidweekBenefit": {
+    "description": "Onboarding benefits screen: bold headline of what Kinwii does about the struggle \"My plans fall apart midweek\". Short, a few words."
+  },
+  "onboardingStruggleMidweekDetail": "Unfinished tasks move forward, and the weekly review shows what keeps slipping.",
+  "@onboardingStruggleMidweekDetail": {
+    "description": "Onboarding benefits screen: one sentence under the headline \"Plans that bend, not break\", explaining how Kinwii helps. Tone: calm, plain, second person, never hype."
+  },
+  "onboardingStruggleMistakes": "I keep repeating the same mistakes",
+  "@onboardingStruggleMistakes": {
+    "description": "Onboarding 'What's been getting in the way?' screen: a multi-select option describing a struggle, in the user's own first-person voice. Also shown struck through above its matching benefit later. Keep to one or two lines."
+  },
+  "onboardingStruggleMistakesBenefit": "Mistakes become improvements",
+  "@onboardingStruggleMistakesBenefit": {
+    "description": "Onboarding benefits screen: bold headline of what Kinwii does about the struggle \"I keep repeating the same mistakes\". Short, a few words."
+  },
+  "onboardingStruggleMistakesDetail": "Five minutes each evening turns what went wrong into tomorrow's task.",
+  "@onboardingStruggleMistakesDetail": {
+    "description": "Onboarding benefits screen: one sentence under the headline \"Mistakes become improvements\", explaining how Kinwii helps. Tone: calm, plain, second person, never hype."
+  },
+  "onboardingStruggleJournal": "My journal is a wall of text",
+  "@onboardingStruggleJournal": {
+    "description": "Onboarding 'What's been getting in the way?' screen: a multi-select option describing a struggle, in the user's own first-person voice. Also shown struck through above its matching benefit later. Keep to one or two lines."
+  },
+  "onboardingStruggleJournalBenefit": "A journal you can use",
+  "@onboardingStruggleJournalBenefit": {
+    "description": "Onboarding benefits screen: bold headline of what Kinwii does about the struggle \"My journal is a wall of text\". Short, a few words."
+  },
+  "onboardingStruggleJournalDetail": "Learnings, mistakes and improvements, sorted and searchable by goal.",
+  "@onboardingStruggleJournalDetail": {
+    "description": "Onboarding benefits screen: one sentence under the headline \"A journal you can use\", explaining how Kinwii helps. Tone: calm, plain, second person, never hype."
+  },
+  "onboardingStruggleOverwhelm": "Too much to do, no idea where to start",
+  "@onboardingStruggleOverwhelm": {
+    "description": "Onboarding 'What's been getting in the way?' screen: a multi-select option describing a struggle, in the user's own first-person voice. Also shown struck through above its matching benefit later. Keep to one or two lines."
+  },
+  "onboardingStruggleOverwhelmBenefit": "Always know the next step",
+  "@onboardingStruggleOverwhelmBenefit": {
+    "description": "Onboarding benefits screen: bold headline of what Kinwii does about the struggle \"Too much to do, no idea where to start\". Short, a few words."
+  },
+  "onboardingStruggleOverwhelmDetail": "Pick today's focus from this week's priorities in seconds.",
+  "@onboardingStruggleOverwhelmDetail": {
+    "description": "Onboarding benefits screen: one sentence under the headline \"Always know the next step\", explaining how Kinwii helps. Tone: calm, plain, second person, never hype."
+  },
+  "onboardingWelcomeTitle": "Working on something hard?",
+  "@onboardingWelcomeTitle": {
+    "description": "Onboarding first screen: large headline question to the user. Something hard = a business, a difficult skill, getting fit. Tone: calm, plain, second person, never hype."
+  },
+  "onboardingWelcomeBody": "Kinwii turns a big goal into what you do today, and helps you get a little better every evening.",
+  "@onboardingWelcomeBody": {
+    "description": "Onboarding first screen: one-sentence pitch under the headline. Keep 'Kinwii' as is. Tone: calm, plain, second person, never hype."
+  },
+  "onboardingWelcomePrivacy": "Private: everything stays on your phone. No account.",
+  "@onboardingWelcomePrivacy": {
+    "description": "Onboarding first screen: small line next to a lock icon. All data stays on the device; no sign-up needed."
+  },
+  "onboardingGetStarted": "Get started",
+  "@onboardingGetStarted": {
+    "description": "Onboarding first screen: main button that starts the setup. Button, keep short."
+  },
+  "onboardingRestoreBackup": "Restore from a backup",
+  "@onboardingRestoreBackup": {
+    "description": "Onboarding first screen: text button to import a backup file exported earlier from Kinwii, instead of setting up from scratch. Short."
+  },
+  "onboardingCategoryTitle": "What are you working toward?",
+  "@onboardingCategoryTitle": {
+    "description": "Onboarding screen title above a list of goal categories (business, skill, fitness...)."
+  },
+  "onboardingCategorySubtitle": "Pick the closest. You can change everything later.",
+  "@onboardingCategorySubtitle": {
+    "description": "Onboarding category screen subtitle under the title."
+  },
+  "onboardingGoalTitle": "Name your goal",
+  "@onboardingGoalTitle": {
+    "description": "Onboarding screen title above a text field where the user types their main goal."
+  },
+  "onboardingGoalSubtitle": "Something you want done in about 12 weeks.",
+  "@onboardingGoalSubtitle": {
+    "description": "Onboarding goal screen subtitle: the goal should take about 12 weeks."
+  },
+  "onboardingGoalHint": "My goal is to…",
+  "@onboardingGoalHint": {
+    "description": "Onboarding goal text field placeholder. The user completes the sentence. First person, ends with an ellipsis."
+  },
+  "onboardingGoalTarget": "Target: {date}",
+  "@onboardingGoalTarget": {
+    "description": "Onboarding goal screen: the goal's target date, followed by a 'Change' button. {date} is a short localized date like 'Mar 14'.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Mar 14"
+      }
+    }
+  },
+  "onboardingChange": "Change",
+  "@onboardingChange": {
+    "description": "Onboarding goal screen: small text button next to the target date that opens a date picker. One word."
+  },
+  "onboardingContinue": "Continue",
+  "@onboardingContinue": {
+    "description": "Onboarding: main button to go to the next screen. Button, one word if possible."
+  },
+  "onboardingWhyTitle": "Why does it matter to you?",
+  "@onboardingWhyTitle": {
+    "description": "Onboarding screen title: asks why the user's goal matters to them personally."
+  },
+  "onboardingWhySubtitle": "On hard days, your why keeps you going. We'll show it on your goal.",
+  "@onboardingWhySubtitle": {
+    "description": "Onboarding why screen subtitle. 'Your why' = the user's reason. Tone: calm, plain, second person, never hype."
+  },
+  "onboardingWhyHint": "Because…",
+  "@onboardingWhyHint": {
+    "description": "Onboarding why text field placeholder; the user completes the sentence with their reason."
+  },
+  "onboardingWhyOption1": "I want to be my own boss",
+  "@onboardingWhyOption1": {
+    "description": "Onboarding why screen: tappable suggestion chip that fills in the user's reason for their goal. First person, short."
+  },
+  "onboardingWhyOption2": "I want to prove I can do it",
+  "@onboardingWhyOption2": {
+    "description": "Onboarding why screen: tappable suggestion chip that fills in the user's reason for their goal. First person, short."
+  },
+  "onboardingWhyOption3": "I want more freedom",
+  "@onboardingWhyOption3": {
+    "description": "Onboarding why screen: tappable suggestion chip that fills in the user's reason for their goal. First person, short."
+  },
+  "onboardingWhyOption4": "I want to feel proud of myself",
+  "@onboardingWhyOption4": {
+    "description": "Onboarding why screen: tappable suggestion chip that fills in the user's reason for their goal. First person, short."
+  },
+  "onboardingSkip": "Skip",
+  "@onboardingSkip": {
+    "description": "Onboarding: text button to skip an optional question. One word."
+  },
+  "onboardingReflectTitle": "How do you like to reflect?",
+  "@onboardingReflectTitle": {
+    "description": "Onboarding screen title: choosing the evening reflection style."
+  },
+  "onboardingReflectSubtitle": "Each evening takes about 5 minutes. You can switch any time.",
+  "@onboardingReflectSubtitle": {
+    "description": "Onboarding reflection style screen subtitle."
+  },
+  "onboardingReflectPrompts": "Answer a few questions",
+  "@onboardingReflectPrompts": {
+    "description": "Onboarding reflection style option title: answer guided questions each evening. Short."
+  },
+  "onboardingReflectPromptsDetail": "How was my mood? What did I learn? What went wrong? What will I do differently? What did I decide?",
+  "@onboardingReflectPromptsDetail": {
+    "description": "Onboarding reflection style option detail: the example questions the user answers each evening, in the user's first-person voice."
+  },
+  "onboardingReflectFree": "Write freely",
+  "@onboardingReflectFree": {
+    "description": "Onboarding reflection style option title: free journaling instead of questions. Short."
+  },
+  "onboardingReflectFreeDetail": "A blank page, like a journal. Kinwii pulls out your learnings, mistakes and improvements.",
+  "@onboardingReflectFreeDetail": {
+    "description": "Onboarding reflection style option detail for free writing. Kinwii (the app) extracts learnings, mistakes and improvements from the text on the device."
+  },
+  "onboardingFirstWeekTitle": "Your first week",
+  "@onboardingFirstWeekTitle": {
+    "description": "Onboarding screen title: the user's first week plan (weekly priorities and today's first task), drafted for them and editable."
+  },
+  "onboardingFirstWeekSubtitle": "For \"{goal}\". Edit anything.",
+  "@onboardingFirstWeekSubtitle": {
+    "description": "Onboarding first week screen subtitle. {goal} is the goal the user typed. Use the locale's quotation marks.",
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingThisWeeksPriorities": "THIS WEEK'S PRIORITIES · {week}",
+  "@onboardingThisWeeksPriorities": {
+    "description": "Onboarding first week screen: small all-caps section label above the week's priorities (2-3 goals for this week). {week} is the week's date range like 'Mar 3 – 9'. Use capitals only if the script has them.",
+    "placeholders": {
+      "week": {
+        "type": "String",
+        "example": "Mar 3 – 9"
+      }
+    }
+  },
+  "onboardingAddPriority": "Add a priority",
+  "@onboardingAddPriority": {
+    "description": "Onboarding first week screen: text button that adds another weekly priority field. Short."
+  },
+  "onboardingTodaysFirstFocus": "TODAY'S FIRST FOCUS",
+  "@onboardingTodaysFirstFocus": {
+    "description": "Onboarding first week screen: small all-caps section label above the field for the first task to focus on today. Use capitals only if the script has them."
+  },
+  "onboardingFirstTaskHint": "The smallest next step you can do today",
+  "@onboardingFirstTaskHint": {
+    "description": "Onboarding first week screen: placeholder for today's first task field."
+  },
+  "onboardingCommitWeek": "Commit to this week",
+  "@onboardingCommitWeek": {
+    "description": "Onboarding first week screen: main button that saves the goal, priorities and first task. Button, keep short."
+  },
+  "onboardingAddOnePriority": "Add at least one priority for this week.",
+  "@onboardingAddOnePriority": {
+    "description": "Onboarding: brief message (snackbar) when the user tries to continue with no weekly priority."
+  },
+  "onboardingStrugglesTitle": "What's been getting in the way?",
+  "@onboardingStrugglesTitle": {
+    "description": "Onboarding screen title above a multi-select list of struggles with hard goals."
+  },
+  "onboardingStrugglesSubtitle": "Pick any that sound like you.",
+  "@onboardingStrugglesSubtitle": {
+    "description": "Onboarding struggles screen subtitle: multi-select."
+  },
+  "onboardingMirrorNone": "Hard goals don't fail from lack of effort.",
+  "@onboardingMirrorNone": {
+    "description": "Onboarding screen headline shown after the struggles question when the user picked nothing. Reassuring, calm."
+  },
+  "onboardingMirrorMany": "You're not lazy. You're missing a loop.",
+  "@onboardingMirrorMany": {
+    "description": "Onboarding screen headline shown when the user picked several struggles. 'Loop' = the plan, do, reflect, improve cycle shown below. Reassuring, not judging."
+  },
+  "onboardingMirrorOne": "That's not a willpower problem.",
+  "@onboardingMirrorOne": {
+    "description": "Onboarding screen headline shown when the user picked one struggle. Reassuring, not judging."
+  },
+  "onboardingMirrorBody": "Big goals get lost between \"someday\" and today. And the lessons from each day disappear unless you write them down where you'll use them.",
+  "@onboardingMirrorBody": {
+    "description": "Onboarding screen body text under the reassuring headline. Use the locale's quotation marks around 'someday'. Tone: calm, plain, second person, never hype."
+  },
+  "onboardingMirrorLoop": "Kinwii runs this loop with you: plan the week, focus each day, reflect each evening, and carry what you learned into tomorrow.",
+  "@onboardingMirrorLoop": {
+    "description": "Onboarding screen: text under a diagram of the loop Plan → Do → Reflect → Improve. Tone: calm, plain, second person, never hype."
+  },
+  "onboardingBuildPlan": "Build my plan",
+  "@onboardingBuildPlan": {
+    "description": "Onboarding: button that starts setting up the user's goal and plan. Button, keep short."
+  },
+  "onboardingLoopPlan": "Plan",
+  "@onboardingLoopPlan": {
+    "description": "Onboarding loop diagram: step 1 label under an icon. One short word; four labels share one row on a phone."
+  },
+  "onboardingLoopDo": "Do",
+  "@onboardingLoopDo": {
+    "description": "Onboarding loop diagram: step 2 label (do the work). One short word."
+  },
+  "onboardingLoopReflect": "Reflect",
+  "@onboardingLoopReflect": {
+    "description": "Onboarding loop diagram: step 3 label (think back on the day). One short word."
+  },
+  "onboardingLoopImprove": "Improve",
+  "@onboardingLoopImprove": {
+    "description": "Onboarding loop diagram: step 4 label (get better next time). One short word."
+  },
+  "onboardingPlanGoalLabel": "GOAL · BY {date}",
+  "@onboardingPlanGoalLabel": {
+    "description": "Onboarding plan reveal: small all-caps label on the goal card. {date} is the target date, short and localized (like 'MAR 14'). Use capitals only if the script has them.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "MAR 14"
+      }
+    }
+  },
+  "onboardingPlanBecause": "Because {why}",
+  "@onboardingPlanBecause": {
+    "description": "Onboarding plan reveal: goal card line showing the user's reason. {why} is what the user typed for why the goal matters.",
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingPlanThisWeek": "THIS WEEK",
+  "@onboardingPlanThisWeek": {
+    "description": "Onboarding plan reveal: small all-caps label on the card listing this week's priorities."
+  },
+  "onboardingPlanTodaysFocus": "TODAY'S FOCUS",
+  "@onboardingPlanTodaysFocus": {
+    "description": "Onboarding plan reveal: small all-caps label on the card with today's first task."
+  },
+  "onboardingPlanTonight": "TONIGHT",
+  "@onboardingPlanTonight": {
+    "description": "Onboarding plan reveal: small all-caps label on the card about this evening's reflection."
+  },
+  "onboardingPlanReflectTitle": "5 minutes to reflect",
+  "@onboardingPlanReflectTitle": {
+    "description": "Onboarding plan reveal: title on the 'Tonight' card. Short."
+  },
+  "onboardingPlanReflectDetail": "What you learned, what went wrong, what you'll do differently",
+  "@onboardingPlanReflectDetail": {
+    "description": "Onboarding plan reveal: detail on the 'Tonight' card, what the evening reflection covers."
+  },
+  "onboardingPlanReady": "Your plan is ready",
+  "@onboardingPlanReady": {
+    "description": "Onboarding plan reveal: large headline."
+  },
+  "onboardingPlanReadySubtitle": "From your goal to what you do today, in one line.",
+  "@onboardingPlanReadySubtitle": {
+    "description": "Onboarding plan reveal subtitle: the cards below connect the goal to today's task."
+  },
+  "onboardingBenefitsTitleDefault": "What changes from today",
+  "@onboardingBenefitsTitleDefault": {
+    "description": "Onboarding benefits screen title when the user picked no struggles."
+  },
+  "onboardingBenefitsTitle": "What changes for you",
+  "@onboardingBenefitsTitle": {
+    "description": "Onboarding benefits screen title when the user picked struggles."
+  },
+  "onboardingBenefitsSubtitle": "You told us what gets in the way. Here's what Kinwii does about it.",
+  "@onboardingBenefitsSubtitle": {
+    "description": "Onboarding benefits screen subtitle. Tone: calm, plain, second person, never hype."
+  },
+  "onboardingBenefitsPrivacy": "All of it stays on your phone.",
+  "@onboardingBenefitsPrivacy": {
+    "description": "Onboarding benefits screen: small line next to a lock icon. All data stays on the device."
+  },
+  "onboardingRemindersTitle": "When should we nudge you?",
+  "@onboardingRemindersTitle": {
+    "description": "Onboarding screen title: choosing reminder times. 'Nudge' = gentle reminder."
+  },
+  "onboardingRemindersSubtitle": "A short reminder to plan, and one to reflect. That's the whole habit.",
+  "@onboardingRemindersSubtitle": {
+    "description": "Onboarding reminders screen subtitle. Tone: calm, plain, second person, never hype."
+  },
+  "onboardingReminderPlan": "Plan your day",
+  "@onboardingReminderPlan": {
+    "description": "Onboarding reminders: morning reminder row title. Short."
+  },
+  "onboardingReminderPlanDetail": "Pick today's focus",
+  "@onboardingReminderPlanDetail": {
+    "description": "Onboarding reminders: morning reminder row subtitle."
+  },
+  "onboardingReminderReflect": "Reflect",
+  "@onboardingReminderReflect": {
+    "description": "Onboarding reminders: evening reminder row title. One word."
+  },
+  "onboardingReminderReflectDetail": "Learnings, mistakes, improvements",
+  "@onboardingReminderReflectDetail": {
+    "description": "Onboarding reminders: evening reminder row subtitle, what the reflection covers."
+  },
+  "onboardingRemindersWeekly": "Plus a weekly review reminder on Sunday evening.",
+  "@onboardingRemindersWeekly": {
+    "description": "Onboarding reminders screen: small note under the two reminder rows."
+  },
+  "onboardingTurnOnReminders": "Turn on reminders",
+  "@onboardingTurnOnReminders": {
+    "description": "Onboarding reminders: main button, asks for notification permission. Button, keep short."
+  },
+  "onboardingNotNow": "Not now",
+  "@onboardingNotNow": {
+    "description": "Onboarding reminders: text button to skip reminders. Short."
+  },
+  "settingsTitle": "Settings",
+  "@settingsTitle": {
+    "description": "Settings screen title (large app bar). One word."
+  },
+  "settingsNotificationsDenied": "Notifications are off for Kinwii. Turn them on in Settings.",
+  "@settingsNotificationsDenied": {
+    "description": "Settings: brief message (snackbar) when the user turns on a reminder but the system blocks notifications. 'Settings' = the phone's system Settings app."
+  },
+  "settingsReminders": "Reminders",
+  "@settingsReminders": {
+    "description": "Settings section header (shown in capitals). One word."
+  },
+  "settingsNotificationsOff": "Notifications are off for Kinwii.",
+  "@settingsNotificationsOff": {
+    "description": "Settings reminders section footer when the system blocks notifications. Followed by a link 'Open Settings'."
+  },
+  "settingsOpenSettings": "Open Settings",
+  "@settingsOpenSettings": {
+    "description": "Settings: link that opens the phone's system Settings app for Kinwii. Short."
+  },
+  "settingsRemindersFooter": "A short nudge to plan your day, one to reflect, and one for your weekly review.",
+  "@settingsRemindersFooter": {
+    "description": "Settings reminders section footer explaining the three reminders."
+  },
+  "settingsReminderPlan": "Plan your day",
+  "@settingsReminderPlan": {
+    "description": "Settings: morning reminder row title, next to a time and a switch. Keep short."
+  },
+  "settingsReminderEvening": "Evening reflection",
+  "@settingsReminderEvening": {
+    "description": "Settings: evening reminder row title, next to a time and a switch. Keep short."
+  },
+  "settingsReminderWeekly": "Weekly review",
+  "@settingsReminderWeekly": {
+    "description": "Settings: weekly review reminder row title, next to a time and a switch. Keep short."
+  },
+  "settingsReminderWeeklyDay": "Sundays",
+  "@settingsReminderWeeklyDay": {
+    "description": "Settings: subtitle under 'Weekly review', the reminder comes every Sunday."
+  },
+  "settingsReflection": "Reflection",
+  "@settingsReflection": {
+    "description": "Settings section header (shown in capitals) for the evening reflection options. One word."
+  },
+  "settingsReflectionFooter": "Check your mood and answer four questions each evening, or write freely and let Kinwii pull out your learnings, mistakes, improvements and decisions.",
+  "@settingsReflectionFooter": {
+    "description": "Settings reflection section footer explaining the two reflection styles."
+  },
+  "settingsReflectionStyle": "Reflection style",
+  "@settingsReflectionStyle": {
+    "description": "Settings row title that opens a choice between answering prompts and writing freely. Also the title of that choice sheet. Keep short."
+  },
+  "settingsReflectionStylePrompts": "Prompts",
+  "@settingsReflectionStylePrompts": {
+    "description": "Settings: short value shown at the right of the 'Reflection style' row when guided questions are chosen. One word."
+  },
+  "settingsReflectionStyleFree": "Free write",
+  "@settingsReflectionStyleFree": {
+    "description": "Settings: short value shown at the right of the 'Reflection style' row when free writing is chosen. One or two words."
+  },
+  "settingsReflectionPrompts": "Reflection prompts",
+  "@settingsReflectionPrompts": {
+    "description": "Settings row title (Kinwii Pro) that opens an editor for the four evening questions. Also the editor's title. Keep short."
+  },
+  "settingsPrivacy": "Privacy",
+  "@settingsPrivacy": {
+    "description": "Settings section header (shown in capitals). One word."
+  },
+  "settingsPrivacyLockOn": "Opening Kinwii asks for Face ID or your passcode.",
+  "@settingsPrivacyLockOn": {
+    "description": "Settings privacy footer, first sentence, when the phone can lock the app. 'Face ID' is Apple's name; keep it."
+  },
+  "settingsPrivacyLockUnavailable": "Set a passcode on this phone to lock Kinwii.",
+  "@settingsPrivacyLockUnavailable": {
+    "description": "Settings privacy footer, first sentence, when the phone has no passcode so the app can't be locked."
+  },
+  "settingsPrivacyAi": "AI runs on this phone; nothing you write is sent anywhere.",
+  "@settingsPrivacyAi": {
+    "description": "Settings privacy footer sentence, shown when on-device AI is available."
+  },
+  "settingsPrivacyUsage": "Usage data is which screens are used, never what you write.",
+  "@settingsPrivacyUsage": {
+    "description": "Settings privacy footer, last sentence: what anonymous usage data contains."
+  },
+  "settingsLockFaceId": "Lock with Face ID",
+  "@settingsLockFaceId": {
+    "description": "Settings switch row title: require Face ID (or the passcode) to open the app. Keep short."
+  },
+  "settingsOnDeviceAi": "On-device AI",
+  "@settingsOnDeviceAi": {
+    "description": "Settings switch row title: turn the AI that runs only on the phone on or off. Short."
+  },
+  "settingsAiUnavailable": "Not available on this phone",
+  "@settingsAiUnavailable": {
+    "description": "Settings: small subtitle under 'On-device AI' when the phone doesn't support it."
+  },
+  "settingsShareUsage": "Share usage data",
+  "@settingsShareUsage": {
+    "description": "Settings switch row title: send anonymous usage data (which screens are used). Keep short."
+  },
+  "settingsYourData": "Your data",
+  "@settingsYourData": {
+    "description": "Settings section header (shown in capitals) for export and import."
+  },
+  "settingsDataFooter": "Everything stays on this phone and is included in your iCloud or Google device backup. Export a copy any time.",
+  "@settingsDataFooter": {
+    "description": "Settings data section footer. 'iCloud' and 'Google' are product names."
+  },
+  "settingsExport": "Export my data",
+  "@settingsExport": {
+    "description": "Settings row title: save a backup file of all data and share it. Keep short."
+  },
+  "settingsImport": "Import from backup",
+  "@settingsImport": {
+    "description": "Settings row title: replace all data with a backup file. Keep short."
+  },
+  "settingsSupport": "Support",
+  "@settingsSupport": {
+    "description": "Settings section header (shown in capitals). One word."
+  },
+  "settingsSendFeedback": "Send feedback",
+  "@settingsSendFeedback": {
+    "description": "Settings row title: opens an email to the developer. Keep short."
+  },
+  "settingsRate": "Rate Kinwii",
+  "@settingsRate": {
+    "description": "Settings row title: opens the app store to write a review. Keep short."
+  },
+  "settingsShare": "Share Kinwii",
+  "@settingsShare": {
+    "description": "Settings row title: opens the share sheet to recommend the app. Keep short."
+  },
+  "settingsShareText": "Kinwii: plan your week, focus your day, learn from every day.",
+  "@settingsShareText": {
+    "description": "Text shared with friends from 'Share Kinwii', followed by a store link on the next line. Tone: calm, plain, second person, never hype."
+  },
+  "settingsAbout": "About",
+  "@settingsAbout": {
+    "description": "Settings section header (shown in capitals). One word."
+  },
+  "settingsTerms": "Terms of Use",
+  "@settingsTerms": {
+    "description": "Settings row title: opens the terms of use web page. Use the standard local term."
+  },
+  "settingsPrivacyPolicy": "Privacy Policy",
+  "@settingsPrivacyPolicy": {
+    "description": "Settings row title: opens the privacy policy web page. Use the standard local term."
+  },
+  "settingsFooterTagline": "Your journal stays on this phone. No account, no ads.",
+  "@settingsFooterTagline": {
+    "description": "Small text at the very bottom of Settings, under the app version."
+  },
+  "settingsRestorePurchases": "Restore Purchases",
+  "@settingsRestorePurchases": {
+    "description": "Settings: small text button to restore an earlier Kinwii Pro purchase. Use Apple/Google's usual local wording. Short."
+  },
+  "settingsRedeemCode": "Redeem Code",
+  "@settingsRedeemCode": {
+    "description": "Settings: small text button (iPhone only) to redeem an App Store offer code. Use Apple's usual local wording. Short."
+  },
+  "settingsFreeDaysUsed": "{total, plural, =1{All 1 free planning day used · 1 goal on the free plan} other{All {total} free planning days used · 1 goal on the free plan}}",
+  "@settingsFreeDaysUsed": {
+    "description": "Settings, under the Pro offer: the free plan's usage when all free planning days are used. A 'planning day' is a day the user planned tasks. The free plan allows 1 goal. Small text.",
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsFreeDaysLeft": "{left, plural, =1{1 of {total} free planning days left · 1 goal on the free plan} other{{left} of {total} free planning days left · 1 goal on the free plan}}",
+  "@settingsFreeDaysLeft": {
+    "description": "Settings, under the Pro offer: how many free planning days are left. A 'planning day' is a day the user planned tasks. The free plan allows 1 goal. Small text.",
+    "placeholders": {
+      "left": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsTesting": "Testing",
+  "@settingsTesting": {
+    "description": "Settings section header (shown in capitals), only in test builds."
+  },
+  "settingsTestingFooter": "Test builds only. Opens every Pro feature without buying.",
+  "@settingsTestingFooter": {
+    "description": "Settings testing section footer, only in test builds."
+  },
+  "settingsTestingUnlock": "Unlock Pro",
+  "@settingsTestingUnlock": {
+    "description": "Settings switch row title in test builds: unlock Kinwii Pro features for testing. Short."
+  },
+  "settingsProRestored": "Kinwii Pro is restored.",
+  "@settingsProRestored": {
+    "description": "Settings: brief message (snackbar) after a successful purchase restore. Keep 'Kinwii Pro'."
+  },
+  "settingsProNotFound": "No Kinwii Pro purchase found for this account.",
+  "@settingsProNotFound": {
+    "description": "Settings: brief message (snackbar) when restore finds no purchase on the user's App Store / Google Play account."
+  },
+  "settingsRestoreFailed": "Couldn't restore purchases. Try again later.",
+  "@settingsRestoreFailed": {
+    "description": "Settings: brief message (snackbar) when restoring purchases fails."
+  },
+  "settingsStylePromptsTitle": "Answer prompts",
+  "@settingsStylePromptsTitle": {
+    "description": "Reflection style sheet: option title for answering guided questions each evening. Short."
+  },
+  "settingsStylePromptsDetail": "Four questions: what you learned, what went wrong, what you'll do differently, and what you decided.",
+  "@settingsStylePromptsDetail": {
+    "description": "Reflection style sheet: description of the guided questions option."
+  },
+  "settingsStyleFreeTitle": "Write freely",
+  "@settingsStyleFreeTitle": {
+    "description": "Reflection style sheet: option title for free journaling. Short."
+  },
+  "settingsStyleFreeDetail": "A blank page. Kinwii pulls out the learnings, mistakes and improvements.",
+  "@settingsStyleFreeDetail": {
+    "description": "Reflection style sheet: description of the free writing option. Kinwii extracts them from the text on the device."
+  },
+  "settingsNoMailApp": "No mail app found. Write to {email} from any email app.",
+  "@settingsNoMailApp": {
+    "description": "Settings: brief message (snackbar) when 'Send feedback' finds no email app. {email} is the support address.",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsBackupSubject": "Kinwii backup",
+  "@settingsBackupSubject": {
+    "description": "Subject line used when sharing the exported backup file (e.g. by email). Short."
+  },
+  "settingsExportFailed": "Export failed: {error}",
+  "@settingsExportFailed": {
+    "description": "Settings: brief message (snackbar) when exporting data fails. {error} is a technical error message, usually in English.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsPromptsIntro": "The four questions you answer each evening: a learning, a mistake, an improvement, a decision.",
+  "@settingsPromptsIntro": {
+    "description": "Reflection prompts editor: text under the title explaining the four editable questions."
+  },
+  "settingsReset": "Reset",
+  "@settingsReset": {
+    "description": "Reflection prompts editor: button that puts back the default questions. One word."
+  },
+  "settingsSave": "Save",
+  "@settingsSave": {
+    "description": "Reflection prompts editor: button that saves the questions. One word."
+  },
+  "settingsImportTitle": "Import a backup?",
+  "@settingsImportTitle": {
+    "description": "Confirmation dialog title before importing a backup file."
+  },
+  "settingsImportMessage": "This replaces everything currently in Kinwii with the backup's contents.",
+  "@settingsImportMessage": {
+    "description": "Confirmation dialog message before importing a backup: all current data will be replaced."
+  },
+  "settingsImportAction": "Choose file",
+  "@settingsImportAction": {
+    "description": "Confirmation dialog button that opens the file picker for the backup. Short."
+  },
+  "settingsImported": "Backup imported.",
+  "@settingsImported": {
+    "description": "Brief message (snackbar) after a backup is imported successfully."
+  },
+  "settingsImportFailed": "Import failed: {error}",
+  "@settingsImportFailed": {
+    "description": "Brief message (snackbar) when importing a backup fails. {error} is a technical error message, usually in English.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "lockTitle": "Your journal is locked",
+  "@lockTitle": {
+    "description": "Lock screen shown over the app when Face ID lock is on. The user's journal (the whole app) is locked."
+  },
+  "lockUnlock": "Unlock",
+  "@lockUnlock": {
+    "description": "Lock screen button that asks for Face ID or the passcode. One word."
+  },
+  "shellTabToday": "Today",
+  "@shellTabToday": {
+    "description": "Bottom tab bar label: today's plan. One short word; four tabs share a narrow bar."
+  },
+  "shellTabWeek": "Week",
+  "@shellTabWeek": {
+    "description": "Bottom tab bar label: this week's plan. One short word."
+  },
+  "shellTabGoals": "Goals",
+  "@shellTabGoals": {
+    "description": "Bottom tab bar label: the user's goals. One short word."
+  },
+  "shellTabJournal": "Journal",
+  "@shellTabJournal": {
+    "description": "Bottom tab bar label: the user's journal of reflections. One short word."
+  }
+}

@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../core/utils/dates.dart';
 import '../../core/widgets/common.dart';
 import '../../data/database.dart';
 import '../../data/providers.dart';
+import '../../l10n/l10n.dart';
 import '../../services/analytics_service.dart';
 
 /// Add (entry == null) or edit a journal entry.
@@ -58,8 +60,7 @@ class _EntrySheetState extends ConsumerState<_EntrySheet> {
           longTerm: _longTerm);
       Analytics.track('entry_added', {'kind': _kind.name, 'source': widget.source.name});
     } else {
-      await repo.updateEntry(widget.entry!.id,
-          body: body, kind: _kind, goalId: _goalId, longTerm: _longTerm);
+      await repo.updateEntry(widget.entry!.id, body: body, kind: _kind, goalId: _goalId, longTerm: _longTerm);
     }
     if (mounted) Navigator.pop(context);
   }
@@ -67,6 +68,7 @@ class _EntrySheetState extends ConsumerState<_EntrySheet> {
   @override
   Widget build(BuildContext context) {
     final goals = ref.watch(activeGoalsProvider).valueOrNull ?? [];
+    final l = context.l10n;
     // New entries default to the only goal, if there's exactly one.
     if (widget.entry == null && !_goalTouched && _goalId == null && goals.length == 1) {
       _goalId = goals.first.id;
@@ -92,7 +94,7 @@ class _EntrySheetState extends ConsumerState<_EntrySheet> {
           maxLines: 12,
           textCapitalization: TextCapitalization.sentences,
           style: const TextStyle(fontSize: 16, height: 1.6),
-          decoration: InputDecoration(hintText: _hint(_kind)),
+          decoration: InputDecoration(hintText: _hint(l, _kind)),
         ),
         if (_kind == EntryKind.decision) ...[
           const SizedBox(height: 12),
@@ -125,10 +127,10 @@ class _EntrySheetState extends ConsumerState<_EntrySheet> {
                   await ref.read(journalRepoProvider).deleteEntry(widget.entry!.id);
                   if (context.mounted) Navigator.pop(context);
                 },
-                child: const Text('Delete', style: TextStyle(color: AppColors.danger)),
+                child: Text(l.journalDelete, style: const TextStyle(color: AppColors.danger)),
               ),
             const Spacer(),
-            ElevatedButton(onPressed: _save, child: const Text('Save')),
+            ElevatedButton(onPressed: _save, child: Text(l.journalSave)),
           ],
         ),
       ],
@@ -136,12 +138,12 @@ class _EntrySheetState extends ConsumerState<_EntrySheet> {
   }
 }
 
-String _hint(EntryKind kind) => switch (kind) {
-      EntryKind.learning => 'What did you learn or realise?',
-      EntryKind.mistake => 'What went wrong? Be honest, not harsh.',
-      EntryKind.improvement => 'What will you do differently?',
-      EntryKind.note => 'Anything worth remembering',
-      EntryKind.decision => 'What did you decide, and why?',
+String _hint(AppLocalizations l, EntryKind kind) => switch (kind) {
+      EntryKind.learning => l.journalHintLearning,
+      EntryKind.mistake => l.journalHintMistake,
+      EntryKind.improvement => l.journalHintImprovement,
+      EntryKind.note => l.journalHintNote,
+      EntryKind.decision => l.journalHintDecision,
     };
 
 /// A journal entry card: kind marker, body, optional goal and task link.
@@ -156,6 +158,7 @@ class EntryCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final goals = ref.watch(activeGoalsProvider).valueOrNull ?? [];
     final goal = goals.where((g) => g.id == entry.goalId).firstOrNull;
+    final l = context.l10n;
     return InkWell(
       borderRadius: BorderRadius.circular(12),
       onTap: onTap ?? () => showEntrySheet(context, entry: entry),
@@ -183,11 +186,11 @@ class EntryCard extends ConsumerWidget {
                       padding: const EdgeInsets.only(top: 4),
                       child: Text(
                         [
-                          if (entry.longTerm == true) 'thought long term',
-                          if (entry.longTerm == false) 'rushed',
-                          if (showDate) entry.date,
+                          if (entry.longTerm == true) l.journalMetaLongTerm,
+                          if (entry.longTerm == false) l.journalMetaRushed,
+                          if (showDate) Dates.dayLabel(entry.date),
                           if (goal != null) goal.title,
-                          if (entry.taskId != null) 'turned into a task',
+                          if (entry.taskId != null) l.journalMetaTurnedIntoTask,
                         ].join(' · '),
                         style: TextStyle(fontSize: 12, color: entry.kind.color),
                       ),
@@ -211,20 +214,21 @@ class LongTermChoice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return Wrap(
       spacing: 8,
       runSpacing: 8,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        const Text('I thought it through:',
-            style: TextStyle(fontSize: 13, color: AppColors.contentSecondary)),
+        Text(l.journalThoughtItThrough,
+            style: const TextStyle(fontSize: 13, color: AppColors.contentSecondary)),
         ChoiceChip(
-          label: const Text('Long term'),
+          label: Text(l.journalLongTerm),
           selected: value == true,
           onSelected: (sel) => onChanged(sel ? true : null),
         ),
         ChoiceChip(
-          label: const Text('Rushed'),
+          label: Text(l.journalRushed),
           selected: value == false,
           onSelected: (sel) => onChanged(sel ? false : null),
         ),
@@ -232,3 +236,12 @@ class LongTermChoice extends StatelessWidget {
     );
   }
 }
+
+/// Mood labels for the 1–5 scale, in order. Also used on a day's journal page.
+List<String> moodLabels(AppLocalizations l) => [
+      l.reflectMoodLow,
+      l.reflectMoodDown,
+      l.reflectMoodOkay,
+      l.reflectMoodGood,
+      l.reflectMoodGreat,
+    ];

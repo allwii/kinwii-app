@@ -1,0 +1,5 @@
+/* iOS permission prompts. Kinwii never uses the camera or location; the plugins require the keys. */
+"NSFaceIDUsageDescription" = "Kinwii bruger Face ID til at holde din dagbog privat.";
+"NSPhotoLibraryUsageDescription" = "Kinwii åbner kun dit fotobibliotek, hvis du vælger en fil derfra, f.eks. en sikkerhedskopi, der skal gendannes. Intet forlader din telefon.";
+"NSCameraUsageDescription" = "Kinwii bruger ikke kameraet. Intet bliver nogensinde optaget eller gemt.";
+"NSLocationWhenInUseUsageDescription" = "Kinwii bruger ikke din lokalitet. Intet bliver nogensinde indsamlet.";

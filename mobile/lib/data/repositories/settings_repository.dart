@@ -4,6 +4,8 @@ import 'package:flutter/material.dart' show TimeOfDay;
 
 import '../database.dart';
 
+import '../../l10n/l10n.dart';
+
 enum ReflectionMode { prompts, freeWrite }
 
 class Reminder {
@@ -33,8 +35,17 @@ class Reminder {
             );
 }
 
-/// Default reflection prompts. Pro users can customise them.
-const defaultPrompts = [
+/// Default reflection prompts, in the user's language. Pro users can
+/// customise them.
+List<String> get defaultPrompts {
+  final l = L10n.current;
+  return [l.promptDefaultLearned, l.promptDefaultMistake, l.promptDefaultDifferently, l.promptDefaultDecided];
+}
+
+/// The defaults as stored. Settings are saved with the prompts, so a saved
+/// English default is shown in the current language, and a default in any
+/// language is saved as English.
+const _storedDefaultPrompts = [
   'What did I learn today?',
   'What went wrong, or what mistake did I make?',
   'What will I do differently?',
@@ -52,8 +63,8 @@ class AppSettings {
     this.lockEnabled = false,
     this.analyticsEnabled = true,
     this.aiEnabled = true,
-    this.prompts = defaultPrompts,
-  });
+    List<String>? prompts,
+  }) : _prompts = prompts;
 
   final bool onboardingComplete;
   final ReflectionMode reflectionMode;
@@ -72,7 +83,8 @@ class AppSettings {
   final bool lockEnabled;
   final bool analyticsEnabled;
   final bool aiEnabled;
-  final List<String> prompts;
+  final List<String>? _prompts;
+  List<String> get prompts => _prompts ?? defaultPrompts;
 
   AppSettings copyWith({
     bool? onboardingComplete,
@@ -96,7 +108,7 @@ class AppSettings {
         lockEnabled: lockEnabled ?? this.lockEnabled,
         analyticsEnabled: analyticsEnabled ?? this.analyticsEnabled,
         aiEnabled: aiEnabled ?? this.aiEnabled,
-        prompts: prompts ?? this.prompts,
+        prompts: prompts ?? _prompts,
       );
 
   Map<String, dynamic> toJson() => {
@@ -109,16 +121,25 @@ class AppSettings {
         'lockEnabled': lockEnabled,
         'analyticsEnabled': analyticsEnabled,
         'aiEnabled': aiEnabled,
-        'prompts': prompts,
+        'prompts': [
+          for (var i = 0; i < prompts.length; i++)
+            i < _storedDefaultPrompts.length && prompts[i] == defaultPrompts[i]
+                ? _storedDefaultPrompts[i]
+                : prompts[i],
+        ],
       };
 
   factory AppSettings.fromJson(Map<String, dynamic> j) {
     const d = AppSettings();
     // Prompts saved before a kind was added get its default.
     final saved = (j['prompts'] as List?)?.cast<String>();
+    final defaults = defaultPrompts;
     final prompts = saved == null
         ? null
-        : [...saved, ...defaultPrompts.skip(saved.length)].take(defaultPrompts.length).toList();
+        : [
+            for (var i = 0; i < defaults.length; i++)
+              i >= saved.length || saved[i] == _storedDefaultPrompts[i] ? defaults[i] : saved[i],
+          ];
     return AppSettings(
       onboardingComplete: j['onboardingComplete'] as bool? ?? false,
       reflectionMode: ReflectionMode.values.firstWhere(
@@ -132,7 +153,7 @@ class AppSettings {
       lockEnabled: j['lockEnabled'] as bool? ?? false,
       analyticsEnabled: j['analyticsEnabled'] as bool? ?? true,
       aiEnabled: j['aiEnabled'] as bool? ?? true,
-      prompts: prompts ?? defaultPrompts,
+      prompts: prompts,
     );
   }
 }

@@ -36,6 +36,11 @@ export default {
     yearlyCaption: "Billed yearly",
     monthlyCaption: "Billed monthly",
   },
+  /** The billing period in the fine print: the plan is fixed, so the word comes from here, not the store. */
+  period: {
+    yearly: "year",
+    monthly: "month",
+  },
   badge: {
     save: "Save {pct}",
   },

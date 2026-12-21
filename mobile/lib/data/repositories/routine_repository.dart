@@ -1,7 +1,9 @@
+import 'package:intl/intl.dart';
 import 'package:drift/drift.dart';
 
 import '../../core/utils/dates.dart';
 import '../database.dart';
+import '../../l10n/l10n.dart';
 
 /// Weekday bits for [Routine.weekdays]: Monday = 1 << 0 … Sunday = 1 << 6.
 class Weekdays {
@@ -14,17 +16,18 @@ class Weekdays {
 
   static bool includes(int mask, String dateKey) => mask & bit(Dates.parse(dateKey).weekday) != 0;
 
-  static const _short = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-
   /// "Every day", "Weekdays", or "Mon, Wed, Fri".
   static String label(int mask) {
-    if (mask & everyDay == everyDay) return 'Every day';
-    if (mask == workdays) return 'Weekdays';
-    if (mask == 0x60) return 'Weekends';
+    final l = L10n.current;
+    if (mask & everyDay == everyDay) return l.routineEveryDay;
+    if (mask == workdays) return l.routineWeekdays;
+    if (mask == 0x60) return l.routineWeekends;
+    // Locale's short day names; intl lists them Sunday first.
+    final names = DateFormat.E().dateSymbols.STANDALONESHORTWEEKDAYS;
     return [
       for (var i = 0; i < 7; i++)
-        if (mask & (1 << i) != 0) _short[i],
-    ].join(', ');
+        if (mask & (1 << i) != 0) names[(i + 1) % 7],
+    ].join(l.listSeparator);
   }
 }
 

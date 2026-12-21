@@ -12,6 +12,16 @@ import { benefitIcons, CheckIcon, CloseIcon, LockIcon, type Benefit } from "../c
 import { TodayArt } from "../components/TodayArt";
 
 type Plan = "yearly" | "monthly";
+
+/** A whole percent in the catalog's locale; the browser's default if the engine doesn't know it. */
+const formatPercent = (share: number, locale: string) => {
+  const options = { style: "percent", maximumFractionDigits: 0 } as const;
+  try {
+    return new Intl.NumberFormat(locale, options).format(share);
+  } catch {
+    return new Intl.NumberFormat(undefined, options).format(share);
+  }
+};
 const PLANS: Plan[] = ["yearly", "monthly"];
 
 const TERMS = "https://kinwii.com/terms";
@@ -31,7 +41,7 @@ export default function Index() {
   const { close, restore, openUrl } = useActions();
   const { getProduct } = useProducts();
   const { purchase } = usePurchase();
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   const haptics = useHaptics();
   const { user, params } = useVariables();
   // The SDK preloads paywalls hidden: the entrance waits for paywall_open.
@@ -61,13 +71,15 @@ export default function Index() {
     if (!(yearly > 0 && monthly > 0)) return undefined;
     const share = 1 - yearly / (monthly * 12);
     return share >= 0.05
-      ? new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 0 }).format(share)
+      ? // The paywall's language, not the browser's: "33 %" in French, "٪٣٣" in Arabic.
+        formatPercent(share, locale)
       : undefined;
   })();
 
   const fine = (() => {
     const p = v[plan];
-    return p?.price && p.period ? t("fine.billed", { price: p.price, period: p.period }) : t("fine.renews");
+    // The period word is the catalog's: the store's is only translated in some languages.
+    return p?.price ? t("fine.billed", { price: p.price, period: t(`period.${plan}`) }) : t("fine.renews");
   })();
 
   const choose = (next: Plan) => {

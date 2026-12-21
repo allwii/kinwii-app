@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -18,6 +19,7 @@ import 'features/shell/app_shell.dart';
 import 'features/today/today_screen.dart';
 import 'features/week/week_screen.dart';
 import 'features/week/weekly_review_screen.dart';
+import 'l10n/l10n.dart';
 import 'services/notification_service.dart';
 import 'services/subscription_service.dart';
 
@@ -162,7 +164,15 @@ class _KinwiiAppState extends ConsumerState<KinwiiApp> with WidgetsBindingObserv
     return GestureDetector(
       onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
       child: MaterialApp.router(
-        title: 'Kinwii',
+        onGenerateTitle: (context) => context.l10n.appTitle,
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        localeListResolutionCallback: L10n.resolve,
         theme: AppTheme.light,
         routerConfig: _router,
         debugShowCheckedModeBanner: false,

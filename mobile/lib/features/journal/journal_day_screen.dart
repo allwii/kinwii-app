@@ -7,6 +7,7 @@ import '../../core/utils/dates.dart';
 import '../../core/widgets/common.dart';
 import '../../data/database.dart';
 import '../../data/providers.dart';
+import '../../l10n/l10n.dart';
 import 'entry_widgets.dart';
 
 /// A single day's journal page: intention, tasks, free write and entries.
@@ -21,6 +22,7 @@ class JournalDayScreen extends ConsumerWidget {
     final tasks = ref.watch(dayTasksProvider(date)).valueOrNull ?? [];
     final done = tasks.where((t) => t.status == TaskStatus.done).toList();
     final notDone = tasks.where((t) => t.status != TaskStatus.done).toList();
+    final l = context.l10n;
 
     return Scaffold(
       appBar: AppBar(
@@ -28,7 +30,7 @@ class JournalDayScreen extends ConsumerWidget {
         actions: [
           TextButton(
             onPressed: () => context.push('/reflect?date=$date'),
-            child: Text(day?.reflectedAt == null ? 'Reflect' : 'Edit'),
+            child: Text(day?.reflectedAt == null ? l.journalReflect : l.journalEditReflection),
           ),
         ],
       ),
@@ -38,13 +40,13 @@ class JournalDayScreen extends ConsumerWidget {
           Text(Dates.longDayLabel(date), style: Theme.of(context).textTheme.headlineMedium),
           if (day?.intention != null) ...[
             const SizedBox(height: 12),
-            Text('“${day!.intention}”',
+            Text(l.journalQuoted(day!.intention!),
                 style: const TextStyle(
                     fontSize: 16, fontStyle: FontStyle.italic, color: AppColors.contentSecondary)),
           ],
           if (tasks.isNotEmpty) ...[
             const SizedBox(height: 24),
-            SectionLabel('Tasks · ${done.length} done'),
+            SectionLabel(l.journalTasksDone(done.length)),
             for (final t in [...done, ...notDone])
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 3),
@@ -64,7 +66,7 @@ class JournalDayScreen extends ConsumerWidget {
                     Expanded(
                       child: Text(
                         t.status == TaskStatus.dropped && t.dropReason != null
-                            ? '${t.title} — dropped: ${t.dropReason}'
+                            ? l.journalTaskDropped(t.title, t.dropReason!)
                             : t.title,
                         style: TextStyle(
                           color: t.status == TaskStatus.done ? AppColors.content : AppColors.contentSecondary,
@@ -78,15 +80,15 @@ class JournalDayScreen extends ConsumerWidget {
           ],
           if (day?.mood != null || day?.steady != null) ...[
             const SizedBox(height: 24),
-            const SectionLabel('Mood'),
+            SectionLabel(l.journalMood),
             Text(
               [
-                if (day!.mood != null) const ['Low', 'Down', 'Okay', 'Good', 'Great'][day.mood! - 1],
+                if (day!.mood != null) moodLabels(l)[day.mood! - 1],
                 if (day.steady != null)
                   switch (day.steady!) {
-                    Steadiness.yes => 'stayed steady',
-                    Steadiness.mostly => 'mostly steady',
-                    Steadiness.no => 'not steady',
+                    Steadiness.yes => l.journalSteadyYes,
+                    Steadiness.mostly => l.journalSteadyMostly,
+                    Steadiness.no => l.journalSteadyNo,
                   },
               ].join(' · '),
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
@@ -94,12 +96,13 @@ class JournalDayScreen extends ConsumerWidget {
             if (day.moodNote != null)
               Padding(
                 padding: const EdgeInsets.only(top: 4),
-                child: Text(day.moodNote!, style: const TextStyle(color: AppColors.contentSecondary, height: 1.5)),
+                child: Text(day.moodNote!,
+                    style: const TextStyle(color: AppColors.contentSecondary, height: 1.5)),
               ),
           ],
           if (day?.freeWrite != null) ...[
             const SizedBox(height: 24),
-            const SectionLabel('Journal'),
+            SectionLabel(l.journalSectionJournal),
             SelectableText(day!.freeWrite!, style: const TextStyle(fontSize: 17, height: 1.65)),
           ],
           for (final kind in EntryKind.values)
@@ -115,7 +118,7 @@ class JournalDayScreen extends ConsumerWidget {
             child: TextButton.icon(
               onPressed: () => showEntrySheet(context, date: date),
               icon: const Icon(Icons.add, size: 18),
-              label: const Text('Add entry'),
+              label: Text(l.journalAddEntry),
             ),
           ),
         ],

@@ -7,54 +7,83 @@ import '../../core/utils/dates.dart';
 import '../../core/widgets/common.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/settings_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../services/analytics_service.dart';
 import '../../services/subscription_service.dart';
 import '../settings/settings_screen.dart' show importBackup;
 
 class _Category {
-  const _Category(this.id, this.label, this.icon, this.suggestions);
+  const _Category(this.id, this.icon);
   final String id;
-  final String label;
   final IconData icon;
-  final List<String> suggestions;
+
+  String label(AppLocalizations l) => switch (id) {
+        'business' => l.onboardingCategoryBusiness,
+        'skill' => l.onboardingCategorySkill,
+        'fitness' => l.onboardingCategoryFitness,
+        'career' => l.onboardingCategoryCareer,
+        'money' => l.onboardingCategoryMoney,
+        _ => l.onboardingCategoryOther,
+      };
+
+  List<String> suggestions(AppLocalizations l) => switch (id) {
+        'business' => [l.onboardingSuggestBusiness1, l.onboardingSuggestBusiness2, l.onboardingSuggestBusiness3],
+        'skill' => [l.onboardingSuggestSkill1, l.onboardingSuggestSkill2, l.onboardingSuggestSkill3],
+        'fitness' => [l.onboardingSuggestFitness1, l.onboardingSuggestFitness2, l.onboardingSuggestFitness3],
+        'career' => [l.onboardingSuggestCareer1, l.onboardingSuggestCareer2, l.onboardingSuggestCareer3],
+        'money' => [l.onboardingSuggestMoney1, l.onboardingSuggestMoney2, l.onboardingSuggestMoney3],
+        _ => [l.onboardingSuggestOther1, l.onboardingSuggestOther2, l.onboardingSuggestOther3],
+      };
 }
 
 const _categories = [
-  _Category('business', 'Build a business', Icons.storefront_outlined,
-      ['Get my first 10 paying customers', 'Launch my product', 'Reach \$1,000 in monthly revenue']),
-  _Category('skill', 'Master a skill', Icons.school_outlined,
-      ['Become conversational in Spanish', 'Ship my first app', 'Play 10 songs on guitar']),
-  _Category('fitness', 'Get fit', Icons.fitness_center_outlined,
-      ['Run a 10K', 'Work out 3 times a week', 'Lose 5 kg the healthy way']),
-  _Category('career', 'Grow my career', Icons.work_outline,
-      ['Get promoted', 'Land a new job I love', 'Lead my first big project']),
-  _Category('money', 'Money', Icons.savings_outlined,
-      ['Save a 3-month emergency fund', 'Pay off my credit card', 'Start investing monthly']),
-  _Category('other', 'Something else', Icons.auto_awesome_outlined,
-      ['Write a book', 'Build a daily writing habit', 'Finish my degree']),
+  _Category('business', Icons.storefront_outlined),
+  _Category('skill', Icons.school_outlined),
+  _Category('fitness', Icons.fitness_center_outlined),
+  _Category('career', Icons.work_outline),
+  _Category('money', Icons.savings_outlined),
+  _Category('other', Icons.auto_awesome_outlined),
 ];
 
 /// What gets in the way, and what Kinwii does about it: the pain asked on
 /// the second screen, answered on the benefits screen after the plan.
 enum _Struggle {
-  busy('Busy, but not getting anywhere', Icons.autorenew,
-      'Three focus tasks a day', 'Each one tied to a weekly priority, so busy work turns into progress.'),
-  fading('My goals fade after a few weeks', Icons.trending_down,
-      'Your goal in every week', 'Each week starts from your goal and why, so it never drifts out of sight.'),
-  midweek('My plans fall apart midweek', Icons.event_busy_outlined,
-      'Plans that bend, not break', 'Unfinished tasks move forward, and the weekly review shows what keeps slipping.'),
-  mistakes('I keep repeating the same mistakes', Icons.replay,
-      'Mistakes become improvements', 'Five minutes each evening turns what went wrong into tomorrow\'s task.'),
-  journal('My journal is a wall of text', Icons.notes,
-      'A journal you can use', 'Learnings, mistakes and improvements, sorted and searchable by goal.'),
-  overwhelm('Too much to do, no idea where to start', Icons.blur_on,
-      'Always know the next step', 'Pick today\'s focus from this week\'s priorities in seconds.');
+  busy(Icons.autorenew),
+  fading(Icons.trending_down),
+  midweek(Icons.event_busy_outlined),
+  mistakes(Icons.replay),
+  journal(Icons.notes),
+  overwhelm(Icons.blur_on);
 
-  const _Struggle(this.label, this.icon, this.benefit, this.benefitDetail);
-  final String label;
+  const _Struggle(this.icon);
   final IconData icon;
-  final String benefit;
-  final String benefitDetail;
+
+  String label(AppLocalizations l) => switch (this) {
+        busy => l.onboardingStruggleBusy,
+        fading => l.onboardingStruggleFading,
+        midweek => l.onboardingStruggleMidweek,
+        mistakes => l.onboardingStruggleMistakes,
+        journal => l.onboardingStruggleJournal,
+        overwhelm => l.onboardingStruggleOverwhelm,
+      };
+
+  String benefit(AppLocalizations l) => switch (this) {
+        busy => l.onboardingStruggleBusyBenefit,
+        fading => l.onboardingStruggleFadingBenefit,
+        midweek => l.onboardingStruggleMidweekBenefit,
+        mistakes => l.onboardingStruggleMistakesBenefit,
+        journal => l.onboardingStruggleJournalBenefit,
+        overwhelm => l.onboardingStruggleOverwhelmBenefit,
+      };
+
+  String benefitDetail(AppLocalizations l) => switch (this) {
+        busy => l.onboardingStruggleBusyDetail,
+        fading => l.onboardingStruggleFadingDetail,
+        midweek => l.onboardingStruggleMidweekDetail,
+        mistakes => l.onboardingStruggleMistakesDetail,
+        journal => l.onboardingStruggleJournalDetail,
+        overwhelm => l.onboardingStruggleOverwhelmDetail,
+      };
 }
 
 /// Pain (struggles, mirror) → setup (category … firstWeek) → climax (plan) →
@@ -158,7 +187,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     final priorities =
         _priorities.map((c) => c.text.trim()).where((t) => t.isNotEmpty).toList();
     if (priorities.isEmpty) {
-      showSnack(context, 'Add at least one priority for this week.');
+      showSnack(context, context.l10n.onboardingAddOnePriority);
       return;
     }
     setState(() => _committing = true);
@@ -309,32 +338,33 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       );
 
   Widget _welcome() {
+    final l = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const Spacer(),
         const Icon(Icons.eco, size: 56, color: AppColors.kiwi400),
         const SizedBox(height: 24),
-        Text('Working on something hard?',
+        Text(l.onboardingWelcomeTitle,
             style: Theme.of(context).textTheme.headlineLarge?.copyWith(fontSize: 32, height: 1.25)),
         const SizedBox(height: 16),
-        const Text(
-          'Kinwii turns a big goal into what you do today, and helps you get a little better every evening.',
-          style: TextStyle(fontSize: 17, height: 1.5, color: AppColors.contentSecondary),
+        Text(
+          l.onboardingWelcomeBody,
+          style: const TextStyle(fontSize: 17, height: 1.5, color: AppColors.contentSecondary),
         ),
         const SizedBox(height: 12),
-        const Row(
+        Row(
           children: [
-            Icon(Icons.lock_outline, size: 16, color: AppColors.contentTertiary),
-            SizedBox(width: 6),
+            const Icon(Icons.lock_outline, size: 16, color: AppColors.contentTertiary),
+            const SizedBox(width: 6),
             Expanded(
-              child: Text('Private: everything stays on your phone. No account.',
-                  style: TextStyle(color: AppColors.contentTertiary)),
+              child: Text(l.onboardingWelcomePrivacy,
+                  style: const TextStyle(color: AppColors.contentTertiary)),
             ),
           ],
         ),
         const Spacer(flex: 2),
-        PrimaryButton(label: 'Get started', onPressed: () => _go(_Step.struggles)),
+        PrimaryButton(label: l.onboardingGetStarted, onPressed: () => _go(_Step.struggles)),
         const SizedBox(height: 8),
         TextButton(
           onPressed: () async {
@@ -347,22 +377,23 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               }
             }
           },
-          child: const Text('Restore from a backup'),
+          child: Text(l.onboardingRestoreBackup),
         ),
       ],
     );
   }
 
   Widget _categoryStep() {
+    final l = context.l10n;
     return ListView(
       children: [
-        _title('What are you working toward?', 'Pick the closest. You can change everything later.'),
+        _title(l.onboardingCategoryTitle, l.onboardingCategorySubtitle),
         for (final c in _categories)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
             child: _OptionTile(
               icon: c.icon,
-              label: c.label,
+              label: c.label(l),
               selected: _category == c,
               onTap: () {
                 setState(() => _category = c);
@@ -375,20 +406,21 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   }
 
   Widget _goalStep() {
-    final suggestions = _category?.suggestions ?? _categories.last.suggestions;
+    final l = context.l10n;
+    final suggestions = (_category ?? _categories.last).suggestions(l);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Expanded(
           child: ListView(
             children: [
-              _title('Name your goal', 'Something you want done in about 12 weeks.'),
+              _title(l.onboardingGoalTitle, l.onboardingGoalSubtitle),
               TextField(
                 controller: _goal,
                 autofocus: true,
                 textCapitalization: TextCapitalization.sentences,
                 style: const TextStyle(fontSize: 18),
-                decoration: const InputDecoration(hintText: 'My goal is to…'),
+                decoration: InputDecoration(hintText: l.onboardingGoalHint),
                 onChanged: (_) => setState(() {}),
               ),
               const SizedBox(height: 16),
@@ -408,8 +440,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 children: [
                   const Icon(Icons.event_outlined, size: 18, color: AppColors.contentSecondary),
                   const SizedBox(width: 8),
-                  Text('Target: ${Dates.shortDate(_target)}',
-                      style: const TextStyle(color: AppColors.contentSecondary)),
+                  Flexible(
+                    child: Text(l.onboardingGoalTarget(Dates.shortDate(_target)),
+                        style: const TextStyle(color: AppColors.contentSecondary)),
+                  ),
                   TextButton(
                     onPressed: () async {
                       final picked = await showDatePicker(
@@ -420,7 +454,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       );
                       if (picked != null) setState(() => _target = Dates.key(picked));
                     },
-                    child: const Text('Change'),
+                    child: Text(l.onboardingChange),
                   ),
                 ],
               ),
@@ -428,7 +462,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           ),
         ),
         PrimaryButton(
-          label: 'Continue',
+          label: l.onboardingContinue,
           onPressed: _goal.text.trim().isEmpty ? null : () => _go(_Step.why),
         ),
       ],
@@ -436,26 +470,21 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   }
 
   Widget _whyStep() {
-    const options = [
-      'I want to be my own boss',
-      'I want to prove I can do it',
-      'I want more freedom',
-      'I want to feel proud of myself',
-    ];
+    final l = context.l10n;
+    final options = [l.onboardingWhyOption1, l.onboardingWhyOption2, l.onboardingWhyOption3, l.onboardingWhyOption4];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Expanded(
           child: ListView(
             children: [
-              _title('Why does it matter to you?',
-                  'On hard days, your why keeps you going. We\'ll show it on your goal.'),
+              _title(l.onboardingWhyTitle, l.onboardingWhySubtitle),
               TextField(
                 controller: _why,
                 minLines: 2,
                 maxLines: 5,
                 textCapitalization: TextCapitalization.sentences,
-                decoration: const InputDecoration(hintText: 'Because…'),
+                decoration: InputDecoration(hintText: l.onboardingWhyHint),
                 onChanged: (_) => setState(() {}),
               ),
               const SizedBox(height: 16),
@@ -470,45 +499,46 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             ],
           ),
         ),
-        PrimaryButton(label: 'Continue', onPressed: () => _go(_Step.reflect, skipped: _why.text.trim().isEmpty)),
-        TextButton(onPressed: () => _go(_Step.reflect, skipped: true), child: const Text('Skip')),
+        PrimaryButton(label: l.onboardingContinue, onPressed: () => _go(_Step.reflect, skipped: _why.text.trim().isEmpty)),
+        TextButton(onPressed: () => _go(_Step.reflect, skipped: true), child: Text(l.onboardingSkip)),
       ],
     );
   }
 
   Widget _reflectStep() {
+    final l = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Expanded(
           child: ListView(
             children: [
-              _title('How do you like to reflect?',
-                  'Each evening takes about 5 minutes. You can switch any time.'),
+              _title(l.onboardingReflectTitle, l.onboardingReflectSubtitle),
               _OptionTile(
                 icon: Icons.checklist_rtl,
-                label: 'Answer a few questions',
-                detail: 'How was my mood? What did I learn? What went wrong? What will I do differently? What did I decide?',
+                label: l.onboardingReflectPrompts,
+                detail: l.onboardingReflectPromptsDetail,
                 selected: _mode == ReflectionMode.prompts,
                 onTap: () => setState(() => _mode = ReflectionMode.prompts),
               ),
               const SizedBox(height: 10),
               _OptionTile(
                 icon: Icons.edit_note,
-                label: 'Write freely',
-                detail: 'A blank page, like a journal. Kinwii pulls out your learnings, mistakes and improvements.',
+                label: l.onboardingReflectFree,
+                detail: l.onboardingReflectFreeDetail,
                 selected: _mode == ReflectionMode.freeWrite,
                 onTap: () => setState(() => _mode = ReflectionMode.freeWrite),
               ),
             ],
           ),
         ),
-        PrimaryButton(label: 'Continue', onPressed: () => _go(_Step.firstWeek)),
+        PrimaryButton(label: l.onboardingContinue, onPressed: () => _go(_Step.firstWeek)),
       ],
     );
   }
 
   Widget _firstWeekStep() {
+    final l = context.l10n;
     final weekStart = Dates.weekStartKey(Dates.today());
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -516,14 +546,15 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         Expanded(
           child: ListView(
             children: [
-              _title('Your first week', 'For "${_goal.text.trim()}". Edit anything.'),
+              _title(l.onboardingFirstWeekTitle, l.onboardingFirstWeekSubtitle(_goal.text.trim())),
               Row(
                 children: [
-                  Text('THIS WEEK\'S PRIORITIES · ${Dates.weekLabel(weekStart)}',
-                      style: const TextStyle(
-                          fontSize: 12, fontWeight: FontWeight.w600, letterSpacing: 0.8,
-                          color: AppColors.contentTertiary)),
-                  const Spacer(),
+                  Expanded(
+                    child: Text(l.onboardingThisWeeksPriorities(Dates.weekLabel(weekStart)),
+                        style: const TextStyle(
+                            fontSize: 12, fontWeight: FontWeight.w600, letterSpacing: 0.8,
+                            color: AppColors.contentTertiary)),
+                  ),
                   if (_usedAi)
                     const Icon(Icons.auto_awesome, size: 14, color: AppColors.kiwi500),
                 ],
@@ -557,28 +588,28 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   child: TextButton.icon(
                     onPressed: () => setState(() => _priorities.add(TextEditingController())),
                     icon: const Icon(Icons.add, size: 18),
-                    label: const Text('Add a priority'),
+                    label: Text(l.onboardingAddPriority),
                   ),
                 ),
               const SizedBox(height: 20),
-              const Text('TODAY\'S FIRST FOCUS',
-                  style: TextStyle(
+              Text(l.onboardingTodaysFirstFocus,
+                  style: const TextStyle(
                       fontSize: 12, fontWeight: FontWeight.w600, letterSpacing: 0.8,
                       color: AppColors.contentTertiary)),
               const SizedBox(height: 10),
               TextField(
                 controller: _firstTask,
                 textCapitalization: TextCapitalization.sentences,
-                decoration: const InputDecoration(
-                  hintText: 'The smallest next step you can do today',
-                  prefixIcon: Icon(Icons.check_box_outline_blank, color: AppColors.kiwi500),
+                decoration: InputDecoration(
+                  hintText: l.onboardingFirstTaskHint,
+                  prefixIcon: const Icon(Icons.check_box_outline_blank, color: AppColors.kiwi500),
                 ),
               ),
             ],
           ),
         ),
         PrimaryButton(
-          label: 'Commit to this week',
+          label: l.onboardingCommitWeek,
           loading: _committing,
           onPressed: _drafting ? null : _commit,
         ),
@@ -589,19 +620,20 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   // ── Pain ────────────────────────────────────────────────────────────────
 
   Widget _strugglesStep() {
+    final l = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Expanded(
           child: ListView(
             children: [
-              _title('What\'s been getting in the way?', 'Pick any that sound like you.'),
+              _title(l.onboardingStrugglesTitle, l.onboardingStrugglesSubtitle),
               for (final st in _Struggle.values)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 10),
                   child: _OptionTile(
                     icon: st.icon,
-                    label: st.label,
+                    label: st.label(l),
                     selected: _struggles.contains(st),
                     trailing: _struggles.contains(st)
                         ? const Icon(Icons.check_circle, color: AppColors.kiwi500)
@@ -614,7 +646,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           ),
         ),
         PrimaryButton(
-          label: 'Continue',
+          label: l.onboardingContinue,
           onPressed: () {
             Analytics.track('onboarding_struggles', {
               'struggles': [for (final st in _struggles) st.name],
@@ -628,6 +660,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   }
 
   Widget _mirrorStep() {
+    final l = context.l10n;
     final many = _struggles.length > 1;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -635,28 +668,26 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         const Spacer(),
         Text(
           _struggles.isEmpty
-              ? 'Hard goals don\'t fail from lack of effort.'
+              ? l.onboardingMirrorNone
               : many
-                  ? 'You\'re not lazy. You\'re missing a loop.'
-                  : 'That\'s not a willpower problem.',
+                  ? l.onboardingMirrorMany
+                  : l.onboardingMirrorOne,
           style: Theme.of(context).textTheme.headlineLarge?.copyWith(fontSize: 30, height: 1.25),
         ),
         const SizedBox(height: 16),
-        const Text(
-          'Big goals get lost between "someday" and today. And the lessons from each day '
-          'disappear unless you write them down where you\'ll use them.',
-          style: TextStyle(fontSize: 17, height: 1.5, color: AppColors.contentSecondary),
+        Text(
+          l.onboardingMirrorBody,
+          style: const TextStyle(fontSize: 17, height: 1.5, color: AppColors.contentSecondary),
         ),
         const SizedBox(height: 32),
         const _Loop(),
         const SizedBox(height: 24),
-        const Text(
-          'Kinwii runs this loop with you: plan the week, focus each day, reflect each evening, '
-          'and carry what you learned into tomorrow.',
-          style: TextStyle(fontSize: 15, height: 1.5, color: AppColors.contentSecondary),
+        Text(
+          l.onboardingMirrorLoop,
+          style: const TextStyle(fontSize: 15, height: 1.5, color: AppColors.contentSecondary),
         ),
         const Spacer(flex: 2),
-        PrimaryButton(label: 'Build my plan', onPressed: () => _go(_Step.category)),
+        PrimaryButton(label: l.onboardingBuildPlan, onPressed: () => _go(_Step.category)),
       ],
     );
   }
@@ -668,26 +699,27 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         _priorities.map((c) => c.text.trim()).where((t) => t.isNotEmpty).toList();
     final task = _firstTask.text.trim();
     final why = _why.text.trim();
+    final l = context.l10n;
     final cards = <Widget>[
       _PlanCard(
         icon: Icons.flag,
-        label: 'GOAL · BY ${Dates.shortDate(_target).toUpperCase()}',
+        label: l.onboardingPlanGoalLabel(L10n.upper(Dates.shortDate(_target))),
         title: _goal.text.trim(),
-        detail: why.isEmpty ? null : 'Because $why',
+        detail: why.isEmpty ? null : l.onboardingPlanBecause(why),
         highlight: true,
       ),
       _PlanCard(
         icon: Icons.view_week_outlined,
-        label: 'THIS WEEK',
+        label: l.onboardingPlanThisWeek,
         lines: priorities,
       ),
       if (task.isNotEmpty)
-        _PlanCard(icon: Icons.check_box_outline_blank, label: 'TODAY\'S FOCUS', title: task),
-      const _PlanCard(
+        _PlanCard(icon: Icons.check_box_outline_blank, label: l.onboardingPlanTodaysFocus, title: task),
+      _PlanCard(
         icon: Icons.nightlight_outlined,
-        label: 'TONIGHT',
-        title: '5 minutes to reflect',
-        detail: 'What you learned, what went wrong, what you\'ll do differently',
+        label: l.onboardingPlanTonight,
+        title: l.onboardingPlanReflectTitle,
+        detail: l.onboardingPlanReflectDetail,
       ),
     ];
     return Column(
@@ -699,14 +731,14 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               const SizedBox(height: 16),
               _Appear(
                 delay: 0,
-                child: Text('Your plan is ready',
+                child: Text(l.onboardingPlanReady,
                     style: Theme.of(context).textTheme.headlineLarge?.copyWith(fontSize: 30)),
               ),
               const SizedBox(height: 8),
-              const _Appear(
+              _Appear(
                 delay: 100,
-                child: Text('From your goal to what you do today, in one line.',
-                    style: TextStyle(color: AppColors.contentSecondary, fontSize: 16, height: 1.5)),
+                child: Text(l.onboardingPlanReadySubtitle,
+                    style: const TextStyle(color: AppColors.contentSecondary, fontSize: 16, height: 1.5)),
               ),
               const SizedBox(height: 24),
               for (var i = 0; i < cards.length; i++) ...[
@@ -718,7 +750,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         ),
         _Appear(
           delay: 300 + cards.length * 350,
-          child: PrimaryButton(label: 'Continue', onPressed: () => _go(_Step.benefits)),
+          child: PrimaryButton(label: l.onboardingContinue, onPressed: () => _go(_Step.benefits)),
         ),
       ],
     );
@@ -727,6 +759,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   // ── Benefits ────────────────────────────────────────────────────────────
 
   Widget _benefitsStep() {
+    final l = context.l10n;
     // What they told us first; the core three when they picked nothing.
     final shown = _struggles.isNotEmpty
         ? [for (final st in _Struggle.values) if (_struggles.contains(st)) st]
@@ -738,8 +771,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           child: ListView(
             children: [
               _title(
-                _struggles.isEmpty ? 'What changes from today' : 'What changes for you',
-                _struggles.isEmpty ? null : 'You told us what gets in the way. Here\'s what Kinwii does about it.',
+                _struggles.isEmpty ? l.onboardingBenefitsTitleDefault : l.onboardingBenefitsTitle,
+                _struggles.isEmpty ? null : l.onboardingBenefitsSubtitle,
               ),
               for (final st in shown)
                 Padding(
@@ -762,15 +795,15 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             if (_struggles.isNotEmpty)
-                              Text(st.label,
+                              Text(st.label(l),
                                   style: const TextStyle(
                                       fontSize: 13,
                                       color: AppColors.contentTertiary,
                                       decoration: TextDecoration.lineThrough)),
-                            Text(st.benefit,
+                            Text(st.benefit(l),
                                 style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
                             const SizedBox(height: 2),
-                            Text(st.benefitDetail,
+                            Text(st.benefitDetail(l),
                                 style: const TextStyle(color: AppColors.contentSecondary, height: 1.4)),
                           ],
                         ),
@@ -779,25 +812,26 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   ),
                 ),
               const SizedBox(height: 4),
-              const Row(
+              Row(
                 children: [
-                  Icon(Icons.lock_outline, size: 16, color: AppColors.contentTertiary),
-                  SizedBox(width: 6),
+                  const Icon(Icons.lock_outline, size: 16, color: AppColors.contentTertiary),
+                  const SizedBox(width: 6),
                   Expanded(
-                    child: Text('All of it stays on your phone.',
-                        style: TextStyle(color: AppColors.contentTertiary)),
+                    child: Text(l.onboardingBenefitsPrivacy,
+                        style: const TextStyle(color: AppColors.contentTertiary)),
                   ),
                 ],
               ),
             ],
           ),
         ),
-        PrimaryButton(label: 'Continue', onPressed: () => _go(_Step.reminders)),
+        PrimaryButton(label: l.onboardingContinue, onPressed: () => _go(_Step.reminders)),
       ],
     );
   }
 
   Widget _remindersStep() {
+    final l = context.l10n;
     Widget timeRow(String label, String detail, TimeOfDay time, ValueChanged<TimeOfDay> onChanged) {
       return ListTile(
         contentPadding: EdgeInsets.zero,
@@ -819,24 +853,23 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         Expanded(
           child: ListView(
             children: [
-              _title('When should we nudge you?',
-                  'A short reminder to plan, and one to reflect. That\'s the whole habit.'),
-              timeRow('Plan your day', 'Pick today\'s focus', _morning, (t) => setState(() => _morning = t)),
-              timeRow('Reflect', 'Learnings, mistakes, improvements', _evening,
+              _title(l.onboardingRemindersTitle, l.onboardingRemindersSubtitle),
+              timeRow(l.onboardingReminderPlan, l.onboardingReminderPlanDetail, _morning, (t) => setState(() => _morning = t)),
+              timeRow(l.onboardingReminderReflect, l.onboardingReminderReflectDetail, _evening,
                   (t) => setState(() => _evening = t)),
               const SizedBox(height: 8),
-              const Text('Plus a weekly review reminder on Sunday evening.',
-                  style: TextStyle(color: AppColors.contentTertiary)),
+              Text(l.onboardingRemindersWeekly,
+                  style: const TextStyle(color: AppColors.contentTertiary)),
             ],
           ),
         ),
-        PrimaryButton(label: 'Turn on reminders', onPressed: _enableReminders),
+        PrimaryButton(label: l.onboardingTurnOnReminders, onPressed: _enableReminders),
         TextButton(
           onPressed: () async {
             await ref.read(settingsRepoProvider).update((s) => s.copyWith(remindersConfigured: false));
             _go(_Step.paywall, skipped: true);
           },
-          child: const Text('Not now'),
+          child: Text(l.onboardingNotNow),
         ),
       ],
     );
@@ -905,11 +938,12 @@ class _Loop extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const steps = [
-      (Icons.view_week_outlined, 'Plan'),
-      (Icons.bolt_outlined, 'Do'),
-      (Icons.nightlight_outlined, 'Reflect'),
-      (Icons.trending_up, 'Improve'),
+    final l = context.l10n;
+    final steps = [
+      (Icons.view_week_outlined, l.onboardingLoopPlan),
+      (Icons.bolt_outlined, l.onboardingLoopDo),
+      (Icons.nightlight_outlined, l.onboardingLoopReflect),
+      (Icons.trending_up, l.onboardingLoopImprove),
     ];
     return Row(
       children: [
@@ -932,6 +966,9 @@ class _Loop extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(steps[i].$2,
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                       style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
                 ],
               ),

@@ -11,6 +11,13 @@ point of each slide reads at thumbnail size. Renders with headless Chrome.
 
 Raw captures: run integration_test/store_shots_test.dart with KINWII_DEMO,
 KINWII_PRO and KINWII_DEMO_DATE=2026-12-03 (see that file).
+
+One raw screen is a mock rather than a capture: raw/freewrite.png, the
+reflection's free write step after "Pull out learnings, mistakes &
+improvements" (the on-device AI sort). It is the real reflect2.png capture
+with its list area redrawn in HTML to match reflection_screen.dart's
+_FreeWrite widget and the app theme (Inter, AppColors), using the demo
+seed's free write text. build.py re-renders it on every run (see MOCKS).
 """
 
 import html
@@ -48,7 +55,15 @@ SLIDES = [
         pop=dict(crop=(40, 880, 960, 300)),
     ),
     dict(
-        id="02-week",
+        id="02-sort",
+        head="Write messy.|Get clarity.",
+        sub="AI on your iPhone pulls out the lessons. Nothing is sent anywhere.",
+        bg=("#FFDCE5", "#FFF1F4"),
+        screen="freewrite.png",
+        pop=dict(crop=(40, 1430, 1240, 1040)),
+    ),
+    dict(
+        id="03-week",
         head="Busy isn't|progress.",
         sub="Plan 2 or 3 priorities, not 40 tasks.",
         bg=("#D4E9FF", "#EEF6FF"),
@@ -56,7 +71,7 @@ SLIDES = [
         pop=dict(crop=(40, 1600, 1240, 350)),
     ),
     dict(
-        id="03-reflect",
+        id="04-reflect",
         head="Reflect in|5 minutes.",
         sub="Learn from today. Do better tomorrow.",
         bg=("#FFE3C7", "#FFF4EA"),
@@ -64,7 +79,7 @@ SLIDES = [
         notify=("Time to reflect", "What did you learn today? What will you do differently?"),
     ),
     dict(
-        id="04-journal",
+        id="05-journal",
         head="Lessons that|stick.",
         sub="Every lesson sorted and searchable.",
         bg=("#E6DEFF", "#F5F1FF"),
@@ -72,7 +87,7 @@ SLIDES = [
         pop=dict(crop=(40, 1660, 1240, 330)),
     ),
     dict(
-        id="05-review",
+        id="06-review",
         head="See what keeps|slipping.",
         sub="Your weekly review spots the pattern.",
         bg=("#FFF0B8", "#FFF9E3"),
@@ -80,14 +95,14 @@ SLIDES = [
         pop=dict(crop=(30, 1490, 1260, 350)),
     ),
     dict(
-        id="06-goal",
+        id="07-goal",
         head="Never lose|your why.",
         sub="Your reason, progress and lessons in one place.",
         bg=("#CDEFE6", "#EDF9F5"),
         screen="goal.png",
         pop=dict(crop=(40, 1100, 1240, 350)),
     ),
-    dict(id="07-private", privacy=True, bg=("#D9F2C4", "#F3FBEA")),
+    dict(id="08-private", privacy=True, bg=("#D9F2C4", "#F3FBEA")),
 ]
 
 CSS = """
@@ -207,10 +222,119 @@ def slide_body(s: dict) -> str:
     return out
 
 
+# --- Mock screens --------------------------------------------------------
+# Drawn at the phone's 440x956 point size and captured at 3x, like the raw
+# simulator captures. Sizes and colours follow mobile/lib/core/theme and the
+# widgets named below.
+
+FREE_WRITE = ("Good call with a bakery owner today. She said she'd pay if it saved her the "
+              "Sunday admin. I realized I've been pitching the wrong thing. I wasted an hour "
+              "polishing the logo. Next time I will ship the ugly version first.")
+
+# What the sort returns for FREE_WRITE: one short first-person line per kind,
+# in the person's own words (AiService.sortFreeWrite).
+SORTED = [
+    ("learning", "I've been pitching the wrong thing. She'd pay to get her Sunday admin back."),
+    ("mistake", "I wasted an hour polishing the logo."),
+    ("improvement", "Next time, ship the ugly version first."),
+]
+
+# EntryKindUi in core/widgets/common.dart: label, Material icon, colour, tint.
+KINDS = {
+    "learning": ("Learning", "lightbulb_outline", "#2E6B1D", "#F0FBE8"),
+    "mistake": ("Mistake", "error_outline", "#9A4508", "#FEF3E2"),
+    "improvement": ("Improvement", "trending_up", "#1D4ED8", "#EAF1FE"),
+}
+
+MOCK_CSS = """
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 440px; height: 956px; overflow: hidden; }
+body { position: relative; font-family: "Inter", sans-serif; color: #18201B; font-size: 14px;
+  line-height: 1.5; -webkit-font-smoothing: antialiased; }
+.mi { font-family: "Material Icons"; font-weight: normal; font-style: normal; line-height: 1;
+  display: inline-block; white-space: nowrap; font-feature-settings: "liga"; }
+.base { position: absolute; inset: 0; width: 440px; }
+.toggle { position: absolute; left: 340px; top: 70px; width: 100px; height: 40px; background: #F5F7F3; }
+.toggle span { position: absolute; right: 13px; top: 10px; font-size: 14px; font-weight: 500;
+  color: #285E19; line-height: 20px; }
+.list { position: absolute; left: 0; right: 0; top: 151px; height: 699px; overflow: hidden;
+  background: #F5F7F3; }
+.inner { padding: 12px 20px 20px; }
+.h { font-size: 17px; font-weight: 600; line-height: 1.3; }
+.s { margin-top: 4px; color: #4A534D; }
+.field { margin-top: 12px; min-height: 308px; padding: 14px 16px; background: #fff;
+  border: 1px solid #DCE1D8; border-radius: 12px; font-size: 17px; line-height: 1.65; }
+.card { margin-top: 12px; padding: 16px; background: #fff; border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.04); }
+.card .t { font-weight: 600; }
+.card .d { font-size: 13px; color: #4A534D; }
+.item { display: flex; align-items: flex-start; padding: 4px 0; }
+.cb { flex: none; width: 48px; height: 40px; display: grid; place-items: center; margin: -4px 0 0 -14px; }
+.cb i { width: 18px; height: 18px; border-radius: 2px; background: #357A22; color: #fff;
+  display: grid; place-items: center; }
+.cb i .mi { font-size: 16px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 99px;
+  font-size: 12px; font-weight: 600; line-height: 14px; }
+.chip .mi { font-size: 14px; }
+.item p { margin-top: 4px; }
+.btns { margin-top: 8px; display: flex; align-items: center; justify-content: space-between; }
+.discard { padding: 10px 12px; font-weight: 500; color: #285E19; margin-left: -12px; }
+.save { padding: 14px 24px; border-radius: 12px; background: #357A22; color: #fff; font-size: 16px;
+  font-weight: 600; line-height: 20px; }
+"""
+
+
+def freewrite_screen() -> str:
+    """Reflect → Write, free write mode, after the sort (reflection_screen.dart, _FreeWrite)."""
+    items = "".join(
+        f'<div class="item"><div class="cb"><i><span class="mi">check</span></i></div><div>'
+        f'<span class="chip" style="color:{KINDS[k][2]};background:{KINDS[k][3]}">'
+        f'<span class="mi">{KINDS[k][1]}</span>{KINDS[k][0]}</span><p>{html.escape(t)}</p></div></div>'
+        for k, t in SORTED)
+    return f"""<img class="base" src="{(RAW / 'reflect2.png').as_uri()}">
+<div class="toggle"><span>Prompts</span></div>
+<div class="list"><div class="inner" style="transform:translateY(-{FREE_WRITE_SCROLL}px)">
+<div class="h">Write freely about your day.</div>
+<div class="s">What happened, what you learned, what went wrong, what you'd change.</div>
+<div class="field">{html.escape(FREE_WRITE)}</div>
+<div class="card"><div class="t">Suggested on your device</div>
+<div class="d">Tap a label to change it. Untick anything that's off.</div>
+<div style="height:8px"></div>{items}
+<div class="btns"><span class="discard">Discard</span><span class="save">Save 3</span></div></div>
+</div></div>"""
+
+
+FREE_WRITE_SCROLL = 80  # how far the list is scrolled, in points
+MOCKS = {"freewrite.png": freewrite_screen}
+
+
+def render_mocks() -> None:
+    for name, body in MOCKS.items():
+        src = RAW / f"_{name}.html"
+        src.write_text(f"""<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons&display=block" rel="stylesheet">
+<style>{MOCK_CSS}</style></head><body>{body()}</body></html>""")
+        subprocess.run(
+            [CHROME, "--headless=new", "--hide-scrollbars", "--force-device-scale-factor=3",
+             "--window-size=440,956", "--virtual-time-budget=6000",
+             f"--screenshot={RAW / name}", src.as_uri()],
+            check=True, capture_output=True,
+        )
+        src.unlink()
+        print((RAW / name).relative_to(HERE))
+
+
 def render(only: set[str] | None = None) -> None:
+    render_mocks()
     for size, (w, h) in SIZES.items():
         out = OUT / size
         out.mkdir(parents=True, exist_ok=True)
+        if not only:  # drop slides that were renamed or removed, so upload.py sends only these
+            ids = {s["id"] for s in SLIDES}
+            for old in out.glob("*.png"):
+                if old.stem not in ids:
+                    old.unlink()
         for s in SLIDES:
             if only and s["id"] not in only:
                 continue

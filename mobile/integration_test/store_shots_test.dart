@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:kinwii/l10n/l10n.dart';
 import 'package:kinwii/main.dart' as app;
 
 import 'app_test.dart' show waitFor, tapOn, settle;
@@ -11,6 +12,8 @@ import 'app_test.dart' show waitFor, tapOn, settle;
 /// KINWII_PRO=true (and KINWII_DEMO_DATE=2026-12-03, a Thursday, for a
 /// lived-in week); capture with `xcrun simctl io <device> screenshot` at
 /// each "SHOT <name>" line into marketing/appstore/raw/.
+/// Add --dart-define=KINWII_LOCALE=<code> (e.g. de, ar, zh_Hant) to capture
+/// the same screens in another language.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   testWidgets('store screens', (tester) async {
@@ -27,7 +30,8 @@ void main() {
     }
 
     await app.main();
-    await waitFor(tester, find.text('Today'), timeout: 30);
+    final l = L10n.current;
+    await waitFor(tester, find.text(l.shellTabToday), timeout: 30);
     await hold('today');
     await open('/week', 'week');
     await open('/goals', 'goals');
@@ -37,7 +41,7 @@ void main() {
     await open('/today', 'today2');
     router().push('/reflect');
     await hold('reflect1');
-    await tapOn(tester, find.text('Next'));
+    await tapOn(tester, find.text(l.reflectNext));
     final fields = find.byType(TextField);
     await waitFor(tester, fields);
     const texts = [
@@ -50,7 +54,7 @@ void main() {
     }
     FocusManager.instance.primaryFocus?.unfocus();
     await hold('reflect2');
-    await tapOn(tester, find.text('Next'));
+    await tapOn(tester, find.text(l.reflectNext));
     await hold('reflect3');
   });
 }

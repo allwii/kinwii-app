@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/dates.dart';
@@ -14,6 +15,7 @@ import '../../data/repositories/week_repository.dart';
 import '../../services/ai_service.dart';
 import '../../services/analytics_service.dart';
 import '../../services/subscription_service.dart';
+import '../../l10n/l10n.dart';
 import '../journal/entry_widgets.dart';
 import '../paywall/pro_widgets.dart';
 import '../routines/routine_widgets.dart';
@@ -31,8 +33,15 @@ class WeeklyReviewScreen extends ConsumerStatefulWidget {
 }
 
 class _WeeklyReviewScreenState extends ConsumerState<WeeklyReviewScreen> {
-  static const _steps = ['Look back', 'Your entries', 'Write', 'Plan next week'];
+  static const _stepCount = 4;
   int _step = 0;
+
+  static String _stepName(AppLocalizations l, int step) => switch (step) {
+        0 => l.reviewStepLookBack,
+        1 => l.reviewStepEntries,
+        2 => l.reviewStepWrite,
+        _ => l.reviewStepPlan,
+      };
 
   String get _nextWeek => Dates.addDaysKey(widget.weekStart, 7);
 
@@ -47,7 +56,7 @@ class _WeeklyReviewScreenState extends ConsumerState<WeeklyReviewScreen> {
   }
 
   Future<void> _next() async {
-    if (_step < _steps.length - 1) {
+    if (_step < _stepCount - 1) {
       setState(() => _step++);
       return;
     }
@@ -55,17 +64,18 @@ class _WeeklyReviewScreenState extends ConsumerState<WeeklyReviewScreen> {
     Analytics.track('weekly_review_completed');
     unawaited(ref.read(reviewServiceProvider).recordMeaningfulAction());
     if (!mounted) return;
-    showSnack(context, 'Week reviewed. Next week is planned.');
+    showSnack(context, context.l10n.reviewDoneSnack);
     context.pop();
   }
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     if (widget.planOnly) {
       return Scaffold(
         appBar: AppBar(
           leading: IconButton(icon: const Icon(Icons.close), onPressed: () => context.pop()),
-          title: Text('Plan ${Dates.weekLabel(widget.weekStart)}'),
+          title: Text(l.reviewPlanTitle(Dates.weekLabel(widget.weekStart))),
         ),
         body: SafeArea(
           child: Column(
@@ -74,7 +84,7 @@ class _WeeklyReviewScreenState extends ConsumerState<WeeklyReviewScreen> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
                 child: PrimaryButton(
-                  label: 'Done',
+                  label: l.reviewDone,
                   onPressed: () {
                     Analytics.track('week_planned');
                     context.pop();
@@ -90,7 +100,7 @@ class _WeeklyReviewScreenState extends ConsumerState<WeeklyReviewScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(icon: const Icon(Icons.close), onPressed: () => context.pop()),
-        title: Text('Week of ${Dates.weekLabel(widget.weekStart)}'),
+        title: Text(l.reviewWeekOfTitle(Dates.weekLabel(widget.weekStart))),
       ),
       body: SafeArea(
         child: Column(
@@ -99,13 +109,13 @@ class _WeeklyReviewScreenState extends ConsumerState<WeeklyReviewScreen> {
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
               child: Row(
                 children: [
-                  for (var i = 0; i < _steps.length; i++)
+                  for (var i = 0; i < _stepCount; i++)
                     Expanded(
                       child: GestureDetector(
                         onTap: () => setState(() => _step = i),
                         child: Container(
                           height: 4,
-                          margin: EdgeInsets.only(right: i == _steps.length - 1 ? 0 : 6),
+                          margin: EdgeInsets.only(right: i == _stepCount - 1 ? 0 : 6),
                           decoration: BoxDecoration(
                             color: i <= _step ? AppColors.kiwi400 : AppColors.borderSubtle,
                             borderRadius: BorderRadius.circular(2),
@@ -127,7 +137,7 @@ class _WeeklyReviewScreenState extends ConsumerState<WeeklyReviewScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
               child: PrimaryButton(
-                label: _step == _steps.length - 1 ? 'Finish review' : 'Next: ${_steps[_step + 1]}',
+                label: _step == _stepCount - 1 ? l.reviewFinish : l.reviewNextStep(_stepName(l, _step + 1)),
                 onPressed: _next,
               ),
             ),
@@ -158,34 +168,35 @@ class _LookBackStep extends ConsumerWidget {
     final carried = tasks.where((t) => t.carryCount >= 2).toList()
       ..sort((a, b) => b.carryCount.compareTo(a.carryCount));
     final dropped = tasks.where((t) => t.status == TaskStatus.dropped).toList();
+    final l = context.l10n;
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
       children: [
-        Text('How did the week go?', style: Theme.of(context).textTheme.headlineMedium),
+        Text(l.reviewLookBackTitle, style: Theme.of(context).textTheme.headlineMedium),
         const SizedBox(height: 16),
         Row(
           children: [
-            _Stat(value: '$focusDone/${focus.length}', label: 'focus done'),
+            _Stat(value: '$focusDone/${focus.length}', label: l.reviewStatFocusDone),
             const SizedBox(width: 10),
-            _Stat(value: '$allDone/${active.length}', label: 'all tasks'),
+            _Stat(value: '$allDone/${active.length}', label: l.reviewStatAllTasks),
             const SizedBox(width: 10),
-            _Stat(value: '${reflected.length}/7', label: 'days reflected'),
+            _Stat(value: '${reflected.length}/7', label: l.reviewStatDaysReflected),
           ],
         ),
         _MoodAndDecisions(weekStart: weekStart),
         const SizedBox(height: 24),
-        const SectionLabel('Priorities'),
+        SectionLabel(l.weekPrioritiesLabel),
         if (priorities.isEmpty)
-          const Text('No priorities were set this week.',
-              style: TextStyle(color: AppColors.contentSecondary)),
+          Text(l.reviewNoPriorities,
+              style: const TextStyle(color: AppColors.contentSecondary)),
         for (final p in priorities) _PriorityReviewRow(item: p, tasks: tasks),
         RoutinesReview(weekStart: weekStart),
         if (isPro && carried.isNotEmpty) ...[
           const SizedBox(height: 24),
-          const SectionLabel('Kept getting pushed'),
-          const Text('These were carried over again and again. Too big, unclear, or not important?',
-              style: TextStyle(color: AppColors.contentSecondary, fontSize: 13)),
+          SectionLabel(l.reviewKeptPushed),
+          Text(l.reviewKeptPushedHint,
+              style: const TextStyle(color: AppColors.contentSecondary, fontSize: 13)),
           const SizedBox(height: 8),
           for (final t in carried.take(5))
             Padding(
@@ -203,14 +214,14 @@ class _LookBackStep extends ConsumerWidget {
             color: AppColors.surfaceAlt,
             onTap: () => showPaywall(ref, ProPlacement.weeklyInsights),
             child: Text(
-              '${carried.length} task${carried.length == 1 ? '' : 's'} kept getting pushed. See which with Pro insights.',
+              l.reviewKeptPushedPro(carried.length),
               style: const TextStyle(color: AppColors.contentSecondary),
             ),
           ),
         ],
         if (dropped.isNotEmpty) ...[
           const SizedBox(height: 24),
-          const SectionLabel('Dropped'),
+          SectionLabel(l.reviewDropped),
           for (final t in dropped)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 3),
@@ -246,14 +257,16 @@ class _MoodAndDecisions extends ConsumerWidget {
     final lowest = moods.isEmpty ? null : (moods.toList()..sort((a, b) => a.mood!.compareTo(b.mood!))).first;
     final longTerm = decisions.where((e) => e.longTerm == true).length;
     final rushed = decisions.where((e) => e.longTerm == false).length;
-    const letters = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+    final l = context.l10n;
+    // The locale's narrow weekday names (index 0 = Sunday); the week starts on Monday.
+    final narrowDays = DateFormat.E().dateSymbols.STANDALONENARROWWEEKDAYS;
 
     return Padding(
       padding: const EdgeInsets.only(top: 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SectionLabel('Mood & decisions'),
+          SectionLabel(l.reviewMoodAndDecisions),
           KinwiiCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -284,7 +297,7 @@ class _MoodAndDecisions extends ConsumerWidget {
                                     ),
                                   ),
                                   const SizedBox(height: 4),
-                                  Text(letters[i],
+                                  Text(narrowDays[(i + 1) % 7],
                                       style: const TextStyle(fontSize: 11, color: AppColors.contentTertiary)),
                                 ],
                               );
@@ -297,22 +310,24 @@ class _MoodAndDecisions extends ConsumerWidget {
                 ],
                 Text(
                   [
-                    if (avg != null) 'Mood ${avg.toStringAsFixed(1)} of 5',
-                    if (steadyDays.isNotEmpty) 'steady $steady of ${steadyDays.length} days',
+                    if (avg != null) l.reviewMoodAverage(NumberFormat('0.0').format(avg)),
+                    if (steadyDays.isNotEmpty) l.reviewSteadyDays(steady, steadyDays.length),
                   ].join(' · '),
                   style: const TextStyle(fontWeight: FontWeight.w500),
                 ),
                 if (lowest != null && lowest.mood! <= 3 && lowest.moodNote != null) ...[
                   const SizedBox(height: 4),
-                  Text('Lowest: ${Dates.dayLabel(lowest.date)} — ${lowest.moodNote}',
+                  Text(l.reviewLowestMood(Dates.dayLabel(lowest.date), lowest.moodNote!),
                       style: const TextStyle(fontSize: 13, color: AppColors.contentSecondary)),
                 ],
                 if (decisions.isNotEmpty) ...[
                   const SizedBox(height: 8),
                   Text(
-                    '${decisions.length} decision${decisions.length == 1 ? '' : 's'}'
-                    '${longTerm > 0 ? ' · $longTerm thought long term' : ''}'
-                    '${rushed > 0 ? ' · $rushed rushed' : ''}',
+                    [
+                      l.reviewDecisionCount(decisions.length),
+                      if (longTerm > 0) l.reviewDecisionsLongTerm(longTerm),
+                      if (rushed > 0) l.reviewDecisionsRushed(rushed),
+                    ].join(' · '),
                     style: TextStyle(
                         fontSize: 13, color: rushed > longTerm ? AppColors.mistake : AppColors.contentSecondary),
                   ),
@@ -340,7 +355,9 @@ class _Stat extends StatelessWidget {
           children: [
             Text(value, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
             const SizedBox(height: 2),
-            Text(label, style: const TextStyle(fontSize: 12, color: AppColors.contentSecondary)),
+            Text(label,
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 12, color: AppColors.contentSecondary)),
           ],
         ),
       ),
@@ -358,6 +375,7 @@ class _PriorityReviewRow extends ConsumerWidget {
     final p = item.priority;
     final linked = tasks.where((t) => t.priorityId == p.id && t.status != TaskStatus.dropped);
     final done = linked.where((t) => t.status == TaskStatus.done).length;
+    final l = context.l10n;
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: KinwiiCard(
@@ -371,8 +389,8 @@ class _PriorityReviewRow extends ConsumerWidget {
                   Text(p.title, style: const TextStyle(fontWeight: FontWeight.w500)),
                   Text(
                     [
-                      if (linked.isNotEmpty) '$done/${linked.length} tasks',
-                      if (p.doneDefinition != null) 'Done: ${p.doneDefinition}',
+                      if (linked.isNotEmpty) l.weekPriorityTasks(done, linked.length),
+                      if (p.doneDefinition != null) l.weekPriorityDoneDefinition(p.doneDefinition!),
                     ].join(' · '),
                     style: const TextStyle(fontSize: 12, color: AppColors.contentTertiary),
                   ),
@@ -382,9 +400,9 @@ class _PriorityReviewRow extends ConsumerWidget {
             SegmentedButton<PriorityStatus>(
               showSelectedIcon: false,
               style: const ButtonStyle(visualDensity: VisualDensity.compact),
-              segments: const [
-                ButtonSegment(value: PriorityStatus.done, label: Text('Done')),
-                ButtonSegment(value: PriorityStatus.open, label: Text('Not yet')),
+              segments: [
+                ButtonSegment(value: PriorityStatus.done, label: Text(l.reviewSegmentDone)),
+                ButtonSegment(value: PriorityStatus.open, label: Text(l.reviewSegmentNotYet)),
               ],
               selected: {p.status == PriorityStatus.done ? PriorityStatus.done : PriorityStatus.open},
               onSelectionChanged: (s) =>
@@ -446,11 +464,12 @@ class _EntriesStepState extends ConsumerState<_EntriesStep> {
     final aiAvailable = ref.watch(aiAvailableProvider).valueOrNull ?? false;
     final isPro = ref.watch(isProProvider);
     final saved = week?.aiSummary;
+    final l = context.l10n;
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
       children: [
-        Text('What the week taught you', style: Theme.of(context).textTheme.headlineMedium),
+        Text(l.reviewEntriesTitle, style: Theme.of(context).textTheme.headlineMedium),
         const SizedBox(height: 16),
         if (aiAvailable && isPro && entries.isNotEmpty) ...[
           if (_insight != null || saved != null)
@@ -459,11 +478,13 @@ class _EntriesStepState extends ConsumerState<_EntriesStep> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Row(children: [
-                    Icon(Icons.auto_awesome, size: 16, color: AppColors.kiwi600),
-                    SizedBox(width: 6),
-                    Text('Summary (on your device)',
-                        style: TextStyle(fontWeight: FontWeight.w600, color: AppColors.kiwi700)),
+                  Row(children: [
+                    const Icon(Icons.auto_awesome, size: 16, color: AppColors.kiwi600),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(l.reviewSummaryHeader,
+                          style: const TextStyle(fontWeight: FontWeight.w600, color: AppColors.kiwi700)),
+                    ),
                   ]),
                   const SizedBox(height: 8),
                   Text(_insight?.summary ?? saved!.split('\n').first, style: const TextStyle(height: 1.5)),
@@ -489,18 +510,18 @@ class _EntriesStepState extends ConsumerState<_EntriesStep> {
               icon: _loading
                   ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
                   : const Icon(Icons.auto_awesome_outlined, size: 18),
-              label: Text(_tried ? 'Couldn\'t summarize. Try again' : 'Summarize my week'),
+              label: Text(_tried ? l.reviewSummarizeRetry : l.reviewSummarize),
             ),
           const SizedBox(height: 20),
         ],
         if (entries.isEmpty)
-          const Text(
-            'No learnings, mistakes or improvements this week. That\'s what the evening reflection is for. Even two lines a day add up.',
-            style: TextStyle(color: AppColors.contentSecondary, height: 1.5),
+          Text(
+            l.reviewNoEntries,
+            style: const TextStyle(color: AppColors.contentSecondary, height: 1.5),
           ),
         for (final kind in [EntryKind.learning, EntryKind.mistake, EntryKind.improvement, EntryKind.decision, EntryKind.note])
           if (entries.any((e) => e.kind == kind)) ...[
-            SectionLabel('${kind.pluralLabel} · ${entries.where((e) => e.kind == kind).length}'),
+            SectionLabel(l.reviewSectionCount(kind.pluralLabel, entries.where((e) => e.kind == kind).length)),
             for (final e in entries.where((e) => e.kind == kind))
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
@@ -524,14 +545,15 @@ class _WriteStep extends ConsumerWidget {
     final week = ref.watch(weekProvider(weekStart));
     // Captured now: WritingField also saves in dispose(), when ref can't be used.
     final weekRepo = ref.read(weekRepoProvider);
+    final l = context.l10n;
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
       children: [
-        Text('Your weekly reflection', style: Theme.of(context).textTheme.headlineMedium),
+        Text(l.reviewWriteTitle, style: Theme.of(context).textTheme.headlineMedium),
         const SizedBox(height: 8),
-        const Text(
-          'What moved the needle? What wasted your time? What will you stop, start or keep doing?',
-          style: TextStyle(color: AppColors.contentSecondary, height: 1.5),
+        Text(
+          l.reviewWritePrompt,
+          style: const TextStyle(color: AppColors.contentSecondary, height: 1.5),
         ),
         const SizedBox(height: 16),
         if (week.hasValue)
@@ -540,7 +562,7 @@ class _WriteStep extends ConsumerWidget {
             initialText: week.value?.reviewText ?? '',
             minLines: 10,
             large: true,
-            hint: 'This week…',
+            hint: l.reviewWriteHint,
             onSave: (t) => weekRepo.saveReview(weekStart, reviewText: t),
           ),
       ],
@@ -571,25 +593,26 @@ class _PlanStep extends ConsumerWidget {
             p.priority.status == PriorityStatus.open &&
             !priorities.any((n) => n.priority.title == p.priority.title))
         .toList();
+    final l = context.l10n;
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
       children: [
-        Text('Plan ${Dates.weekLabel(weekStart)}', style: Theme.of(context).textTheme.headlineMedium),
+        Text(l.reviewPlanTitle(Dates.weekLabel(weekStart)), style: Theme.of(context).textTheme.headlineMedium),
         const SizedBox(height: 16),
-        const SectionLabel('Intention'),
+        SectionLabel(l.weekIntentionLabel),
         if (week.hasValue)
           WritingField(
             key: ValueKey('plan-intention-$weekStart'),
             initialText: week.value?.intention ?? '',
             minLines: 1,
-            hint: 'What will make this week a win?',
+            hint: l.reviewPlanIntentionHint,
             onSave: (t) => weekRepo.setIntention(weekStart, t),
           ),
         const SizedBox(height: 20),
-        SectionLabel('Priorities · ${priorities.length}/${WeekRepository.maxPriorities}'),
-        const Text('1–3 outcomes per goal that you can finish this week.',
-            style: TextStyle(color: AppColors.contentSecondary, fontSize: 13)),
+        SectionLabel(l.reviewPlanPrioritiesHeader(priorities.length, WeekRepository.maxPriorities)),
+        Text(l.reviewPlanPrioritiesHint,
+            style: const TextStyle(color: AppColors.contentSecondary, fontSize: 13)),
         const SizedBox(height: 10),
         for (final p in priorities)
           Padding(
@@ -623,19 +646,19 @@ class _PlanStep extends ConsumerWidget {
               child: TextButton.icon(
                 onPressed: () => showPrioritySheet(context, weekStart: weekStart, goalId: g.id),
                 icon: const Icon(Icons.add, size: 18),
-                label: Text('Priority for "${g.title}"', overflow: TextOverflow.ellipsis),
+                label: Text(l.reviewPriorityForGoal(g.title), overflow: TextOverflow.ellipsis),
               ),
             ),
           if (goals.isEmpty)
             TextButton.icon(
               onPressed: () => showPrioritySheet(context, weekStart: weekStart),
               icon: const Icon(Icons.add, size: 18),
-              label: const Text('Add priority'),
+              label: Text(l.reviewAddPriority),
             ),
         ],
         if (unfinished.isNotEmpty) ...[
           const SizedBox(height: 20),
-          const SectionLabel('Unfinished from last week'),
+          SectionLabel(l.reviewUnfinished),
           for (final p in unfinished)
             Padding(
               padding: const EdgeInsets.only(bottom: 4),
@@ -649,7 +672,7 @@ class _PlanStep extends ConsumerWidget {
                             title: p.priority.title,
                             goalId: p.priority.goalId,
                             doneDefinition: p.priority.doneDefinition),
-                    child: const Text('Carry over'),
+                    child: Text(l.reviewCarryOver),
                   ),
                 ],
               ),
@@ -657,9 +680,9 @@ class _PlanStep extends ConsumerWidget {
         ],
         if (openImprovements.isNotEmpty) ...[
           const SizedBox(height: 20),
-          const SectionLabel('Improvements you noted'),
-          const Text('Put one into practice this week.',
-              style: TextStyle(color: AppColors.contentSecondary, fontSize: 13)),
+          SectionLabel(l.reviewImprovementsNoted),
+          Text(l.reviewImprovementsHint,
+              style: const TextStyle(color: AppColors.contentSecondary, fontSize: 13)),
           const SizedBox(height: 8),
           for (final e in openImprovements.take(6))
             Padding(
@@ -672,16 +695,16 @@ class _PlanStep extends ConsumerWidget {
                     final result = await ref.read(aiServiceProvider).improvementToTask(e.body);
                     if (!context.mounted) return;
                     final title = await promptText(context,
-                        title: 'Task for ${Dates.dayLabel(weekStart)}',
+                        title: l.reviewTaskForDay(Dates.dayLabel(weekStart)),
                         initial: result.value,
-                        action: 'Add task');
+                        action: l.weekAddTask);
                     if (title == null || title.isEmpty) return;
                     if (!context.mounted || !await ensureCanPlan(context, ref, weekStart)) return;
                     final id = await ref.read(taskRepoProvider).add(title: title, date: weekStart);
                     await ref.read(journalRepoProvider).linkTask(e.id, id);
                     Analytics.track('improvement_to_task');
                   },
-                  child: const Text('Add task'),
+                  child: Text(l.weekAddTask),
                 ),
               ),
             ),

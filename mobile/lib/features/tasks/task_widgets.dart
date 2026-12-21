@@ -10,6 +10,7 @@ import '../../data/database.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/task_repository.dart';
 import '../../data/repositories/week_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../services/analytics_service.dart';
 import '../paywall/pro_widgets.dart';
 
@@ -94,7 +95,7 @@ class TaskTile extends ConsumerWidget {
                               TagChip(priority!.priority.title),
                             if (task.carryCount > 0)
                               TagChip(
-                                'carried ${task.carryCount}×',
+                                context.l10n.tasksCarried(task.carryCount),
                                 background: task.carryCount >= 2
                                     ? AppColors.mistakeBg
                                     : AppColors.surfaceAlt,
@@ -105,7 +106,7 @@ class TaskTile extends ConsumerWidget {
                             if (task.notes != null)
                               const Icon(Icons.notes, size: 14, color: AppColors.contentTertiary),
                             if (dropped && task.dropReason != null)
-                              Text('Dropped: ${task.dropReason}',
+                              Text(context.l10n.tasksDroppedReason(task.dropReason!),
                                   style: const TextStyle(
                                       fontSize: 12, color: AppColors.contentTertiary)),
                           ],
@@ -173,6 +174,7 @@ class _TaskMenu extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final repo = ref.read(taskRepoProvider);
+    final l = context.l10n;
     final open = task.status == TaskStatus.open;
     return PopupMenuButton<_TaskAction>(
       icon: const Icon(Icons.more_horiz, size: 20, color: AppColors.contentTertiary),
@@ -199,9 +201,9 @@ class _TaskMenu extends ConsumerWidget {
           case _TaskAction.drop:
             if (!context.mounted) return;
             final reason = await promptText(context,
-                title: 'Drop this task?',
-                hint: 'Why? (optional, helps your weekly review)',
-                action: 'Drop');
+                title: l.tasksDropTitle,
+                hint: l.tasksDropHint,
+                action: l.tasksDropAction);
             if (reason != null) await repo.drop(task, reason: reason);
           case _TaskAction.delete:
             await repo.delete(task.id);
@@ -209,14 +211,14 @@ class _TaskMenu extends ConsumerWidget {
       },
       itemBuilder: (context) => [
         if (open || task.status == TaskStatus.dropped) ...[
-          const PopupMenuItem(value: _TaskAction.tomorrow, child: Text('Move to tomorrow')),
-          const PopupMenuItem(value: _TaskAction.pickDay, child: Text('Move to a day…')),
-          const PopupMenuItem(value: _TaskAction.later, child: Text('Later (no date)')),
+          PopupMenuItem(value: _TaskAction.tomorrow, child: Text(l.tasksMenuTomorrow)),
+          PopupMenuItem(value: _TaskAction.pickDay, child: Text(l.tasksMenuPickDay)),
+          PopupMenuItem(value: _TaskAction.later, child: Text(l.tasksMenuLater)),
         ],
-        if (open) const PopupMenuItem(value: _TaskAction.drop, child: Text('Drop…')),
-        const PopupMenuItem(
+        if (open) PopupMenuItem(value: _TaskAction.drop, child: Text(l.tasksMenuDrop)),
+        PopupMenuItem(
           value: _TaskAction.delete,
-          child: Text('Delete', style: TextStyle(color: AppColors.danger)),
+          child: Text(l.tasksDelete, style: const TextStyle(color: AppColors.danger)),
         ),
       ],
     );
@@ -347,12 +349,13 @@ class _TaskSheetState extends ConsumerState<_TaskSheet> {
         .where((t) => t.isFocus && t.id != widget.task?.id && t.status != TaskStatus.dropped)
         .length;
     final focusFull = focusCount >= TaskRepository.maxFocusPerDay && !_focus;
+    final l = context.l10n;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(_isEdit ? 'Edit task' : 'New task',
+        Text(_isEdit ? l.tasksEditTitle : l.tasksNewTitle,
             style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 16),
         TextField(
@@ -360,7 +363,7 @@ class _TaskSheetState extends ConsumerState<_TaskSheet> {
           autofocus: !_isEdit,
           textCapitalization: TextCapitalization.sentences,
           textInputAction: TextInputAction.done,
-          decoration: const InputDecoration(hintText: 'What needs doing?'),
+          decoration: InputDecoration(hintText: l.tasksTitleHint),
           onSubmitted: (_) => _save(),
         ),
         const SizedBox(height: 12),
@@ -370,7 +373,7 @@ class _TaskSheetState extends ConsumerState<_TaskSheet> {
             minLines: 2,
             maxLines: 6,
             textCapitalization: TextCapitalization.sentences,
-            decoration: const InputDecoration(hintText: 'Notes'),
+            decoration: InputDecoration(hintText: l.tasksNotesHint),
           )
         else
           Align(
@@ -378,7 +381,7 @@ class _TaskSheetState extends ConsumerState<_TaskSheet> {
             child: TextButton.icon(
               onPressed: () => setState(() => _showNotes = true),
               icon: const Icon(Icons.notes, size: 18),
-              label: const Text('Add notes'),
+              label: Text(l.tasksAddNotes),
             ),
           ),
         const SizedBox(height: 8),
@@ -386,20 +389,20 @@ class _TaskSheetState extends ConsumerState<_TaskSheet> {
           contentPadding: EdgeInsets.zero,
           value: _focus,
           onChanged: focusFull ? null : (v) => _set(() => _focus = v),
-          title: const Text('Focus task'),
+          title: Text(l.tasksFocusTask),
           subtitle: Text(focusFull
-              ? 'You already have ${TaskRepository.maxFocusPerDay} focus tasks this day'
-              : 'One of the ${TaskRepository.maxFocusPerDay} things that matter most'),
+              ? l.tasksFocusFull(TaskRepository.maxFocusPerDay)
+              : l.tasksFocusSubtitle(TaskRepository.maxFocusPerDay)),
         ),
         if (priorities.isNotEmpty) ...[
           const SizedBox(height: 4),
-          const SectionLabel('Weekly priority'),
+          SectionLabel(l.tasksWeeklyPriority),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
               ChoiceChip(
-                label: const Text('None'),
+                label: Text(l.tasksNone),
                 selected: _priorityId == null,
                 onSelected: (_) => _set(() => _priorityId = null),
               ),
@@ -413,7 +416,7 @@ class _TaskSheetState extends ConsumerState<_TaskSheet> {
           ),
         ],
         const SizedBox(height: 12),
-        const SectionLabel('When'),
+        SectionLabel(l.tasksWhen),
         _DateChoice(date: _date, onChanged: _changeDate),
         const SizedBox(height: 20),
         Row(
@@ -425,10 +428,10 @@ class _TaskSheetState extends ConsumerState<_TaskSheet> {
                   await _repo.delete(widget.task!.id);
                   if (context.mounted) Navigator.pop(context);
                 },
-                child: const Text('Delete', style: TextStyle(color: AppColors.danger)),
+                child: Text(l.tasksDelete, style: const TextStyle(color: AppColors.danger)),
               ),
             const Spacer(),
-            ElevatedButton(onPressed: _save, child: Text(_isEdit ? 'Done' : 'Add')),
+            ElevatedButton(onPressed: _save, child: Text(_isEdit ? l.tasksDone : l.tasksAdd)),
           ],
         ),
       ],
@@ -446,14 +449,15 @@ class _DateChoice extends StatelessWidget {
     final today = Dates.todayKey();
     final tomorrow = Dates.addDaysKey(today, 1);
     final isOther = date != null && date != today && date != tomorrow;
+    final l = context.l10n;
     return Wrap(
       spacing: 8,
       runSpacing: 8,
       children: [
-        ChoiceChip(label: const Text('Today'), selected: date == today, onSelected: (_) => onChanged(today)),
-        ChoiceChip(label: const Text('Tomorrow'), selected: date == tomorrow, onSelected: (_) => onChanged(tomorrow)),
+        ChoiceChip(label: Text(l.tasksToday), selected: date == today, onSelected: (_) => onChanged(today)),
+        ChoiceChip(label: Text(l.tasksTomorrow), selected: date == tomorrow, onSelected: (_) => onChanged(tomorrow)),
         ChoiceChip(
-          label: Text(isOther ? Dates.dayLabel(date!) : 'Pick day'),
+          label: Text(isOther ? Dates.dayLabel(date!) : l.tasksPickDay),
           selected: isOther,
           onSelected: (_) async {
             final picked = await showDatePicker(
@@ -465,7 +469,7 @@ class _DateChoice extends StatelessWidget {
             if (picked != null) onChanged(Dates.key(picked));
           },
         ),
-        ChoiceChip(label: const Text('Later'), selected: date == null, onSelected: (_) => onChanged(null)),
+        ChoiceChip(label: Text(l.tasksLater), selected: date == null, onSelected: (_) => onChanged(null)),
       ],
     );
   }

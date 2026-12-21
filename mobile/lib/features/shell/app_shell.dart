@@ -2,22 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../l10n/l10n.dart';
 
 class AppShell extends StatelessWidget {
   const AppShell({super.key, required this.child});
   final Widget child;
 
-  static const _tabs = <_NavTab>[
-    _NavTab('Today', Icons.wb_sunny_outlined, Icons.wb_sunny, '/today'),
-    _NavTab('Week', Icons.view_week_outlined, Icons.view_week, '/week'),
-    _NavTab('Goals', Icons.flag_outlined, Icons.flag, '/goals'),
-    _NavTab('Journal', Icons.menu_book_outlined, Icons.menu_book, '/journal'),
-  ];
+  static List<_NavTab> _tabsFor(AppLocalizations l) => [
+        _NavTab(l.shellTabToday, Icons.wb_sunny_outlined, Icons.wb_sunny, '/today'),
+        _NavTab(l.shellTabWeek, Icons.view_week_outlined, Icons.view_week, '/week'),
+        _NavTab(l.shellTabGoals, Icons.flag_outlined, Icons.flag, '/goals'),
+        _NavTab(l.shellTabJournal, Icons.menu_book_outlined, Icons.menu_book, '/journal'),
+      ];
 
   @override
   Widget build(BuildContext context) {
+    final tabs = _tabsFor(context.l10n);
     final location = GoRouterState.of(context).uri.path;
-    final current = _tabs.indexWhere((t) => location.startsWith(t.route));
+    final current = tabs.indexWhere((t) => location.startsWith(t.route));
 
     return Scaffold(
       body: child,
@@ -39,11 +41,11 @@ class AppShell extends StatelessWidget {
           padding: const EdgeInsets.all(8),
           child: Row(
             children: [
-              for (var i = 0; i < _tabs.length; i++)
+              for (var i = 0; i < tabs.length; i++)
                 _NavItem(
-                  tab: _tabs[i],
+                  tab: tabs[i],
                   selected: i == current,
-                  onTap: () => context.go(_tabs[i].route),
+                  onTap: () => context.go(tabs[i].route),
                 ),
             ],
           ),
@@ -83,6 +85,9 @@ class _NavItem extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 tab.label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: selected ? FontWeight.w600 : FontWeight.w500,

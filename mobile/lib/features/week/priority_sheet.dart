@@ -6,6 +6,7 @@ import '../../core/widgets/common.dart';
 import '../../data/database.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/week_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../services/analytics_service.dart';
 
 /// Add or edit a weekly priority.
@@ -69,8 +70,7 @@ class _PrioritySheetState extends ConsumerState<_PrioritySheet> {
       final existing = await repo.priorities(widget.weekStart);
       if (existing.length >= WeekRepository.maxPriorities) {
         if (mounted) {
-          showSnack(context,
-              'Keep it to ${WeekRepository.maxPriorities} priorities a week. Fewer is better.');
+          showSnack(context, context.l10n.weekPriorityLimit(WeekRepository.maxPriorities));
         }
         return;
       }
@@ -87,19 +87,20 @@ class _PrioritySheetState extends ConsumerState<_PrioritySheet> {
   Widget build(BuildContext context) {
     final goals = ref.watch(activeGoalsProvider).valueOrNull ?? [];
     final selectedGoal = goals.where((g) => g.id == _goalId).firstOrNull;
+    final l = context.l10n;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(widget.priority == null ? 'New weekly priority' : 'Edit priority',
+        Text(widget.priority == null ? l.weekPrioritySheetNewTitle : l.weekPrioritySheetEditTitle,
             style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 4),
-        const Text('An outcome you can finish this week.',
-            style: TextStyle(color: AppColors.contentSecondary)),
+        Text(l.weekPrioritySheetSubtitle,
+            style: const TextStyle(color: AppColors.contentSecondary)),
         const SizedBox(height: 16),
         if (goals.isNotEmpty) ...[
-          const SectionLabel('For goal'),
+          SectionLabel(l.weekPriorityForGoal),
           Wrap(
             spacing: 8,
             runSpacing: 8,
@@ -114,7 +115,7 @@ class _PrioritySheetState extends ConsumerState<_PrioritySheet> {
                   }),
                 ),
               ChoiceChip(
-                label: const Text('No goal'),
+                label: Text(l.weekPriorityNoGoal),
                 selected: _goalId == null,
                 onSelected: (_) => setState(() => _goalId = null),
               ),
@@ -126,7 +127,7 @@ class _PrioritySheetState extends ConsumerState<_PrioritySheet> {
           controller: _title,
           autofocus: widget.priority == null,
           textCapitalization: TextCapitalization.sentences,
-          decoration: const InputDecoration(hintText: 'e.g. Ship the landing page'),
+          decoration: InputDecoration(hintText: l.weekPriorityTitleHint),
         ),
         if (selectedGoal != null && widget.priority == null) ...[
           const SizedBox(height: 8),
@@ -139,7 +140,7 @@ class _PrioritySheetState extends ConsumerState<_PrioritySheet> {
                     ? const SizedBox(
                         width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
                     : const Icon(Icons.auto_awesome_outlined, size: 18),
-                label: const Text('Suggest priorities'),
+                label: Text(l.weekPrioritySuggest),
               ),
             )
           else
@@ -161,9 +162,8 @@ class _PrioritySheetState extends ConsumerState<_PrioritySheet> {
           minLines: 1,
           maxLines: 3,
           textCapitalization: TextCapitalization.sentences,
-          decoration: const InputDecoration(
-              labelText: 'Done looks like… (optional)',
-              hintText: 'e.g. Live with pricing and a signup form'),
+          decoration: InputDecoration(
+              labelText: l.weekPriorityDoneLabel, hintText: l.weekPriorityDoneHint),
         ),
         const SizedBox(height: 20),
         Row(
@@ -172,16 +172,15 @@ class _PrioritySheetState extends ConsumerState<_PrioritySheet> {
               TextButton(
                 onPressed: () async {
                   final ok = await confirm(context,
-                      title: 'Delete this priority?',
-                      message: 'Tasks linked to it are kept.');
+                      title: l.weekPriorityDeleteTitle, message: l.weekPriorityDeleteMessage);
                   if (!ok) return;
                   await ref.read(weekRepoProvider).deletePriority(widget.priority!.id);
                   if (context.mounted) Navigator.pop(context);
                 },
-                child: const Text('Delete', style: TextStyle(color: AppColors.danger)),
+                child: Text(l.weekDelete, style: const TextStyle(color: AppColors.danger)),
               ),
             const Spacer(),
-            ElevatedButton(onPressed: _save, child: const Text('Save')),
+            ElevatedButton(onPressed: _save, child: Text(l.weekSave)),
           ],
         ),
       ],

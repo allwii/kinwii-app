@@ -1,0 +1,639 @@
+{
+  "weekThisWeek": "This week",
+  "@weekThisWeek": {
+    "description": "Week screen header, small caption under the week's date range when it shows the current week. Short."
+  },
+  "weekNextWeek": "Next week",
+  "@weekNextWeek": {
+    "description": "Week screen header caption when the shown week is next week. Short."
+  },
+  "weekTapToGoToThisWeek": "Tap to go to this week",
+  "@weekTapToGoToThisWeek": {
+    "description": "Week screen header caption when a past week is shown; tapping the header jumps back to the current week. Short."
+  },
+  "weekUpcoming": "Upcoming",
+  "@weekUpcoming": {
+    "description": "Week screen header caption when a week further in the future is shown. One or two words."
+  },
+  "weekReviewBanner": "Weekly review & plan · 15 min",
+  "@weekReviewBanner": {
+    "description": "Week screen: banner button late in the week that opens the weekly review (look back at this week, then plan next week). '15 min' is how long it takes; keep the abbreviation for minutes short. One line."
+  },
+  "weekIntentionLabel": "Intention",
+  "@weekIntentionLabel": {
+    "description": "Section label (shown in capitals) above a text field where the user writes what the week is about. One word if possible."
+  },
+  "weekIntentionHint": "What is this week about?",
+  "@weekIntentionHint": {
+    "description": "Placeholder in the week's intention text field. A gentle question to the user."
+  },
+  "weekPrioritiesLabel": "Priorities",
+  "@weekPrioritiesLabel": {
+    "description": "Section label (shown in capitals) above the list of the week's 1-3 priorities (outcomes to finish this week). One word."
+  },
+  "weekAdd": "Add",
+  "@weekAdd": {
+    "description": "Small text button next to a section label to add an item (a weekly priority or a task). Keep very short, one word."
+  },
+  "weekNoPriorities": "No priorities yet. Pick 1–3 outcomes that would make this week a win.",
+  "@weekNoPriorities": {
+    "description": "Week screen: shown when the week has no priorities yet; tapping opens weekly planning. Calm, plain tone. Second person."
+  },
+  "weekDaysLabel": "Days",
+  "@weekDaysLabel": {
+    "description": "Section label (shown in capitals) above a strip of the 7 days of the week. One word."
+  },
+  "weekJournalButton": "Journal",
+  "@weekJournalButton": {
+    "description": "Text button on a day card that opens that day's journal (the evening reflection already written). Noun, one word."
+  },
+  "weekReflectButton": "Reflect",
+  "@weekReflectButton": {
+    "description": "Text button on a day card that starts the evening reflection for that day. Verb, one word."
+  },
+  "weekAddTask": "Add task",
+  "@weekAddTask": {
+    "description": "Button that adds a task to a day. Short, verb first."
+  },
+  "weekReviewed": "Week reviewed",
+  "@weekReviewed": {
+    "description": "Week screen: card shown once the user finished the weekly review for this week. Short status."
+  },
+  "weekOpen": "Open",
+  "@weekOpen": {
+    "description": "Week screen: small link-style label on the 'Week reviewed' card that opens the finished review. Verb, one word."
+  },
+  "weekReviewThisWeek": "Review this week",
+  "@weekReviewThisWeek": {
+    "description": "Week screen: outlined button that starts the weekly review early. Short."
+  },
+  "weekPriorityTasks": "{done}/{total} tasks",
+  "@weekPriorityTasks": {
+    "description": "Under a weekly priority: how many of its linked tasks are done, e.g. '2/5 tasks'. Very short; shown in a line with other details separated by ' · '.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "weekPriorityDoneDefinition": "Done: {definition}",
+  "@weekPriorityDoneDefinition": {
+    "description": "Under a weekly priority: what 'done' means for it, written by the user ({definition}). Short label followed by the user's text.",
+    "placeholders": {
+      "definition": {
+        "type": "String"
+      }
+    }
+  },
+  "weekLaterHeader": "Later · {count}",
+  "@weekLaterHeader": {
+    "description": "Week screen: header (shown in capitals) of a collapsible list of tasks that have no day yet, with how many there are. 'Later' should be one short word.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekLaterEmpty": "Ideas and tasks without a day land here.",
+  "@weekLaterEmpty": {
+    "description": "Week screen: shown in the empty 'Later' list. Calm, plain tone. "
+  },
+  "weekPrioritySheetNewTitle": "New weekly priority",
+  "@weekPrioritySheetNewTitle": {
+    "description": "Title of the bottom sheet that adds a weekly priority (an outcome to finish this week). Short."
+  },
+  "weekPrioritySheetEditTitle": "Edit priority",
+  "@weekPrioritySheetEditTitle": {
+    "description": "Title of the bottom sheet that edits an existing weekly priority. Short."
+  },
+  "weekPrioritySheetSubtitle": "An outcome you can finish this week.",
+  "@weekPrioritySheetSubtitle": {
+    "description": "Subtitle in the weekly priority sheet explaining what a priority is. Calm, plain tone. "
+  },
+  "weekPriorityForGoal": "For goal",
+  "@weekPriorityForGoal": {
+    "description": "Section label (shown in capitals) above chips to pick which goal a weekly priority belongs to. Short."
+  },
+  "weekPriorityNoGoal": "No goal",
+  "@weekPriorityNoGoal": {
+    "description": "Chip in the weekly priority sheet: the priority is not linked to any goal. Short."
+  },
+  "weekPriorityTitleHint": "e.g. Ship the landing page",
+  "@weekPriorityTitleHint": {
+    "description": "Placeholder example in the weekly priority title field. An example of a concrete weekly outcome; adapt naturally, keep 'e.g.' style abbreviation of your language."
+  },
+  "weekPrioritySuggest": "Suggest priorities",
+  "@weekPrioritySuggest": {
+    "description": "Button in the weekly priority sheet: on-device AI suggests a few priorities for the chosen goal. Short."
+  },
+  "weekPriorityDoneLabel": "Done looks like… (optional)",
+  "@weekPriorityDoneLabel": {
+    "description": "Label of an optional text field where the user describes what 'done' means for the priority. Short."
+  },
+  "weekPriorityDoneHint": "e.g. Live with pricing and a signup form",
+  "@weekPriorityDoneHint": {
+    "description": "Placeholder example for the 'Done looks like' field, continuing the 'Ship the landing page' example: the page is live with prices and a sign-up form."
+  },
+  "weekPriorityDeleteTitle": "Delete this priority?",
+  "@weekPriorityDeleteTitle": {
+    "description": "Title of a confirmation dialog before deleting a weekly priority."
+  },
+  "weekPriorityDeleteMessage": "Tasks linked to it are kept.",
+  "@weekPriorityDeleteMessage": {
+    "description": "Message in the delete-priority confirmation dialog: deleting the priority does not delete its tasks."
+  },
+  "weekDelete": "Delete",
+  "@weekDelete": {
+    "description": "Button that deletes the item being edited (shown in red). One word."
+  },
+  "weekSave": "Save",
+  "@weekSave": {
+    "description": "Button that saves the weekly priority. One word."
+  },
+  "weekPriorityLimit": "{max, plural, =1{Keep it to 1 priority a week. Fewer is better.} other{Keep it to {max} priorities a week. Fewer is better.}}",
+  "@weekPriorityLimit": {
+    "description": "Short message (snackbar) when the user tries to add more weekly priorities than allowed. Calm, plain tone. Encouraging, not scolding.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewStepLookBack": "Look back",
+  "@reviewStepLookBack": {
+    "description": "Weekly review step name: look at how the week went. Used in the button 'Next: {step}'. Two or three words."
+  },
+  "reviewStepEntries": "Your entries",
+  "@reviewStepEntries": {
+    "description": "Weekly review step name: the week's journal entries (learnings, mistakes, improvements). Used in 'Next: {step}'. Short."
+  },
+  "reviewStepWrite": "Write",
+  "@reviewStepWrite": {
+    "description": "Weekly review step name: write the weekly reflection. Used in 'Next: {step}'. One word."
+  },
+  "reviewStepPlan": "Plan next week",
+  "@reviewStepPlan": {
+    "description": "Weekly review step name: plan the coming week. Used in 'Next: {step}'. Short."
+  },
+  "reviewNextStep": "Next: {step}",
+  "@reviewNextStep": {
+    "description": "Weekly review: bottom button going to the next step; {step} is a step name such as 'Plan next week'. Short.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewFinish": "Finish review",
+  "@reviewFinish": {
+    "description": "Weekly review: bottom button on the last step that completes the review. Short."
+  },
+  "reviewDoneSnack": "Week reviewed. Next week is planned.",
+  "@reviewDoneSnack": {
+    "description": "Short confirmation message (snackbar) after finishing the weekly review. Calm, plain tone. "
+  },
+  "reviewWeekOfTitle": "Week of {week}",
+  "@reviewWeekOfTitle": {
+    "description": "Title of the weekly review screen; {week} is a date range like 'Nov 24 – 30'. Short.",
+    "placeholders": {
+      "week": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewPlanTitle": "Plan {week}",
+  "@reviewPlanTitle": {
+    "description": "Title of the weekly planning screen/step; {week} is a date range like 'Nov 24 – 30'. Means 'plan the week of'. Short.",
+    "placeholders": {
+      "week": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewDone": "Done",
+  "@reviewDone": {
+    "description": "Button that closes the weekly planning screen when the user is finished. One word."
+  },
+  "reviewLookBackTitle": "How did the week go?",
+  "@reviewLookBackTitle": {
+    "description": "Weekly review, first step heading. Friendly question to the user."
+  },
+  "reviewStatFocusDone": "focus done",
+  "@reviewStatFocusDone": {
+    "description": "Weekly review stat caption under a number like '4/6': how many of the week's focus tasks were done. Lowercase, 1-2 words, very short (small tile, about 12 characters)."
+  },
+  "reviewStatAllTasks": "all tasks",
+  "@reviewStatAllTasks": {
+    "description": "Weekly review stat caption under a number like '9/14': done vs all tasks of the week. Lowercase, very short (small tile, about 12 characters)."
+  },
+  "reviewStatDaysReflected": "days reflected",
+  "@reviewStatDaysReflected": {
+    "description": "Weekly review stat caption under a number like '5/7': on how many days the user wrote an evening reflection. Lowercase, very short (small tile, about 14 characters)."
+  },
+  "reviewNoPriorities": "No priorities were set this week.",
+  "@reviewNoPriorities": {
+    "description": "Weekly review: shown when the week had no priorities."
+  },
+  "reviewKeptPushed": "Kept getting pushed",
+  "@reviewKeptPushed": {
+    "description": "Section label (shown in capitals) above tasks that were moved to a later day again and again. Short."
+  },
+  "reviewKeptPushedHint": "These were carried over again and again. Too big, unclear, or not important?",
+  "@reviewKeptPushedHint": {
+    "description": "Weekly review: explanation under 'Kept getting pushed', inviting the user to think about why. Calm, plain tone. Not judgmental."
+  },
+  "reviewKeptPushedPro": "{count, plural, =1{1 task kept getting pushed. See which with Pro insights.} other{{count} tasks kept getting pushed. See which with Pro insights.}}",
+  "@reviewKeptPushedPro": {
+    "description": "Weekly review card for free users: how many tasks kept being moved to later; tapping opens the Kinwii Pro upgrade screen. Keep 'Pro' in English. Calm, plain tone. Never pushy.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewDropped": "Dropped",
+  "@reviewDropped": {
+    "description": "Section label (shown in capitals) above tasks the user decided not to do this week. One word."
+  },
+  "reviewMoodAndDecisions": "Mood & decisions",
+  "@reviewMoodAndDecisions": {
+    "description": "Section label (shown in capitals) above a chart of the week's daily mood and a count of decisions. Short."
+  },
+  "reviewMoodAverage": "Mood {value} of 5",
+  "@reviewMoodAverage": {
+    "description": "Weekly review: the week's average mood on a 1-5 scale; {value} is a number like '3.8' already formatted for the locale. Short; shown in a line with other stats separated by ' · '.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewSteadyDays": "{total, plural, =1{Steady {steady} of 1 day} other{Steady {steady} of {total} days}}",
+  "@reviewSteadyDays": {
+    "description": "Weekly review: on how many of the days the user answered they felt steady (calm, in control). Short; shown after the mood average, separated by ' · '.",
+    "placeholders": {
+      "steady": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewLowestMood": "Lowest: {day} — {note}",
+  "@reviewLowestMood": {
+    "description": "Weekly review: the day with the lowest mood ({day}, e.g. 'Thu, Nov 28') and the note the user wrote about it ({note}).",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewDecisionCount": "{count, plural, =1{1 decision} other{{count} decisions}}",
+  "@reviewDecisionCount": {
+    "description": "Weekly review: how many decisions the user recorded this week. Very short; followed by other counts separated by ' · '.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewDecisionsLongTerm": "{count, plural, =1{1 thought long term} other{{count} thought long term}}",
+  "@reviewDecisionsLongTerm": {
+    "description": "Weekly review: how many of the week's decisions were thought through with the long term in mind. Very short; shown after the decision count, separated by ' · '.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewDecisionsRushed": "{count, plural, =1{1 rushed} other{{count} rushed}}",
+  "@reviewDecisionsRushed": {
+    "description": "Weekly review: how many of the week's decisions were made in a rush. Very short; shown after the decision count, separated by ' · '.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewSegmentDone": "Done",
+  "@reviewSegmentDone": {
+    "description": "Weekly review: segmented toggle next to a priority, marks it as achieved. One short word (narrow button)."
+  },
+  "reviewSegmentNotYet": "Not yet",
+  "@reviewSegmentNotYet": {
+    "description": "Weekly review: segmented toggle next to a priority, marks it as not achieved. Very short (narrow button). Neutral, not negative."
+  },
+  "reviewEntriesTitle": "What the week taught you",
+  "@reviewEntriesTitle": {
+    "description": "Weekly review, second step heading above the week's learnings, mistakes and improvements."
+  },
+  "reviewSummaryHeader": "Summary (on your device)",
+  "@reviewSummaryHeader": {
+    "description": "Header of an AI-written summary of the week; stresses it was made privately on the phone, nothing sent online. Short."
+  },
+  "reviewSummarize": "Summarize my week",
+  "@reviewSummarize": {
+    "description": "Button: on-device AI summarizes the week's journal entries. Short."
+  },
+  "reviewSummarizeRetry": "Couldn't summarize. Try again",
+  "@reviewSummarizeRetry": {
+    "description": "Button text after the on-device summary failed; tapping tries again. Short."
+  },
+  "reviewNoEntries": "No learnings, mistakes or improvements this week. That's what the evening reflection is for. Even two lines a day add up.",
+  "@reviewNoEntries": {
+    "description": "Weekly review: shown when the week has no journal entries. Calm, plain tone. Encouraging, no guilt."
+  },
+  "reviewSectionCount": "{label} · {count}",
+  "@reviewSectionCount": {
+    "description": "Section label (shown in capitals): a kind of journal entry ({label}, e.g. 'Learnings') and how many there are this week. Usually leave as is.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewWriteTitle": "Your weekly reflection",
+  "@reviewWriteTitle": {
+    "description": "Weekly review, third step heading: the user writes freely about the week."
+  },
+  "reviewWritePrompt": "What moved the needle? What wasted your time? What will you stop, start or keep doing?",
+  "@reviewWritePrompt": {
+    "description": "Weekly review writing prompt. 'Moved the needle' means 'made real progress'; use a natural idiom. Calm, plain tone. "
+  },
+  "reviewWriteHint": "This week…",
+  "@reviewWriteHint": {
+    "description": "Placeholder in the big weekly reflection text field, as if starting a sentence."
+  },
+  "reviewPlanIntentionHint": "What will make this week a win?",
+  "@reviewPlanIntentionHint": {
+    "description": "Placeholder in the week's intention field while planning the coming week."
+  },
+  "reviewPlanPrioritiesHeader": "Priorities · {count}/{max}",
+  "@reviewPlanPrioritiesHeader": {
+    "description": "Section label (shown in capitals) while planning: how many weekly priorities are set out of the maximum, e.g. 'Priorities · 2/3'.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewPlanPrioritiesHint": "1–3 outcomes per goal that you can finish this week.",
+  "@reviewPlanPrioritiesHint": {
+    "description": "Planning: guidance under the priorities label. Calm, plain tone. "
+  },
+  "reviewPriorityForGoal": "Priority for \"{goal}\"",
+  "@reviewPriorityForGoal": {
+    "description": "Planning: button that adds a weekly priority for a goal; {goal} is the goal's title written by the user. Use your language's quotation marks. May be cut off with '…'.",
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewAddPriority": "Add priority",
+  "@reviewAddPriority": {
+    "description": "Planning: button that adds a weekly priority (when the user has no goals). Short."
+  },
+  "reviewUnfinished": "Unfinished from last week",
+  "@reviewUnfinished": {
+    "description": "Section label (shown in capitals) above last week's priorities that were not done. Short."
+  },
+  "reviewCarryOver": "Carry over",
+  "@reviewCarryOver": {
+    "description": "Small button next to an unfinished priority: copy it into the coming week. Very short."
+  },
+  "reviewImprovementsNoted": "Improvements you noted",
+  "@reviewImprovementsNoted": {
+    "description": "Section label (shown in capitals) above improvements the user wrote in last week's reflections. Short."
+  },
+  "reviewImprovementsHint": "Put one into practice this week.",
+  "@reviewImprovementsHint": {
+    "description": "Planning: gentle suggestion under 'Improvements you noted'. Calm, plain tone. "
+  },
+  "reviewTaskForDay": "Task for {day}",
+  "@reviewTaskForDay": {
+    "description": "Title of a small dialog that turns an improvement into a task on a day; {day} is a date like 'Mon, Nov 24'. Short.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "goalsTitle": "Goals",
+  "@goalsTitle": {
+    "description": "Goals screen title. One word."
+  },
+  "goalsSubtitle": "A few goals, pursued for real.",
+  "@goalsSubtitle": {
+    "description": "Goals screen subtitle: the app encourages having only a few goals and really working on them. Calm, plain tone. "
+  },
+  "goalsEmpty": "What are you working toward?\nA business, a skill, a change in your life.",
+  "@goalsEmpty": {
+    "description": "Goals screen when there are no goals. Keep the line break between the question and the examples. Calm, plain tone. "
+  },
+  "goalsAddGoal": "Add a goal",
+  "@goalsAddGoal": {
+    "description": "Button on the empty goals screen. Short."
+  },
+  "goalsCompletedArchived": "Completed & archived",
+  "@goalsCompletedArchived": {
+    "description": "Section label (shown in capitals) above goals that are finished or put away. Short."
+  },
+  "goalsStatusCompleted": "Completed",
+  "@goalsStatusCompleted": {
+    "description": "Status of a goal the user achieved. One word."
+  },
+  "goalsStatusArchived": "Archived",
+  "@goalsStatusArchived": {
+    "description": "Status of a goal the user put away without finishing. One word."
+  },
+  "goalsWeeksLeft": "{count, plural, =1{1 week left} other{{count} weeks left}}",
+  "@goalsWeeksLeft": {
+    "description": "Goal card: weeks remaining until the goal's target date. Very short.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goalsTargetPassed": "Target date passed",
+  "@goalsTargetPassed": {
+    "description": "Goal card: the goal's target date is in the past. Short, neutral."
+  },
+  "goalsFocusTasksDone": "{percent}% focus tasks done",
+  "@goalsFocusTasksDone": {
+    "description": "Goal card: percent of this goal's focus tasks that are done. Place the % sign as your language does. Short.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "goalsNoPriorityThisWeek": "No priority for this goal this week.",
+  "@goalsNoPriorityThisWeek": {
+    "description": "Goal card: this goal has no weekly priority this week."
+  },
+  "goalsMenuEdit": "Edit",
+  "@goalsMenuEdit": {
+    "description": "Goal screen menu item: edit the goal. One word."
+  },
+  "goalsMenuComplete": "Mark completed",
+  "@goalsMenuComplete": {
+    "description": "Goal screen menu item: mark the goal as achieved. Short."
+  },
+  "goalsMenuArchive": "Archive",
+  "@goalsMenuArchive": {
+    "description": "Goal screen menu item: put the goal away without finishing it. One word (verb)."
+  },
+  "goalsMenuReactivate": "Make active again",
+  "@goalsMenuReactivate": {
+    "description": "Goal screen menu item for a completed or archived goal: make it active again. Short."
+  },
+  "goalsMenuDelete": "Delete",
+  "@goalsMenuDelete": {
+    "description": "Goal screen menu item (in red): delete the goal. One word."
+  },
+  "goalsDeleteTitle": "Delete this goal?",
+  "@goalsDeleteTitle": {
+    "description": "Title of the confirmation dialog before deleting a goal."
+  },
+  "goalsDeleteMessage": "Its priorities and journal entries are kept, just no longer linked to a goal.",
+  "@goalsDeleteMessage": {
+    "description": "Message in the delete-goal confirmation dialog: the goal's weekly priorities and journal entries stay, only unlinked."
+  },
+  "goalsTargetWithWeeksLeft": "{weeks, plural, =1{Target {date} · 1 week left} other{Target {date} · {weeks} weeks left}}",
+  "@goalsTargetWithWeeksLeft": {
+    "description": "Goal screen, under the title: the target date ({date}, e.g. 'Mar 2, 2027') and weeks remaining.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "goalsWhyItMatters": "Why it matters",
+  "@goalsWhyItMatters": {
+    "description": "Section label (shown in capitals) above the user's reason for the goal. Short."
+  },
+  "goalsSuccessLooksLike": "Success looks like",
+  "@goalsSuccessLooksLike": {
+    "description": "Section label (shown in capitals) above how the user will know the goal is reached. Short."
+  },
+  "goalsMetricWeeksWorked": "weeks worked on",
+  "@goalsMetricWeeksWorked": {
+    "description": "Goal screen stat caption under a number: weeks that had a priority for this goal. Lowercase, very short (a third of the screen width; may wrap to 2 lines)."
+  },
+  "goalsMetricWeeksWithWin": "weeks with a win",
+  "@goalsMetricWeeksWithWin": {
+    "description": "Goal screen stat caption under a number: weeks where a priority for this goal was done. Lowercase, very short (may wrap to 2 lines)."
+  },
+  "goalsMetricFocusDone": "focus done",
+  "@goalsMetricFocusDone": {
+    "description": "Goal screen stat caption under a percent: share of the goal's focus tasks that are done. Lowercase, very short."
+  },
+  "goalsMetricPercent": "{percent}%",
+  "@goalsMetricPercent": {
+    "description": "A percentage shown as a big number. Place the % sign as your language does.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "goalsLessonsHeader": "Lessons · {count}",
+  "@goalsLessonsHeader": {
+    "description": "Section label (shown in capitals): the journal entries linked to this goal and how many there are. 'Lessons' should be one word.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goalsLessonsSubtitle": "Everything you've learned, got wrong and improved on this goal.",
+  "@goalsLessonsSubtitle": {
+    "description": "Goal screen: explanation under 'Lessons'. Second person. Calm, plain tone. "
+  },
+  "goalsFilterAll": "All",
+  "@goalsFilterAll": {
+    "description": "Filter chip showing all kinds of journal entries. One word."
+  },
+  "goalsLessonsEmpty": "Nothing yet. Your evening reflections will fill this in.",
+  "@goalsLessonsEmpty": {
+    "description": "Goal screen: shown when the goal has no journal entries yet. Calm, plain tone. "
+  },
+  "goalsWeeklyPriorities": "Weekly priorities",
+  "@goalsWeeklyPriorities": {
+    "description": "Section label (shown in capitals) above the goal's weekly priorities, grouped by week. Short."
+  },
+  "goalsNoWeeklyPriorities": "No weekly priorities yet.",
+  "@goalsNoWeeklyPriorities": {
+    "description": "Goal screen: the goal has no weekly priorities yet."
+  },
+  "goalsSheetNewTitle": "New goal",
+  "@goalsSheetNewTitle": {
+    "description": "Title of the bottom sheet that creates a goal. Short."
+  },
+  "goalsSheetEditTitle": "Edit goal",
+  "@goalsSheetEditTitle": {
+    "description": "Title of the bottom sheet that edits a goal. Short."
+  },
+  "goalsFieldGoal": "Goal",
+  "@goalsFieldGoal": {
+    "description": "Label of the goal title text field. One word."
+  },
+  "goalsFieldGoalHint": "e.g. Get my first 10 paying customers",
+  "@goalsFieldGoalHint": {
+    "description": "Placeholder example of a goal (a business goal). Adapt naturally; keep it concrete."
+  },
+  "goalsFieldWhy": "Why it matters (optional)",
+  "@goalsFieldWhy": {
+    "description": "Label of an optional text field: why the goal matters to the user. Short."
+  },
+  "goalsFieldSuccess": "Success looks like… (optional)",
+  "@goalsFieldSuccess": {
+    "description": "Label of an optional text field: how the user will know the goal is reached. Short."
+  },
+  "goalsFieldSuccessHint": "How will you know you got there?",
+  "@goalsFieldSuccessHint": {
+    "description": "Placeholder in the 'Success looks like' field. Question to the user."
+  },
+  "goalsTargetDate": "Target date",
+  "@goalsTargetDate": {
+    "description": "Label of the row where the user picks the goal's target date. Short."
+  },
+  "goalsTargetDateSubtitle": "{weeks, plural, =1{{date} · 1 week from now} other{{date} · {weeks} weeks from now}}",
+  "@goalsTargetDateSubtitle": {
+    "description": "Under 'Target date': the chosen date ({date}, e.g. 'Mar 2, 2027') and how many weeks away it is.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "goalsCreate": "Create goal",
+  "@goalsCreate": {
+    "description": "Button that creates the new goal. Short."
+  },
+  "goalsSave": "Save",
+  "@goalsSave": {
+    "description": "Button that saves changes to a goal. One word."
+  }
+}

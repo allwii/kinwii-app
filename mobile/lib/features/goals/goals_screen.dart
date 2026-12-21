@@ -10,6 +10,7 @@ import '../../core/widgets/kinwii_card.dart';
 import '../../core/widgets/progress_bar.dart';
 import '../../data/database.dart';
 import '../../data/providers.dart';
+import '../../l10n/l10n.dart';
 import 'goal_sheet.dart';
 
 final goalFocusStatsProvider = StreamProvider.family<({int done, int total}), int>((ref, id) =>
@@ -22,6 +23,7 @@ class GoalsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final active = ref.watch(activeGoalsProvider);
     final inactive = ref.watch(inactiveGoalsProvider).valueOrNull ?? [];
+    final l = context.l10n;
 
     return Scaffold(
       body: SafeArea(
@@ -34,7 +36,7 @@ class GoalsScreen extends ConsumerWidget {
             children: [
               Row(
                 children: [
-                  Expanded(child: Text('Goals', style: Theme.of(context).textTheme.headlineLarge)),
+                  Expanded(child: Text(l.goalsTitle, style: Theme.of(context).textTheme.headlineLarge)),
                   IconButton(
                     onPressed: () => startNewGoal(context, ref),
                     icon: const Icon(Icons.add_circle_outline, color: AppColors.kiwi600),
@@ -42,20 +44,20 @@ class GoalsScreen extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: 4),
-              const Text('A few goals, pursued for real.',
-                  style: TextStyle(color: AppColors.contentSecondary)),
+              Text(l.goalsSubtitle,
+                  style: const TextStyle(color: AppColors.contentSecondary)),
               const SizedBox(height: 20),
               if (goals.isEmpty)
                 EmptyState(
-                  message: 'What are you working toward?\nA business, a skill, a change in your life.',
-                  actionLabel: 'Add a goal',
+                  message: l.goalsEmpty,
+                  actionLabel: l.goalsAddGoal,
                   onAction: () => startNewGoal(context, ref),
                 ),
               for (final g in goals)
                 Padding(padding: const EdgeInsets.only(bottom: 12), child: _GoalCard(goal: g)),
               if (inactive.isNotEmpty) ...[
                 const SizedBox(height: 16),
-                const SectionLabel('Completed & archived'),
+                SectionLabel(l.goalsCompletedArchived),
                 for (final g in inactive)
                   ListTile(
                     contentPadding: EdgeInsets.zero,
@@ -64,7 +66,7 @@ class GoalsScreen extends ConsumerWidget {
                       color: AppColors.contentTertiary,
                     ),
                     title: Text(g.title),
-                    subtitle: Text(g.status == GoalStatus.completed ? 'Completed' : 'Archived'),
+                    subtitle: Text(g.status == GoalStatus.completed ? l.goalsStatusCompleted : l.goalsStatusArchived),
                     onTap: () => context.push('/goals/${g.id}'),
                   ),
               ],
@@ -89,6 +91,7 @@ class _GoalCard extends ConsumerWidget {
         .toList();
     final weeksLeft = Dates.weeksUntil(goal.targetDate);
     final pct = stats == null || stats.total == 0 ? 0 : (stats.done * 100 / stats.total).round();
+    final l = context.l10n;
 
     return KinwiiCard(
       onTap: () => context.push('/goals/${goal.id}'),
@@ -104,17 +107,19 @@ class _GoalCard extends ConsumerWidget {
                 style: const TextStyle(color: AppColors.contentSecondary)),
           ],
           const SizedBox(height: 12),
-          Row(
+          // Wraps onto two lines when translations are long.
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            spacing: 8,
             children: [
               Text(
-                weeksLeft > 0 ? '$weeksLeft weeks left' : 'Target date passed',
+                weeksLeft > 0 ? l.goalsWeeksLeft(weeksLeft) : l.goalsTargetPassed,
                 style: TextStyle(
                     fontSize: 12,
                     color: weeksLeft > 0 ? AppColors.contentTertiary : AppColors.mistake),
               ),
-              const Spacer(),
               if (stats != null && stats.total > 0)
-                Text('$pct% focus tasks done',
+                Text(l.goalsFocusTasksDone(pct),
                     style: const TextStyle(fontSize: 12, color: AppColors.contentTertiary)),
             ],
           ),
@@ -122,8 +127,8 @@ class _GoalCard extends ConsumerWidget {
           ProgressBar(percent: pct),
           const SizedBox(height: 12),
           if (priorities.isEmpty)
-            const Text('No priority for this goal this week.',
-                style: TextStyle(fontSize: 13, color: AppColors.contentTertiary))
+            Text(l.goalsNoPriorityThisWeek,
+                style: const TextStyle(fontSize: 13, color: AppColors.contentTertiary))
           else
             Wrap(
               spacing: 6,

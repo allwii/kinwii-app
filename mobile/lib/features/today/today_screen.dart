@@ -12,6 +12,7 @@ import '../../data/repositories/task_repository.dart';
 import '../../data/repositories/week_repository.dart';
 import '../../services/analytics_service.dart';
 import '../../data/plan_limits.dart';
+import '../../l10n/l10n.dart';
 import '../../services/subscription_service.dart';
 import '../journal/entry_widgets.dart';
 import '../paywall/pro_widgets.dart';
@@ -24,6 +25,7 @@ class TodayScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
     final today = ref.watch(todayKeyProvider);
     final weekStart = Dates.weekStartKey(Dates.parse(today));
     final tasks = ref.watch(dayTasksProvider(today)).valueOrNull ?? [];
@@ -61,13 +63,13 @@ class TodayScreen extends ConsumerWidget {
               _OverdueCard(tasks: overdue, today: today),
             ],
             const SizedBox(height: 24),
-            const SectionLabel('Plan'),
+            SectionLabel(l.todaySectionPlan),
             if (day.hasValue)
               WritingField(
                 key: ValueKey('intention-$today'),
                 initialText: day.value?.intention ?? '',
                 minLines: 1,
-                hint: 'Today\'s intention (optional)',
+                hint: l.todayIntentionHint,
                 onSave: (t) => journalRepo.setIntention(today, t),
               ),
             const SizedBox(height: 16),
@@ -77,28 +79,28 @@ class TodayScreen extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _ListHeader(
-                    title: 'Focus',
-                    subtitle: '$activeFocus of ${TaskRepository.maxFocusPerDay}',
+                    title: l.todayFocusTitle,
+                    subtitle: l.todayFocusCount(activeFocus, TaskRepository.maxFocusPerDay),
                   ),
                   if (focus.isEmpty)
-                    const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 8),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
                       child: Text(
-                        'Pick up to 3 things that move your goals forward today.',
-                        style: TextStyle(color: AppColors.contentSecondary),
+                        l.todayFocusEmpty(TaskRepository.maxFocusPerDay),
+                        style: const TextStyle(color: AppColors.contentSecondary),
                       ),
                     ),
                   for (final t in focus) TaskTile(task: t, priority: priorityFor(t, pMap)),
                   if (activeFocus < TaskRepository.maxFocusPerDay)
                     _AddButton(
-                      label: 'Add focus task',
+                      label: l.todayAddFocusTask,
                       onTap: () => showTaskSheet(context, ref, date: today, focus: true),
                     ),
                   const Divider(height: 24),
-                  const _ListHeader(title: 'Other tasks'),
+                  _ListHeader(title: l.todayOtherTasks),
                   for (final t in other) TaskTile(task: t, priority: priorityFor(t, pMap)),
                   _AddButton(
-                    label: 'Add task',
+                    label: l.todayAddTask,
                     onTap: () => showTaskSheet(context, ref, date: today),
                   ),
                 ],
@@ -107,14 +109,14 @@ class TodayScreen extends ConsumerWidget {
             const SizedBox(height: 16),
             RoutinesCard(today: today),
             const SizedBox(height: 24),
-            SectionLabel('Capture',
+            SectionLabel(l.todaySectionCapture,
                 trailing: entries.isEmpty
                     ? null
-                    : Text('${entries.length} today',
+                    : Text(l.todayCaptureCount(entries.length),
                         style: const TextStyle(fontSize: 12, color: AppColors.contentTertiary))),
-            const Text(
-              'Jot it down the moment it happens. It\'ll be waiting in tonight\'s reflection.',
-              style: TextStyle(color: AppColors.contentSecondary, fontSize: 13),
+            Text(
+              l.todayCaptureHint,
+              style: const TextStyle(color: AppColors.contentSecondary, fontSize: 13),
             ),
             const SizedBox(height: 10),
             Wrap(
@@ -142,7 +144,7 @@ class TodayScreen extends ConsumerWidget {
             ],
             if (!(isEvening && !reflectedToday)) ...[
               const SizedBox(height: 24),
-              const SectionLabel('Reflect'),
+              SectionLabel(l.todaySectionReflect),
               _ReflectCard(today: today, reflected: reflectedToday, prominent: false, entries: entries),
             ],
           ],
@@ -171,7 +173,7 @@ class _Header extends StatelessWidget {
               Text(Dates.longDayLabel(today), style: Theme.of(context).textTheme.headlineMedium),
               const SizedBox(height: 6),
               Tooltip(
-                message: 'Days reflected this week',
+                message: context.l10n.todayDaysReflectedTooltip,
                 child: Row(
                   children: [
                     for (final d in days)
@@ -189,7 +191,7 @@ class _Header extends StatelessWidget {
                         ),
                       ),
                     const SizedBox(width: 4),
-                    Text('${reflected.length} reflected',
+                    Text(context.l10n.todayReflectedCount(reflected.length),
                         style: const TextStyle(fontSize: 12, color: AppColors.contentTertiary)),
                   ],
                 ),
@@ -217,15 +219,15 @@ class _WeekPriorities extends StatelessWidget {
       return KinwiiCard(
         color: AppColors.kiwi50,
         onTap: () => context.push('/week/plan?week=$weekStart'),
-        child: const Row(
+        child: Row(
           children: [
-            Icon(Icons.flag_outlined, color: AppColors.kiwi600),
-            SizedBox(width: 12),
+            const Icon(Icons.flag_outlined, color: AppColors.kiwi600),
+            const SizedBox(width: 12),
             Expanded(
-              child: Text('Set this week\'s priorities so today\'s focus has a direction.',
-                  style: TextStyle(color: AppColors.kiwi700)),
+              child: Text(context.l10n.todaySetPriorities,
+                  style: const TextStyle(color: AppColors.kiwi700)),
             ),
-            Icon(Icons.chevron_right, color: AppColors.kiwi600),
+            const Icon(Icons.chevron_right, color: AppColors.kiwi600),
           ],
         ),
       );
@@ -235,8 +237,8 @@ class _WeekPriorities extends StatelessWidget {
       runSpacing: 6,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        const Text('This week:',
-            style: TextStyle(fontSize: 13, color: AppColors.contentSecondary)),
+        Text(context.l10n.todayThisWeek,
+            style: const TextStyle(fontSize: 13, color: AppColors.contentSecondary)),
         for (final p in priorities)
           GestureDetector(
             onTap: () => context.go('/week'),
@@ -260,18 +262,19 @@ class _OverdueCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final repo = ref.read(taskRepoProvider);
+    final l = context.l10n;
     return KinwiiCard(
       color: AppColors.surfaceAlt,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            tasks.length == 1 ? '1 task left from before' : '${tasks.length} tasks left from before',
+            l.todayOverdueTitle(tasks.length),
             style: const TextStyle(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 4),
-          const Text('Decide what happens to each one.',
-              style: TextStyle(color: AppColors.contentSecondary, fontSize: 13)),
+          Text(l.todayOverdueHint,
+              style: const TextStyle(color: AppColors.contentSecondary, fontSize: 13)),
           const SizedBox(height: 8),
           for (final t in tasks)
             Padding(
@@ -284,7 +287,9 @@ class _OverdueCard extends ConsumerWidget {
                       children: [
                         Text(t.title, style: const TextStyle(fontSize: 15)),
                         Text(
-                          '${Dates.dayLabel(t.date!)}${t.carryCount > 0 ? ' · carried ${t.carryCount}×' : ''}',
+                          t.carryCount > 0
+                              ? l.todayOverdueDayCarried(Dates.dayLabel(t.date!), t.carryCount)
+                              : Dates.dayLabel(t.date!),
                           style: TextStyle(
                             fontSize: 12,
                             color: t.carryCount >= 2 ? AppColors.mistake : AppColors.contentTertiary,
@@ -298,16 +303,16 @@ class _OverdueCard extends ConsumerWidget {
                       repo.moveTo(t, today);
                       Analytics.track('task_carried');
                     },
-                    child: const Text('Today'),
+                    child: Text(l.todayOverdueToday),
                   ),
-                  TextButton(onPressed: () => repo.moveTo(t, null), child: const Text('Later')),
+                  TextButton(onPressed: () => repo.moveTo(t, null), child: Text(l.todayOverdueLater)),
                   TextButton(
                     onPressed: () async {
                       final reason = await promptText(context,
-                          title: 'Drop "${t.title}"?', hint: 'Why? (optional)', action: 'Drop');
+                          title: l.todayDropTitle(t.title), hint: l.todayDropHint, action: l.todayOverdueDrop);
                       if (reason != null) await repo.drop(t, reason: reason);
                     },
-                    child: const Text('Drop', style: TextStyle(color: AppColors.contentSecondary)),
+                    child: Text(l.todayOverdueDrop, style: const TextStyle(color: AppColors.contentSecondary)),
                   ),
                 ],
               ),
@@ -332,11 +337,14 @@ class _ReflectCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     if (reflected) {
       final counts = {
-        for (final k in [EntryKind.learning, EntryKind.mistake, EntryKind.improvement, EntryKind.decision])
-          k: entries.where((e) => e.kind == k).length,
-      };
+        l.todayReflectedLearnings: EntryKind.learning,
+        l.todayReflectedMistakes: EntryKind.mistake,
+        l.todayReflectedImprovements: EntryKind.improvement,
+        l.todayReflectedDecisions: EntryKind.decision,
+      }.map((label, k) => MapEntry(label, entries.where((e) => e.kind == k).length));
       return KinwiiCard(
         onTap: () => context.push('/reflect?date=$today'),
         child: Row(
@@ -347,18 +355,18 @@ class _ReflectCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Reflected', style: TextStyle(fontWeight: FontWeight.w600)),
+                  Text(l.todayReflected, style: const TextStyle(fontWeight: FontWeight.w600)),
                   Text(
                     counts.entries
                         .where((e) => e.value > 0)
-                        .map((e) => '${e.value} ${e.value == 1 ? e.key.label.toLowerCase() : e.key.pluralLabel.toLowerCase()}')
+                        .map((e) => e.key(e.value))
                         .join(' · '),
                     style: const TextStyle(color: AppColors.contentSecondary, fontSize: 13),
                   ),
                 ],
               ),
             ),
-            const Text('Edit', style: TextStyle(color: AppColors.kiwi600)),
+            Text(l.todayEdit, style: const TextStyle(color: AppColors.kiwi600)),
           ],
         ),
       );
@@ -374,12 +382,12 @@ class _ReflectCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Reflect on today',
+                Text(l.todayReflectTitle,
                     style: TextStyle(
                         fontWeight: FontWeight.w600,
                         fontSize: 16,
                         color: prominent ? Colors.white : AppColors.content)),
-                Text('Learnings, mistakes, what you\'ll do differently · 5 min',
+                Text(l.todayReflectSubtitle,
                     style: TextStyle(
                         fontSize: 13,
                         color: prominent ? Colors.white : AppColors.contentSecondary)),
@@ -404,8 +412,12 @@ class _ListHeader extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 4, right: 8),
       child: Row(
         children: [
-          Text(title, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
-          const Spacer(),
+          Expanded(
+            child: Text(title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
+          ),
           if (subtitle != null)
             Text(subtitle!, style: const TextStyle(fontSize: 12, color: AppColors.contentTertiary)),
         ],
@@ -460,14 +472,13 @@ class _FreePlanNote extends ConsumerWidget {
                 Expanded(
                   child: Text(
                     left <= 0
-                        ? 'You\'ve used your ${PlanLimits.freePlanningDays} free planning days.'
-                        : left == 1
-                            ? '1 free planning day left.'
-                            : '$left free planning days left.',
+                        ? context.l10n.todayFreeDaysUsed(PlanLimits.freePlanningDays)
+                        : context.l10n.todayFreeDaysLeft(left),
                     style: const TextStyle(fontSize: 14, color: AppColors.kiwi700),
                   ),
                 ),
-                const Text('See Pro', style: TextStyle(fontWeight: FontWeight.w600, color: AppColors.kiwi600)),
+                Text(context.l10n.todaySeePro,
+                    style: const TextStyle(fontWeight: FontWeight.w600, color: AppColors.kiwi600)),
                 const Icon(Icons.chevron_right, size: 18, color: AppColors.kiwi600),
               ],
             ),

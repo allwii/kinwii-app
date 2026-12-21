@@ -10,6 +10,7 @@ import '../../core/widgets/progress_bar.dart';
 import '../../data/database.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/goal_repository.dart';
+import '../../l10n/l10n.dart';
 import '../journal/entry_widgets.dart';
 import '../paywall/pro_widgets.dart';
 import 'goal_sheet.dart';
@@ -35,6 +36,7 @@ class _GoalDetailScreenState extends ConsumerState<GoalDetailScreen> {
   Widget build(BuildContext context) {
     final goal = ref.watch(goalProvider(widget.goalId)).valueOrNull;
     if (goal == null) return Scaffold(appBar: AppBar());
+    final l = context.l10n;
 
     final stats = ref.watch(goalFocusStatsProvider(goal.id)).valueOrNull;
     final history = ref.watch(_priorityHistoryProvider(goal.id)).valueOrNull ?? [];
@@ -71,23 +73,22 @@ class _GoalDetailScreenState extends ConsumerState<GoalDetailScreen> {
                   await repo.setStatus(goal.id, GoalStatus.active);
                 case 'delete':
                   final ok = await confirm(context,
-                      title: 'Delete this goal?',
-                      message:
-                          'Its priorities and journal entries are kept, just no longer linked to a goal.');
+                      title: l.goalsDeleteTitle, message: l.goalsDeleteMessage);
                   if (!ok) return;
                   await repo.delete(goal.id);
                   if (context.mounted) context.pop();
               }
             },
             itemBuilder: (_) => [
-              const PopupMenuItem(value: 'edit', child: Text('Edit')),
+              PopupMenuItem(value: 'edit', child: Text(l.goalsMenuEdit)),
               if (goal.status == GoalStatus.active) ...[
-                const PopupMenuItem(value: 'complete', child: Text('Mark completed')),
-                const PopupMenuItem(value: 'archive', child: Text('Archive')),
+                PopupMenuItem(value: 'complete', child: Text(l.goalsMenuComplete)),
+                PopupMenuItem(value: 'archive', child: Text(l.goalsMenuArchive)),
               ] else
-                const PopupMenuItem(value: 'reactivate', child: Text('Make active again')),
-              const PopupMenuItem(
-                  value: 'delete', child: Text('Delete', style: TextStyle(color: AppColors.danger))),
+                PopupMenuItem(value: 'reactivate', child: Text(l.goalsMenuReactivate)),
+              PopupMenuItem(
+                  value: 'delete',
+                  child: Text(l.goalsMenuDelete, style: const TextStyle(color: AppColors.danger))),
             ],
           ),
         ],
@@ -99,20 +100,21 @@ class _GoalDetailScreenState extends ConsumerState<GoalDetailScreen> {
           const SizedBox(height: 8),
           Text(
             goal.status == GoalStatus.active
-                ? 'Target ${Dates.shortDate(goal.targetDate)} · ${Dates.weeksUntil(goal.targetDate)} weeks left'
+                ? l.goalsTargetWithWeeksLeft(
+                    Dates.shortDate(goal.targetDate), Dates.weeksUntil(goal.targetDate))
                 : goal.status == GoalStatus.completed
-                    ? 'Completed'
-                    : 'Archived',
+                    ? l.goalsStatusCompleted
+                    : l.goalsStatusArchived,
             style: const TextStyle(color: AppColors.contentTertiary),
           ),
           if (goal.why != null) ...[
             const SizedBox(height: 16),
-            const SectionLabel('Why it matters'),
+            SectionLabel(l.goalsWhyItMatters),
             Text(goal.why!, style: const TextStyle(fontSize: 16, height: 1.5)),
           ],
           if (goal.successCriteria != null) ...[
             const SizedBox(height: 16),
-            const SectionLabel('Success looks like'),
+            SectionLabel(l.goalsSuccessLooksLike),
             Text(goal.successCriteria!, style: const TextStyle(fontSize: 16, height: 1.5)),
           ],
           const SizedBox(height: 20),
@@ -122,9 +124,9 @@ class _GoalDetailScreenState extends ConsumerState<GoalDetailScreen> {
               children: [
                 Row(
                   children: [
-                    Expanded(child: _Metric('${weeksWithPriorities.length}', 'weeks worked on')),
-                    Expanded(child: _Metric('${weeksDone.length}', 'weeks with a win')),
-                    Expanded(child: _Metric('$pct%', 'focus done')),
+                    Expanded(child: _Metric('${weeksWithPriorities.length}', l.goalsMetricWeeksWorked)),
+                    Expanded(child: _Metric('${weeksDone.length}', l.goalsMetricWeeksWithWin)),
+                    Expanded(child: _Metric(l.goalsMetricPercent(pct), l.goalsMetricFocusDone)),
                   ],
                 ),
                 const SizedBox(height: 12),
@@ -133,16 +135,16 @@ class _GoalDetailScreenState extends ConsumerState<GoalDetailScreen> {
             ),
           ),
           const SizedBox(height: 24),
-          SectionLabel('Lessons · ${entries.length}'),
-          const Text('Everything you\'ve learned, got wrong and improved on this goal.',
-              style: TextStyle(color: AppColors.contentSecondary, fontSize: 13)),
+          SectionLabel(l.goalsLessonsHeader(entries.length)),
+          Text(l.goalsLessonsSubtitle,
+              style: const TextStyle(color: AppColors.contentSecondary, fontSize: 13)),
           const SizedBox(height: 10),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
               ChoiceChip(
-                label: const Text('All'),
+                label: Text(l.goalsFilterAll),
                 selected: _kind == null,
                 onSelected: (_) => setState(() => _kind = null),
               ),
@@ -152,14 +154,14 @@ class _GoalDetailScreenState extends ConsumerState<GoalDetailScreen> {
           ),
           const SizedBox(height: 12),
           if (filtered.isEmpty)
-            const Text('Nothing yet. Your evening reflections will fill this in.',
-                style: TextStyle(color: AppColors.contentTertiary)),
+            Text(l.goalsLessonsEmpty,
+                style: const TextStyle(color: AppColors.contentTertiary)),
           for (final e in filtered)
             Padding(padding: const EdgeInsets.only(bottom: 8), child: EntryCard(entry: e, showDate: true)),
           const SizedBox(height: 24),
-          const SectionLabel('Weekly priorities'),
+          SectionLabel(l.goalsWeeklyPriorities),
           if (byWeek.isEmpty)
-            const Text('No weekly priorities yet.', style: TextStyle(color: AppColors.contentTertiary)),
+            Text(l.goalsNoWeeklyPriorities, style: const TextStyle(color: AppColors.contentTertiary)),
           for (final week in byWeek.entries) ...[
             Padding(
               padding: const EdgeInsets.only(top: 8, bottom: 4),

@@ -9,6 +9,7 @@ import 'package:kinwii/data/repositories/task_repository.dart';
 import 'package:kinwii/features/journal/entry_widgets.dart';
 import 'package:kinwii/features/routines/routine_widgets.dart';
 import 'package:kinwii/features/tasks/task_widgets.dart';
+import 'package:kinwii/l10n/l10n.dart';
 
 /// The add/edit sheets, driven the way a person uses them.
 void main() {
@@ -29,6 +30,8 @@ void main() {
     await tester.pumpWidget(ProviderScope(
       overrides: [databaseProvider.overrideWithValue(db)],
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: Consumer(
             builder: (context, ref, _) =>
@@ -96,6 +99,8 @@ void main() {
   testWidgets('a decision can be marked long term or rushed', (tester) async {
     final picks = <bool?>[];
     await tester.pumpWidget(MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(body: LongTermChoice(value: null, onChanged: picks.add)),
     ));
     await tester.tap(find.textContaining('ong term').last);

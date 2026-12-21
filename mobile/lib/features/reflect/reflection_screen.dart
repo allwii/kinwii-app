@@ -15,6 +15,7 @@ import '../../data/repositories/journal_repository.dart';
 import '../../data/repositories/settings_repository.dart';
 import '../../data/repositories/task_repository.dart';
 import '../../services/analytics_service.dart';
+import '../../l10n/l10n.dart';
 import '../journal/entry_widgets.dart';
 import '../paywall/pro_widgets.dart';
 import '../tasks/task_widgets.dart';
@@ -29,7 +30,7 @@ class ReflectionScreen extends ConsumerStatefulWidget {
 }
 
 class _ReflectionScreenState extends ConsumerState<ReflectionScreen> {
-  static const _steps = ['Close the day', 'Write', 'Set up tomorrow'];
+  static const _stepCount = 3;
   static const _promptKinds = [
     EntryKind.learning,
     EntryKind.mistake,
@@ -116,7 +117,7 @@ class _ReflectionScreenState extends ConsumerState<ReflectionScreen> {
 
   Future<void> _next() async {
     if (_step == 1) await _saveDrafts();
-    if (_step < _steps.length - 1) {
+    if (_step < _stepCount - 1) {
       setState(() => _step++);
     } else {
       await _finish();
@@ -139,16 +140,18 @@ class _ReflectionScreenState extends ConsumerState<ReflectionScreen> {
     });
     unawaited(ref.read(reviewServiceProvider).recordMeaningfulAction());
     if (!mounted) return;
-    showSnack(context, 'Saved. Tomorrow is ready.');
+    showSnack(context, context.l10n.reflectSavedSnack);
     context.pop();
   }
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
+    final steps = [l.reflectStepCloseDay, l.reflectStepWrite, l.reflectStepTomorrow];
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(icon: const Icon(Icons.close), onPressed: () => context.pop()),
-        title: Text(Dates.isToday(widget.date) ? 'Reflect on today' : Dates.dayLabel(widget.date)),
+        title: Text(Dates.isToday(widget.date) ? l.reflectTitleToday : Dates.dayLabel(widget.date)),
         actions: [if (_step == 1) _ModeToggle()],
       ),
       body: SafeArea(
@@ -156,10 +159,13 @@ class _ReflectionScreenState extends ConsumerState<ReflectionScreen> {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-              child: _StepBar(steps: _steps, current: _step, onTap: (i) async {
-                if (_step == 1) await _saveDrafts();
-                setState(() => _step = i);
-              }),
+              child: _StepBar(
+                  steps: steps,
+                  current: _step,
+                  onTap: (i) async {
+                    if (_step == 1) await _saveDrafts();
+                    setState(() => _step = i);
+                  }),
             ),
             Expanded(
               child: AnimatedSwitcher(
@@ -176,8 +182,7 @@ class _ReflectionScreenState extends ConsumerState<ReflectionScreen> {
                       freeWriteLoaded: _freeWriteLoaded,
                       onFreeWriteChanged: () {
                         _freeWriteDebounce?.cancel();
-                        _freeWriteDebounce =
-                            Timer(const Duration(milliseconds: 600), _saveFreeWrite);
+                        _freeWriteDebounce = Timer(const Duration(milliseconds: 600), _saveFreeWrite);
                       },
                     ),
                   _ => _TomorrowStep(key: const ValueKey(2), date: widget.date, tomorrow: _tomorrow),
@@ -187,7 +192,7 @@ class _ReflectionScreenState extends ConsumerState<ReflectionScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
               child: PrimaryButton(
-                label: _step == _steps.length - 1 ? 'Finish reflection' : 'Next',
+                label: _step == _stepCount - 1 ? l.reflectFinish : l.reflectNext,
                 onPressed: _next,
               ),
             ),
@@ -226,6 +231,8 @@ class _StepBar extends StatelessWidget {
                     ),
                     const SizedBox(height: 6),
                     Text(steps[i],
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: i == current ? FontWeight.w600 : FontWeight.w400,
@@ -247,9 +254,10 @@ class _ModeToggle extends ConsumerWidget {
     final mode = ref.watch(settingsProvider).valueOrNull?.reflectionMode ?? ReflectionMode.prompts;
     final next = mode == ReflectionMode.prompts ? ReflectionMode.freeWrite : ReflectionMode.prompts;
     return TextButton(
-      onPressed: () =>
-          ref.read(settingsRepoProvider).update((s) => s.copyWith(reflectionMode: next)),
-      child: Text(mode == ReflectionMode.prompts ? 'Free write' : 'Prompts'),
+      onPressed: () => ref.read(settingsRepoProvider).update((s) => s.copyWith(reflectionMode: next)),
+      child: Text(mode == ReflectionMode.prompts
+          ? context.l10n.reflectModeFreeWrite
+          : context.l10n.reflectModePrompts),
     );
   }
 }
@@ -267,6 +275,9 @@ class _CloseDayStep extends ConsumerWidget {
     final open = tasks.where((t) => t.status == TaskStatus.open).toList();
     final done = tasks.where((t) => t.status == TaskStatus.done).toList();
     final repo = ref.read(taskRepoProvider);
+    final l = context.l10n;
+    final total = tasks.where((t) => t.status != TaskStatus.dropped).length;
+    final focusDone = done.where((t) => t.isFocus).length;
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
@@ -275,16 +286,16 @@ class _CloseDayStep extends ConsumerWidget {
         const SizedBox(height: 28),
         Text(
           done.isEmpty && open.isEmpty
-              ? 'No tasks today.'
-              : '${done.length} of ${tasks.where((t) => t.status != TaskStatus.dropped).length} done'
-                  '${done.where((t) => t.isFocus).isNotEmpty ? ' · ${done.where((t) => t.isFocus).length} focus' : ''}',
+              ? l.reflectNoTasks
+              : [
+                  l.reflectDoneOfTotal(done.length, total),
+                  if (focusDone > 0) l.reflectFocusDone(focusDone),
+                ].join(' · '),
           style: Theme.of(context).textTheme.headlineMedium,
         ),
         const SizedBox(height: 8),
         Text(
-          open.isEmpty
-              ? 'Everything is closed out. Nice.'
-              : 'Decide what happens to what\'s left. Carrying is fine. Carrying the same thing every day is a signal.',
+          open.isEmpty ? l.reflectAllClosed : l.reflectOpenTasksHelp,
           style: const TextStyle(color: AppColors.contentSecondary, height: 1.5),
         ),
         const SizedBox(height: 16),
@@ -305,16 +316,16 @@ class _CloseDayStep extends ConsumerWidget {
                         ),
                       Expanded(child: Text(t.title, style: const TextStyle(fontSize: 15))),
                       if (t.carryCount > 0)
-                        TagChip('carried ${t.carryCount}×',
+                        TagChip(l.reflectCarriedTimes(t.carryCount),
                             background: AppColors.mistakeBg, color: AppColors.mistake),
                     ],
                   ),
-                  Row(
+                  Wrap(
                     children: [
                       TextButton.icon(
                         onPressed: () => repo.setDone(t, true),
                         icon: const Icon(Icons.check, size: 18),
-                        label: const Text('Done'),
+                        label: Text(l.reflectTaskDone),
                       ),
                       TextButton.icon(
                         onPressed: () {
@@ -322,18 +333,16 @@ class _CloseDayStep extends ConsumerWidget {
                           Analytics.track('task_carried');
                         },
                         icon: const Icon(Icons.arrow_forward, size: 18),
-                        label: const Text('Tomorrow'),
+                        label: Text(l.reflectTaskTomorrow),
                       ),
                       TextButton.icon(
                         onPressed: () async {
                           final reason = await promptText(context,
-                              title: 'Drop this task?',
-                              hint: 'Why? (optional)',
-                              action: 'Drop');
+                              title: l.reflectDropTitle, hint: l.reflectDropHint, action: l.reflectTaskDrop);
                           if (reason != null) await repo.drop(t, reason: reason);
                         },
                         icon: const Icon(Icons.close, size: 18),
-                        label: const Text('Drop'),
+                        label: Text(l.reflectTaskDrop),
                         style: TextButton.styleFrom(foregroundColor: AppColors.contentSecondary),
                       ),
                     ],
@@ -344,7 +353,7 @@ class _CloseDayStep extends ConsumerWidget {
           ),
         if (done.isNotEmpty) ...[
           const SizedBox(height: 8),
-          const SectionLabel('Done today'),
+          SectionLabel(l.reflectDoneToday),
           for (final t in done)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 4),
@@ -399,6 +408,9 @@ class _WriteStep extends ConsumerWidget {
     }
 
     const kinds = _ReflectionScreenState._promptKinds;
+    final l = context.l10n;
+    // Settings already shows default prompts in the user's language.
+    String prompt(int i) => settings.prompts[i];
     final notes = entries.where((e) => e.kind == EntryKind.note).toList();
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
@@ -409,8 +421,7 @@ class _WriteStep extends ConsumerWidget {
               Icon(kinds[i].icon, size: 18, color: kinds[i].color),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(settings.prompts[i],
-                    style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
+                child: Text(prompt(i), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
               ),
             ],
           ),
@@ -420,10 +431,10 @@ class _WriteStep extends ConsumerWidget {
           _DraftField(
             controller: drafts[kinds[i]]!,
             hint: switch (kinds[i]) {
-              EntryKind.learning => 'Write as much as you like…',
-              EntryKind.mistake => 'Be honest, not harsh…',
-              EntryKind.decision => 'Skip it on a day without a real decision…',
-              _ => 'Next time, I will…',
+              EntryKind.learning => l.reflectHintLearning,
+              EntryKind.mistake => l.reflectHintMistake,
+              EntryKind.decision => l.reflectHintDecision,
+              _ => l.reflectHintImprovement,
             },
             onAdd: () async {
               final text = drafts[kinds[i]]!.text.trim();
@@ -447,7 +458,7 @@ class _WriteStep extends ConsumerWidget {
           const SizedBox(height: 28),
         ],
         if (notes.isNotEmpty) ...[
-          const SectionLabel('Notes captured today'),
+          SectionLabel(l.reflectNotesToday),
           for (final e in notes)
             Padding(padding: const EdgeInsets.only(bottom: 8), child: EntryCard(entry: e)),
         ],
@@ -483,7 +494,7 @@ class _DraftField extends StatelessWidget {
               : TextButton.icon(
                   onPressed: onAdd,
                   icon: const Icon(Icons.add, size: 18),
-                  label: const Text('Save and add another'),
+                  label: Text(context.l10n.reflectSaveAndAddAnother),
                 ),
         ),
       ],
@@ -534,7 +545,7 @@ class _FreeWriteState extends ConsumerState<_FreeWrite> {
       _suggestions = result.value.map((s) => _Suggestion(s.kind, s.text)).toList();
     });
     if (result.value.isEmpty && mounted) {
-      showSnack(context, 'Nothing clear to pull out. You can add items by hand below.');
+      showSnack(context, context.l10n.reflectSortNothing);
     }
   }
 
@@ -556,14 +567,13 @@ class _FreeWriteState extends ConsumerState<_FreeWrite> {
   @override
   Widget build(BuildContext context) {
     final aiAvailable = ref.watch(aiAvailableProvider).valueOrNull ?? false;
+    final l = context.l10n;
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
       children: [
-        const Text('Write freely about your day.',
-            style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
+        Text(l.reflectFreeWriteTitle, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
         const SizedBox(height: 4),
-        const Text('What happened, what you learned, what went wrong, what you\'d change.',
-            style: TextStyle(color: AppColors.contentSecondary)),
+        Text(l.reflectFreeWriteSubtitle, style: const TextStyle(color: AppColors.contentSecondary)),
         const SizedBox(height: 12),
         if (widget.loaded)
           TextField(
@@ -574,7 +584,7 @@ class _FreeWriteState extends ConsumerState<_FreeWrite> {
             keyboardType: TextInputType.multiline,
             textCapitalization: TextCapitalization.sentences,
             style: const TextStyle(fontSize: 17, height: 1.65),
-            decoration: const InputDecoration(hintText: 'Today…'),
+            decoration: InputDecoration(hintText: l.reflectFreeWriteHint),
           ),
         const SizedBox(height: 12),
         if (_suggestions == null)
@@ -583,7 +593,7 @@ class _FreeWriteState extends ConsumerState<_FreeWrite> {
             icon: _sorting
                 ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
                 : Icon(aiAvailable ? Icons.auto_awesome_outlined : Icons.filter_list, size: 18),
-            label: const Text('Pull out learnings, mistakes & improvements'),
+            label: Text(l.reflectSortButton),
           )
         else
           KinwiiCard(
@@ -591,11 +601,11 @@ class _FreeWriteState extends ConsumerState<_FreeWrite> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  _usedAi ? 'Suggested on your device' : 'Suggested from your words',
+                  _usedAi ? l.reflectSuggestedOnDevice : l.reflectSuggestedFromWords,
                   style: const TextStyle(fontWeight: FontWeight.w600),
                 ),
-                const Text('Tap a label to change it. Untick anything that\'s off.',
-                    style: TextStyle(fontSize: 13, color: AppColors.contentSecondary)),
+                Text(l.reflectSuggestionsHelp,
+                    style: const TextStyle(fontSize: 13, color: AppColors.contentSecondary)),
                 const SizedBox(height: 8),
                 for (final s in _suggestions!)
                   Padding(
@@ -612,7 +622,12 @@ class _FreeWriteState extends ConsumerState<_FreeWrite> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               KindChip(s.kind, onTap: () {
-                                const cycle = [EntryKind.learning, EntryKind.mistake, EntryKind.improvement, EntryKind.decision];
+                                const cycle = [
+                                  EntryKind.learning,
+                                  EntryKind.mistake,
+                                  EntryKind.improvement,
+                                  EntryKind.decision
+                                ];
                                 setState(() => s.kind = cycle[(cycle.indexOf(s.kind) + 1) % cycle.length]);
                               }),
                               const SizedBox(height: 4),
@@ -626,11 +641,12 @@ class _FreeWriteState extends ConsumerState<_FreeWrite> {
                 const SizedBox(height: 8),
                 Row(
                   children: [
-                    TextButton(onPressed: () => setState(() => _suggestions = null), child: const Text('Discard')),
+                    TextButton(
+                        onPressed: () => setState(() => _suggestions = null), child: Text(l.reflectDiscard)),
                     const Spacer(),
                     ElevatedButton(
                       onPressed: _suggestions!.any((s) => s.selected) ? _saveSuggestions : null,
-                      child: Text('Save ${_suggestions!.where((s) => s.selected).length}'),
+                      child: Text(l.reflectSaveCount(_suggestions!.where((s) => s.selected).length)),
                     ),
                   ],
                 ),
@@ -638,14 +654,14 @@ class _FreeWriteState extends ConsumerState<_FreeWrite> {
             ),
           ),
         const SizedBox(height: 20),
-        SectionLabel('Saved from today',
+        SectionLabel(l.reflectSavedFromToday,
             trailing: TextButton.icon(
               onPressed: () => showEntrySheet(context, date: widget.date),
               icon: const Icon(Icons.add, size: 16),
-              label: const Text('Add'),
+              label: Text(l.reflectAdd),
             )),
         if (widget.entries.isEmpty)
-          const Text('Nothing yet.', style: TextStyle(color: AppColors.contentTertiary)),
+          Text(l.reflectNothingYet, style: const TextStyle(color: AppColors.contentTertiary)),
         for (final e in widget.entries)
           Padding(padding: const EdgeInsets.only(bottom: 8), child: EntryCard(entry: e)),
       ],
@@ -664,16 +680,16 @@ class _TomorrowStep extends ConsumerWidget {
     final result = await ref.read(aiServiceProvider).improvementToTask(improvement.body);
     Analytics.track('ai_used', {'job': 'improvement_to_task', 'ai': result.usedAi});
     if (!context.mounted) return;
+    final l = context.l10n;
     final title = await promptText(context,
-        title: 'Task for ${Dates.isToday(date) ? 'tomorrow' : Dates.dayLabel(tomorrow)}',
+        title: Dates.isToday(date) ? l.reflectTaskForTomorrow : l.reflectTaskForDay(Dates.dayLabel(tomorrow)),
         initial: result.value,
-        action: 'Add task');
+        action: l.reflectAddTask);
     if (title == null || title.isEmpty) return;
     if (!context.mounted || !await ensureCanPlan(context, ref, tomorrow)) return;
 
     final existing = await ref.read(taskRepoProvider).day(tomorrow);
-    final focusCount =
-        existing.where((t) => t.isFocus && t.status != TaskStatus.dropped).length;
+    final focusCount = existing.where((t) => t.isFocus && t.status != TaskStatus.dropped).length;
     final id = await ref.read(taskRepoProvider).add(
           title: title,
           date: tomorrow,
@@ -690,18 +706,18 @@ class _TomorrowStep extends ConsumerWidget {
     final tasks = ref.watch(dayTasksProvider(tomorrow)).valueOrNull ?? [];
     final weekStart = Dates.weekStartKey(Dates.parse(tomorrow));
     final pMap = priorityMap(ref.watch(prioritiesProvider(weekStart)).valueOrNull ?? []);
+    final l = context.l10n;
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
       children: [
-        Text('Set up ${Dates.isToday(date) ? 'tomorrow' : Dates.dayLabel(tomorrow)}',
+        Text(Dates.isToday(date) ? l.reflectSetUpTomorrowTitle : l.reflectSetUpDay(Dates.dayLabel(tomorrow)),
             style: Theme.of(context).textTheme.headlineMedium),
         const SizedBox(height: 8),
-        const Text('Turn what you\'ll do differently into something you\'ll actually do.',
-            style: TextStyle(color: AppColors.contentSecondary, height: 1.5)),
+        Text(l.reflectTomorrowHelp, style: const TextStyle(color: AppColors.contentSecondary, height: 1.5)),
         const SizedBox(height: 16),
         if (improvements.isNotEmpty) ...[
-          const SectionLabel('Your improvements'),
+          SectionLabel(l.reflectYourImprovements),
           for (final e in improvements)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
@@ -711,7 +727,7 @@ class _TomorrowStep extends ConsumerWidget {
                     ? const Icon(Icons.check, color: AppColors.improvement, size: 18)
                     : TextButton(
                         onPressed: () => _makeTask(context, ref, e),
-                        child: const Text('Make task'),
+                        child: Text(l.reflectMakeTask),
                       ),
               ),
             ),
@@ -724,9 +740,10 @@ class _TomorrowStep extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (tasks.isEmpty)
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 8),
-                  child: Text('Nothing planned yet.', style: TextStyle(color: AppColors.contentSecondary)),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Text(l.reflectNothingPlanned,
+                      style: const TextStyle(color: AppColors.contentSecondary)),
                 ),
               for (final t in tasks) TaskTile(task: t, priority: priorityFor(t, pMap)),
               TextButton.icon(
@@ -734,7 +751,7 @@ class _TomorrowStep extends ConsumerWidget {
                     date: tomorrow,
                     focus: tasks.where((t) => t.isFocus).length < TaskRepository.maxFocusPerDay),
                 icon: const Icon(Icons.add, size: 18),
-                label: const Text('Add task'),
+                label: Text(l.reflectAddTask),
               ),
             ],
           ),
@@ -750,12 +767,12 @@ class _MoodCheck extends ConsumerWidget {
   const _MoodCheck({required this.date});
   final String date;
 
-  static const _faces = [
-    (Icons.sentiment_very_dissatisfied, 'Low'),
-    (Icons.sentiment_dissatisfied, 'Down'),
-    (Icons.sentiment_neutral, 'Okay'),
-    (Icons.sentiment_satisfied, 'Good'),
-    (Icons.sentiment_very_satisfied, 'Great'),
+  static const _icons = [
+    Icons.sentiment_very_dissatisfied,
+    Icons.sentiment_dissatisfied,
+    Icons.sentiment_neutral,
+    Icons.sentiment_satisfied,
+    Icons.sentiment_very_satisfied,
   ];
 
   @override
@@ -765,65 +782,69 @@ class _MoodCheck extends ConsumerWidget {
     final steady = day.valueOrNull?.steady;
     // Captured now: WritingField also saves in dispose(), when ref can't be used.
     final journal = ref.read(journalRepoProvider);
+    final l = context.l10n;
+    final labels = moodLabels(l);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('How was your mood today?', style: Theme.of(context).textTheme.titleLarge),
+        Text(l.reflectMoodQuestion, style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 12),
         Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            for (var i = 0; i < _faces.length; i++)
-              Semantics(
-                button: true,
-                selected: mood == i + 1,
-                label: 'Mood: ${_faces[i].$2}',
-                excludeSemantics: true,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () {
-                    journal.setMood(date, mood == i + 1 ? null : i + 1);
-                    if (mood == null) Analytics.track('mood_logged');
-                  },
-                  child: Column(
-                    children: [
-                      AnimatedContainer(
-                        duration: const Duration(milliseconds: 150),
-                        width: 54,
-                        height: 54,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: mood == i + 1 ? AppColors.kiwi400 : AppColors.surfaceAlt,
+            for (var i = 0; i < _icons.length; i++)
+              Expanded(
+                child: Semantics(
+                  button: true,
+                  selected: mood == i + 1,
+                  label: l.reflectMoodSemantics(labels[i]),
+                  excludeSemantics: true,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () {
+                      journal.setMood(date, mood == i + 1 ? null : i + 1);
+                      if (mood == null) Analytics.track('mood_logged');
+                    },
+                    child: Column(
+                      children: [
+                        AnimatedContainer(
+                          duration: const Duration(milliseconds: 150),
+                          width: 54,
+                          height: 54,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: mood == i + 1 ? AppColors.kiwi400 : AppColors.surfaceAlt,
+                          ),
+                          child: Icon(_icons[i],
+                              size: 30, color: mood == i + 1 ? Colors.white : AppColors.contentSecondary),
                         ),
-                        child: Icon(_faces[i].$1,
-                            size: 30,
-                            color: mood == i + 1 ? Colors.white : AppColors.contentSecondary),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(_faces[i].$2,
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: mood == i + 1 ? FontWeight.w600 : FontWeight.w400,
-                            color: mood == i + 1 ? AppColors.kiwi600 : AppColors.contentTertiary,
-                          )),
-                    ],
+                        const SizedBox(height: 4),
+                        Text(labels[i],
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: mood == i + 1 ? FontWeight.w600 : FontWeight.w400,
+                              color: mood == i + 1 ? AppColors.kiwi600 : AppColors.contentTertiary,
+                            )),
+                      ],
+                    ),
                   ),
                 ),
               ),
           ],
         ),
         const SizedBox(height: 20),
-        const Text('Did I stay steady under pressure?',
-            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+        Text(l.reflectSteadyQuestion, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
           children: [
             for (final (value, label) in [
-              (Steadiness.yes, 'Yes'),
-              (Steadiness.mostly, 'Mostly'),
-              (Steadiness.no, 'No'),
+              (Steadiness.yes, l.reflectSteadyYes),
+              (Steadiness.mostly, l.reflectSteadyMostly),
+              (Steadiness.no, l.reflectSteadyNo),
             ])
               ChoiceChip(
                 label: Text(label),
@@ -838,7 +859,7 @@ class _MoodCheck extends ConsumerWidget {
             key: ValueKey('mood-note-$date'),
             initialText: day.value?.moodNote ?? '',
             minLines: 1,
-            hint: 'What moved your mood? (optional)',
+            hint: l.reflectMoodNoteHint,
             onSave: (t) => journal.setMoodNote(date, t),
           ),
       ],

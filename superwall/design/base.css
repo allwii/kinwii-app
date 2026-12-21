@@ -159,11 +159,11 @@ button,
   }
 }
 
-/* iOS close: a small circle at the top-right, 44px to the finger. */
+/* iOS close: a small circle at the top trailing corner (top-right, or top-left right to left), 44px to the finger. */
 .close {
   position: absolute;
   top: var(--space-1);
-  right: 10px;
+  inset-inline-end: 10px;
   z-index: 10;
   display: flex;
   width: 44px;

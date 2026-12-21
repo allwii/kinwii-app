@@ -5,6 +5,7 @@ import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../data/repositories/settings_repository.dart';
+import '../l10n/l10n.dart';
 
 /// Local reminders: morning plan, evening reflection, Sunday review.
 /// Permission is only requested when the user turns reminders on.
@@ -16,8 +17,6 @@ class NotificationService {
   static String? _pendingRoute;
 
   static const _channelId = 'kinwii_reminders';
-  static const _channelName = 'Kinwii Reminders';
-  static const _channelDesc = 'Planning, reflection and weekly review reminders';
 
   static const _morningId = 100;
   static const _eveningId = 200;
@@ -96,19 +95,22 @@ class NotificationService {
   Future<void> apply(AppSettings s) async {
     await _plugin.cancelAll();
     if (!s.remindersConfigured) return;
+    // Scheduled text is fixed when scheduled; main() reschedules at every
+    // launch, so it follows a change of device language.
+    final l = L10n.current;
     if (s.morning.enabled) {
-      await _daily(_morningId, s.morning.time, 'Plan your day',
-          'Pick today\'s focus. Two minutes is enough.', '/today');
+      await _daily(_morningId, s.morning.time, l.notifyMorningTitle,
+          l.notifyMorningBody, '/today');
     }
     if (s.evening.enabled) {
-      await _daily(_eveningId, s.evening.time, 'Time to reflect',
-          'What did you learn today? What will you do differently?', '/reflect');
+      await _daily(_eveningId, s.evening.time, l.notifyEveningTitle,
+          l.notifyEveningBody, '/reflect');
     }
     if (s.weekly.enabled) {
       await _plugin.zonedSchedule(
         id: _weeklyId,
-        title: 'Weekly review',
-        body: 'Look back on your week and plan the next one.',
+        title: l.notifyWeeklyTitle,
+        body: l.notifyWeeklyBody,
         scheduledDate: _next(s.weekly.time, weekday: DateTime.sunday),
         notificationDetails: _details,
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
@@ -132,13 +134,13 @@ class NotificationService {
     );
   }
 
-  NotificationDetails get _details => const NotificationDetails(
+  NotificationDetails get _details => NotificationDetails(
         android: AndroidNotificationDetails(
           _channelId,
-          _channelName,
-          channelDescription: _channelDesc,
+          L10n.current.notifyChannelName,
+          channelDescription: L10n.current.notifyChannelDescription,
         ),
-        iOS: DarwinNotificationDetails(),
+        iOS: const DarwinNotificationDetails(),
       );
 
   tz.TZDateTime _next(TimeOfDay time, {int? weekday}) {

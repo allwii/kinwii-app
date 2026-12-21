@@ -6,6 +6,7 @@ import '../../core/utils/dates.dart';
 import '../../core/widgets/common.dart';
 import '../../data/database.dart';
 import '../../data/providers.dart';
+import '../../l10n/l10n.dart';
 import '../../services/analytics_service.dart';
 import '../paywall/pro_widgets.dart';
 
@@ -57,19 +58,19 @@ class _GoalSheetState extends ConsumerState<_GoalSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(widget.goal == null ? 'New goal' : 'Edit goal',
+        Text(widget.goal == null ? l.goalsSheetNewTitle : l.goalsSheetEditTitle,
             style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 16),
         TextField(
           controller: _title,
           autofocus: widget.goal == null,
           textCapitalization: TextCapitalization.sentences,
-          decoration: const InputDecoration(
-              labelText: 'Goal', hintText: 'e.g. Get my first 10 paying customers'),
+          decoration: InputDecoration(labelText: l.goalsFieldGoal, hintText: l.goalsFieldGoalHint),
         ),
         const SizedBox(height: 12),
         TextField(
@@ -77,7 +78,7 @@ class _GoalSheetState extends ConsumerState<_GoalSheet> {
           minLines: 1,
           maxLines: 4,
           textCapitalization: TextCapitalization.sentences,
-          decoration: const InputDecoration(labelText: 'Why it matters (optional)'),
+          decoration: InputDecoration(labelText: l.goalsFieldWhy),
         ),
         const SizedBox(height: 12),
         TextField(
@@ -85,17 +86,16 @@ class _GoalSheetState extends ConsumerState<_GoalSheet> {
           minLines: 1,
           maxLines: 3,
           textCapitalization: TextCapitalization.sentences,
-          decoration: const InputDecoration(
-              labelText: 'Success looks like… (optional)',
-              hintText: 'How will you know you got there?'),
+          decoration: InputDecoration(
+              labelText: l.goalsFieldSuccess, hintText: l.goalsFieldSuccessHint),
         ),
         const SizedBox(height: 12),
         ListTile(
           contentPadding: EdgeInsets.zero,
           leading: const Icon(Icons.event_outlined, color: AppColors.contentSecondary),
-          title: const Text('Target date'),
-          subtitle: Text(
-              '${Dates.shortDate(_target)} · ${Dates.weeksUntil(_target)} weeks from now'),
+          title: Text(l.goalsTargetDate),
+          subtitle:
+              Text(l.goalsTargetDateSubtitle(Dates.shortDate(_target), Dates.weeksUntil(_target))),
           onTap: () async {
             final picked = await showDatePicker(
               context: context,
@@ -107,7 +107,7 @@ class _GoalSheetState extends ConsumerState<_GoalSheet> {
           },
         ),
         const SizedBox(height: 16),
-        PrimaryButton(label: widget.goal == null ? 'Create goal' : 'Save', onPressed: _save),
+        PrimaryButton(label: widget.goal == null ? l.goalsCreate : l.goalsSave, onPressed: _save),
       ],
     );
   }

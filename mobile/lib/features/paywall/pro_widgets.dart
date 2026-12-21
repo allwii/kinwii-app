@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 
 import '../../data/plan_limits.dart';
 import '../../data/providers.dart';
+import '../../l10n/l10n.dart';
 import '../../services/subscription_service.dart';
 
 /// Pro's colours: Kinwii's kiwi green deepening to forest, with a lime accent.
@@ -17,17 +18,35 @@ class ProStyle {
 
 /// What Pro unlocks.
 enum ProBenefit {
-  goals(Icons.flag_outlined, 'Unlimited goals', 'Work on every goal at once'),
-  days(Icons.all_inclusive, 'Unlimited days', 'Plan and reflect every day, no limit'),
-  routines(Icons.repeat, 'Routines', 'Unlimited daily routines, tracked week by week'),
-  insights(Icons.insights_outlined, 'Insights', 'See what keeps getting pushed, week by week'),
-  prompts(Icons.edit_note, 'Your prompts', 'Ask yourself your own reflection questions'),
-  ai(Icons.auto_awesome_outlined, 'AI summaries', 'A private summary of your week, on your phone');
+  goals(Icons.flag_outlined),
+  days(Icons.all_inclusive),
+  routines(Icons.repeat),
+  insights(Icons.insights_outlined),
+  prompts(Icons.edit_note),
+  ai(Icons.auto_awesome_outlined);
 
-  const ProBenefit(this.icon, this.shortTitle, this.title);
+  const ProBenefit(this.icon);
   final IconData icon;
-  final String shortTitle;
-  final String title;
+
+  /// The feature's name, short enough for a small tile.
+  String shortTitle(AppLocalizations l) => switch (this) {
+        goals => l.proBenefitGoalsShort,
+        days => l.proBenefitDaysShort,
+        routines => l.proBenefitRoutinesShort,
+        insights => l.proBenefitInsightsShort,
+        prompts => l.proBenefitPromptsShort,
+        ai => l.proBenefitAiShort,
+      };
+
+  /// One line on what the feature gives.
+  String title(AppLocalizations l) => switch (this) {
+        goals => l.proBenefitGoals,
+        days => l.proBenefitDays,
+        routines => l.proBenefitRoutines,
+        insights => l.proBenefitInsights,
+        prompts => l.proBenefitPrompts,
+        ai => l.proBenefitAi,
+      };
 
   /// AI summaries are only listed on phones that can run them.
   static List<ProBenefit> visible({required bool aiAvailable}) =>
@@ -76,7 +95,7 @@ class ProEyebrow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Text(
-        text.toUpperCase(),
+        L10n.upper(text),
         style: const TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.w800,
@@ -136,9 +155,10 @@ class ProBenefitIcons extends StatelessWidget {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    b.shortTitle,
+                    b.shortTitle(context.l10n),
                     textAlign: TextAlign.center,
                     maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(fontSize: 11, color: Colors.white.withValues(alpha: 0.85)),
                   ),
                 ],
@@ -157,33 +177,34 @@ class ProUpsellCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return _ProCardFrame(
       onTap: onTap,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
+          Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    ProEyebrow('Kinwii Pro'),
-                    SizedBox(height: 6),
-                    Text('Turn every goal into real progress',
-                        style: TextStyle(
+                    const ProEyebrow('Kinwii Pro'),
+                    const SizedBox(height: 6),
+                    Text(l.proUpsellTitle,
+                        style: const TextStyle(
                             fontSize: 22, fontWeight: FontWeight.w700, color: Colors.white, height: 1.25)),
                   ],
                 ),
               ),
-              SizedBox(width: 12),
-              _ProArtwork(),
+              const SizedBox(width: 12),
+              const _ProArtwork(),
             ],
           ),
           const SizedBox(height: 8),
           Text(
-            'More goals, unlimited planning days, and insights from your reflections.',
+            l.proUpsellBody,
             style: TextStyle(fontSize: 14, height: 1.4, color: Colors.white.withValues(alpha: 0.85)),
           ),
           const SizedBox(height: 18),
@@ -193,13 +214,18 @@ class ProUpsellCard extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.symmetric(vertical: 13),
             decoration: const ShapeDecoration(color: Colors.white, shape: StadiumBorder()),
-            child: const Row(
+            child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text('See Pro plans',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: ProStyle.forest)),
-                SizedBox(width: 8),
-                Icon(Icons.arrow_forward, size: 18, color: ProStyle.forest),
+                Flexible(
+                  child: Text(l.proSeePlans,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                          fontSize: 16, fontWeight: FontWeight.w600, color: ProStyle.forest)),
+                ),
+                const SizedBox(width: 8),
+                const Icon(Icons.arrow_forward, size: 18, color: ProStyle.forest),
               ],
             ),
           ),
@@ -216,7 +242,8 @@ class ProMemberCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (title, detail, badge) = _describe(status);
+    final l = context.l10n;
+    final (title, detail, badge) = _describe(status, l);
     return _ProCardFrame(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -246,7 +273,7 @@ class ProMemberCard extends StatelessWidget {
           const SizedBox(height: 16),
           Container(height: 1, color: Colors.white.withValues(alpha: 0.18)),
           const SizedBox(height: 14),
-          Text('Everything in Pro is unlocked',
+          Text(l.proMemberUnlocked,
               style: TextStyle(
                   fontSize: 13, fontWeight: FontWeight.w600, color: Colors.white.withValues(alpha: 0.9))),
           const SizedBox(height: 12),
@@ -256,28 +283,30 @@ class ProMemberCard extends StatelessWidget {
     );
   }
 
-  static (String, String?, String) _describe(ProStatus s) {
+  static (String, String?, String) _describe(ProStatus s, AppLocalizations l) {
     if (!s.active && s.testingUnlock) {
-      return ('Unlocked for testing', 'Every Pro feature is open in this debug build.', 'Testing');
+      return (l.proTestingTitle, l.proTestingDetail, l.proBadgeTesting);
     }
-    if (!s.active) return ('Pro', null, 'Active');
+    // 'Pro' is the plan's name: never translated.
+    if (!s.active) return ('Pro', null, l.proBadgeActive);
     final date = s.expires == null ? null : DateFormat.yMMMMd().format(s.expires!);
     final yearly = s.plan == ProPlan.yearly;
+    final plan = yearly ? l.proYearlyPlan : l.proMonthlyPlan;
     if (s.isTrial) {
       return (
-        yearly ? 'Yearly plan' : 'Monthly plan',
+        plan,
         date == null
             ? null
             : s.willRenew
-                ? 'Free trial until $date, then renews ${yearly ? 'yearly' : 'monthly'}'
-                : 'Free trial ends $date',
-        'Free trial',
+                ? (yearly ? l.proTrialRenewsYearly(date) : l.proTrialRenewsMonthly(date))
+                : l.proTrialEnds(date),
+        l.proBadgeTrial,
       );
     }
     return (
-      yearly ? 'Yearly plan' : 'Monthly plan',
-      date == null ? null : (s.willRenew ? 'Renews $date' : 'Ends $date'),
-      s.willRenew ? 'Active' : 'Ending',
+      plan,
+      date == null ? null : (s.willRenew ? l.proRenews(date) : l.proEnds(date)),
+      s.willRenew ? l.proBadgeActive : l.proBadgeEnding,
     );
   }
 }

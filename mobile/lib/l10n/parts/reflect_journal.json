@@ -1,0 +1,440 @@
+{
+  "reflectStepCloseDay": "Close the day",
+  "@reflectStepCloseDay": {
+    "description": "Evening reflection, step 1 of 3 label in a progress bar (one of three equal-width columns, small text). Step where you mark today's tasks done, move them or drop them. Keep very short, 1-3 words."
+  },
+  "reflectStepWrite": "Write",
+  "@reflectStepWrite": {
+    "description": "Evening reflection, step 2 of 3 label in a progress bar (one of three narrow columns). Step where you write learnings, mistakes, improvements. One word."
+  },
+  "reflectStepTomorrow": "Set up tomorrow",
+  "@reflectStepTomorrow": {
+    "description": "Evening reflection, step 3 of 3 label in a progress bar (one of three narrow columns). Step where you plan tomorrow's tasks. Keep very short, 1-3 words."
+  },
+  "reflectTitleToday": "Reflect on today",
+  "@reflectTitleToday": {
+    "description": "Screen title (app bar) of the evening reflection when reflecting on the current day. Short."
+  },
+  "reflectNext": "Next",
+  "@reflectNext": {
+    "description": "Bottom button that goes to the next step of the evening reflection. One word."
+  },
+  "reflectFinish": "Finish reflection",
+  "@reflectFinish": {
+    "description": "Bottom button on the last step; saves and closes the evening reflection. Short."
+  },
+  "reflectSavedSnack": "Saved. Tomorrow is ready.",
+  "@reflectSavedSnack": {
+    "description": "Brief confirmation shown after finishing the evening reflection: everything is saved and tomorrow's plan is in place. Tone: calm, plain, second person, never hype."
+  },
+  "reflectModeFreeWrite": "Free write",
+  "@reflectModeFreeWrite": {
+    "description": "App bar text button that switches the writing step from guided questions to one open text field. 1-2 words."
+  },
+  "reflectModePrompts": "Prompts",
+  "@reflectModePrompts": {
+    "description": "App bar text button that switches the writing step back to guided reflection questions. One word."
+  },
+  "reflectNoTasks": "No tasks today.",
+  "@reflectNoTasks": {
+    "description": "Heading on the 'Close the day' step when the day had no tasks."
+  },
+  "reflectDoneOfTotal": "{total, plural, =1{{done} of 1 done} other{{done} of {total} done}}",
+  "@reflectDoneOfTotal": {
+    "description": "Large heading on the 'Close the day' step: how many of the day's tasks were completed, e.g. '3 of 5 done'. done = completed tasks, total = tasks not dropped.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "reflectFocusDone": "{count, plural, =1{1 focus} other{{count} focus}}",
+  "@reflectFocusDone": {
+    "description": "Appended after the done count heading with a ' · ' separator: how many completed tasks were 'focus' tasks (the day's most important tasks). E.g. '3 of 5 done · 2 focus'. Very short.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reflectAllClosed": "Everything is closed out. Nice.",
+  "@reflectAllClosed": {
+    "description": "Shown on the 'Close the day' step when no tasks are left open. Quiet, warm acknowledgement. Tone: calm, plain, second person, never hype."
+  },
+  "reflectOpenTasksHelp": "Decide what happens to what's left. Carrying is fine. Carrying the same thing every day is a signal.",
+  "@reflectOpenTasksHelp": {
+    "description": "Guidance under the task count when some tasks are still open: choose done, move to tomorrow or drop. 'Carrying' = moving a task to the next day; repeatedly carrying the same task is a sign something is off. Gentle, non-judgemental. Tone: calm, plain, second person, never hype."
+  },
+  "reflectCarriedTimes": "{count, plural, =1{carried 1×} other{carried {count}×}}",
+  "@reflectCarriedTimes": {
+    "description": "Small tag on a task: how many times it has been moved ('carried') to the next day. Keep very short.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reflectTaskDone": "Done",
+  "@reflectTaskDone": {
+    "description": "Small button under an open task: mark it completed. One word."
+  },
+  "reflectTaskTomorrow": "Tomorrow",
+  "@reflectTaskTomorrow": {
+    "description": "Small button under an open task: move it to tomorrow. One word."
+  },
+  "reflectTaskDrop": "Drop",
+  "@reflectTaskDrop": {
+    "description": "Small button under an open task, and the confirm button of the drop dialog: deliberately give up the task (not delete it). One word."
+  },
+  "reflectDropTitle": "Drop this task?",
+  "@reflectDropTitle": {
+    "description": "Title of a dialog asking whether to drop (deliberately abandon) a task, with an optional reason field."
+  },
+  "reflectDropHint": "Why? (optional)",
+  "@reflectDropHint": {
+    "description": "Placeholder in the drop-task dialog's text field for the reason the task is dropped."
+  },
+  "reflectDoneToday": "Done today",
+  "@reflectDoneToday": {
+    "description": "Small section label above the list of tasks completed today."
+  },
+  "reflectHintLearning": "Write as much as you like…",
+  "@reflectHintLearning": {
+    "description": "Placeholder in the text field under the 'what did I learn' question. Invites open writing. Tone: calm, plain, second person, never hype."
+  },
+  "reflectHintMistake": "Be honest, not harsh…",
+  "@reflectHintMistake": {
+    "description": "Placeholder in the text field under the 'what went wrong' question. Encourages honesty without self-criticism. Tone: calm, plain, second person, never hype."
+  },
+  "reflectHintImprovement": "Next time, I will…",
+  "@reflectHintImprovement": {
+    "description": "Placeholder under the 'what will I do differently' question; a sentence starter the user continues in first person."
+  },
+  "reflectHintDecision": "Skip it on a day without a real decision…",
+  "@reflectHintDecision": {
+    "description": "Placeholder under the 'what did I decide' question: it's fine to leave this empty if no real decision was made today."
+  },
+  "reflectSaveAndAddAnother": "Save and add another",
+  "@reflectSaveAndAddAnother": {
+    "description": "Small button under a reflection text field: saves what was typed as an entry and clears the field for another one."
+  },
+  "reflectNotesToday": "Notes captured today",
+  "@reflectNotesToday": {
+    "description": "Small section label above notes the user jotted during the day."
+  },
+  "reflectFreeWriteTitle": "Write freely about your day.",
+  "@reflectFreeWriteTitle": {
+    "description": "Heading of the free-write mode (one open text field instead of questions). Tone: calm, plain, second person, never hype."
+  },
+  "reflectFreeWriteSubtitle": "What happened, what you learned, what went wrong, what you'd change.",
+  "@reflectFreeWriteSubtitle": {
+    "description": "Subtitle under the free-write heading suggesting what to write about. Tone: calm, plain, second person, never hype."
+  },
+  "reflectFreeWriteHint": "Today…",
+  "@reflectFreeWriteHint": {
+    "description": "Placeholder of the large free-write text field; a gentle sentence starter."
+  },
+  "reflectSortButton": "Pull out learnings, mistakes & improvements",
+  "@reflectSortButton": {
+    "description": "Button under the free-write text: finds learnings, mistakes and improvements in what you wrote (on the device) and suggests them as separate entries. Button text; may wrap to two lines."
+  },
+  "reflectSortNothing": "Nothing clear to pull out. You can add items by hand below.",
+  "@reflectSortNothing": {
+    "description": "Brief message when no learnings/mistakes/improvements could be found in the free-write text."
+  },
+  "reflectSuggestedOnDevice": "Suggested on your device",
+  "@reflectSuggestedOnDevice": {
+    "description": "Heading of the suggestions card when on-device AI found the items (nothing left the phone)."
+  },
+  "reflectSuggestedFromWords": "Suggested from your words",
+  "@reflectSuggestedFromWords": {
+    "description": "Heading of the suggestions card when simple keyword matching (no AI) found the items."
+  },
+  "reflectSuggestionsHelp": "Tap a label to change it. Untick anything that's off.",
+  "@reflectSuggestionsHelp": {
+    "description": "Help text in the suggestions card: tapping the kind label cycles it (learning, mistake...), unchecking a box excludes that item."
+  },
+  "reflectDiscard": "Discard",
+  "@reflectDiscard": {
+    "description": "Button that throws away all suggestions without saving. One word."
+  },
+  "reflectSaveCount": "{count, plural, =1{Save 1} other{Save {count}}}",
+  "@reflectSaveCount": {
+    "description": "Button that saves the checked suggestions as entries; shows how many will be saved. Short.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reflectSavedFromToday": "Saved from today",
+  "@reflectSavedFromToday": {
+    "description": "Section label above the entries already saved for this day."
+  },
+  "reflectAdd": "Add",
+  "@reflectAdd": {
+    "description": "Small button next to a section label: add a journal entry by hand. One word."
+  },
+  "reflectNothingYet": "Nothing yet.",
+  "@reflectNothingYet": {
+    "description": "Shown when no entries are saved for this day yet."
+  },
+  "reflectSetUpTomorrowTitle": "Set up tomorrow",
+  "@reflectSetUpTomorrowTitle": {
+    "description": "Large heading of the last reflection step when reflecting on today: plan tomorrow."
+  },
+  "reflectSetUpDay": "Set up {day}",
+  "@reflectSetUpDay": {
+    "description": "Large heading of the last reflection step when reflecting on a past day: plan the following day. day = a short day name/date such as 'Tue, Mar 4'.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "reflectTomorrowHelp": "Turn what you'll do differently into something you'll actually do.",
+  "@reflectTomorrowHelp": {
+    "description": "Subtitle of the 'set up tomorrow' step: convert your improvement notes into real tasks. Tone: calm, plain, second person, never hype."
+  },
+  "reflectYourImprovements": "Your improvements",
+  "@reflectYourImprovements": {
+    "description": "Section label above today's improvement entries ('what I'll do differently')."
+  },
+  "reflectMakeTask": "Make task",
+  "@reflectMakeTask": {
+    "description": "Small button beside an improvement entry: turns it into a task for tomorrow. Very short."
+  },
+  "reflectTaskForTomorrow": "Task for tomorrow",
+  "@reflectTaskForTomorrow": {
+    "description": "Title of a dialog to edit a new task (created from an improvement) for tomorrow."
+  },
+  "reflectTaskForDay": "Task for {day}",
+  "@reflectTaskForDay": {
+    "description": "Title of a dialog to edit a new task for a given day. day = a short day name/date such as 'Tue, Mar 4'.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "reflectAddTask": "Add task",
+  "@reflectAddTask": {
+    "description": "Button / dialog confirm: adds a task to the next day's plan. Short."
+  },
+  "reflectNothingPlanned": "Nothing planned yet.",
+  "@reflectNothingPlanned": {
+    "description": "Shown in the next day's task card when it has no tasks."
+  },
+  "reflectMoodQuestion": "How was your mood today?",
+  "@reflectMoodQuestion": {
+    "description": "Question above five mood faces at the start of the evening reflection. Gentle, natural question to the user."
+  },
+  "reflectMoodLow": "Low",
+  "@reflectMoodLow": {
+    "description": "Mood scale 1 of 5 (worst), label under a face icon; also shown on a day's journal page. One short word; five labels share one row."
+  },
+  "reflectMoodDown": "Down",
+  "@reflectMoodDown": {
+    "description": "Mood scale 2 of 5, label under a face icon. One short word; five labels share one row."
+  },
+  "reflectMoodOkay": "Okay",
+  "@reflectMoodOkay": {
+    "description": "Mood scale 3 of 5 (neutral), label under a face icon. One short word; five labels share one row."
+  },
+  "reflectMoodGood": "Good",
+  "@reflectMoodGood": {
+    "description": "Mood scale 4 of 5, label under a face icon. One short word; five labels share one row."
+  },
+  "reflectMoodGreat": "Great",
+  "@reflectMoodGreat": {
+    "description": "Mood scale 5 of 5 (best), label under a face icon. One short word; five labels share one row."
+  },
+  "reflectMoodSemantics": "Mood: {mood}",
+  "@reflectMoodSemantics": {
+    "description": "Screen-reader label for a mood face button. mood = one of the mood labels (Low, Down, Okay, Good, Great).",
+    "placeholders": {
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
+  "reflectSteadyQuestion": "Did I stay steady under pressure?",
+  "@reflectSteadyQuestion": {
+    "description": "Reflection question (first person, to yourself): did you stay calm and composed when things got hard today? Natural self-question."
+  },
+  "reflectSteadyYes": "Yes",
+  "@reflectSteadyYes": {
+    "description": "Answer chip for 'Did I stay steady under pressure?'. One word."
+  },
+  "reflectSteadyMostly": "Mostly",
+  "@reflectSteadyMostly": {
+    "description": "Answer chip for 'Did I stay steady under pressure?'. One word."
+  },
+  "reflectSteadyNo": "No",
+  "@reflectSteadyNo": {
+    "description": "Answer chip for 'Did I stay steady under pressure?'. One word."
+  },
+  "reflectMoodNoteHint": "What moved your mood? (optional)",
+  "@reflectMoodNoteHint": {
+    "description": "Placeholder of an optional text field: what affected your mood today."
+  },
+  "journalHintLearning": "What did you learn or realise?",
+  "@journalHintLearning": {
+    "description": "Placeholder of the entry text field when the entry kind is 'learning'. Second person question."
+  },
+  "journalHintMistake": "What went wrong? Be honest, not harsh.",
+  "@journalHintMistake": {
+    "description": "Placeholder of the entry text field when the kind is 'mistake'. Encourages honesty without self-criticism."
+  },
+  "journalHintImprovement": "What will you do differently?",
+  "@journalHintImprovement": {
+    "description": "Placeholder of the entry text field when the kind is 'improvement'."
+  },
+  "journalHintNote": "Anything worth remembering",
+  "@journalHintNote": {
+    "description": "Placeholder of the entry text field when the kind is a plain 'note'."
+  },
+  "journalHintDecision": "What did you decide, and why?",
+  "@journalHintDecision": {
+    "description": "Placeholder of the entry text field when the kind is 'decision'."
+  },
+  "journalDelete": "Delete",
+  "@journalDelete": {
+    "description": "Button in the entry editor that deletes the entry. One word."
+  },
+  "journalSave": "Save",
+  "@journalSave": {
+    "description": "Button in the entry editor that saves the entry. One word."
+  },
+  "journalMetaLongTerm": "thought long term",
+  "@journalMetaLongTerm": {
+    "description": "Small lowercase tag under a decision entry: the decision was thought through for the long term. Items are joined with ' · '. Very short."
+  },
+  "journalMetaRushed": "rushed",
+  "@journalMetaRushed": {
+    "description": "Small lowercase tag under a decision entry: the decision was rushed. Very short."
+  },
+  "journalMetaTurnedIntoTask": "turned into a task",
+  "@journalMetaTurnedIntoTask": {
+    "description": "Small lowercase tag under an entry that was turned into a task. Short."
+  },
+  "journalThoughtItThrough": "I thought it through:",
+  "@journalThoughtItThrough": {
+    "description": "Label (first person) before two chips 'Long term' / 'Rushed' that describe how a decision was made."
+  },
+  "journalLongTerm": "Long term",
+  "@journalLongTerm": {
+    "description": "Chip: the decision was made with the long term in mind. 1-2 words."
+  },
+  "journalRushed": "Rushed",
+  "@journalRushed": {
+    "description": "Chip: the decision was rushed. One word."
+  },
+  "journalReflect": "Reflect",
+  "@journalReflect": {
+    "description": "App bar button on a day's journal page: start the evening reflection for that day. One word."
+  },
+  "journalEditReflection": "Edit",
+  "@journalEditReflection": {
+    "description": "App bar button on a day's journal page when the day is already reflected on: reopen the reflection to edit. One word."
+  },
+  "journalTasksDone": "{count, plural, =1{Tasks · 1 done} other{Tasks · {count} done}}",
+  "@journalTasksDone": {
+    "description": "Small uppercase-style section label on a day's journal page: the tasks of the day, with how many were done.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "journalTaskDropped": "{title} — dropped: {reason}",
+  "@journalTaskDropped": {
+    "description": "A dropped task in a day's task list, with the reason it was dropped. title and reason are user-written text.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "journalMood": "Mood",
+  "@journalMood": {
+    "description": "Section label on a day's journal page showing the mood logged that evening. One word."
+  },
+  "journalSteadyYes": "stayed steady",
+  "@journalSteadyYes": {
+    "description": "Shown after the mood (joined with ' · '): you stayed steady under pressure that day. Lowercase, short."
+  },
+  "journalSteadyMostly": "mostly steady",
+  "@journalSteadyMostly": {
+    "description": "Shown after the mood: you mostly stayed steady under pressure. Lowercase, short."
+  },
+  "journalSteadyNo": "not steady",
+  "@journalSteadyNo": {
+    "description": "Shown after the mood: you did not stay steady under pressure. Lowercase, short."
+  },
+  "journalSectionJournal": "Journal",
+  "@journalSectionJournal": {
+    "description": "Section label above the day's free-written journal text. One word."
+  },
+  "journalAddEntry": "Add entry",
+  "@journalAddEntry": {
+    "description": "Button at the bottom of a day's journal page: add a journal entry. Short."
+  },
+  "journalTitle": "Journal",
+  "@journalTitle": {
+    "description": "Large title of the Journal tab, where everything you've written lives. One word."
+  },
+  "journalSearchHint": "Search everything you've written",
+  "@journalSearchHint": {
+    "description": "Placeholder of the search field on the Journal tab."
+  },
+  "journalWeeklyReviews": "Weekly reviews",
+  "@journalWeeklyReviews": {
+    "description": "Filter chip on the Journal tab: show only weekly reviews. Short."
+  },
+  "journalNothingMatches": "Nothing matches.",
+  "@journalNothingMatches": {
+    "description": "Empty state when search/filters on the Journal tab find nothing."
+  },
+  "journalEmpty": "Your reflections will live here.\nWrite your first one tonight.",
+  "@journalEmpty": {
+    "description": "Empty state of the Journal tab before anything is written. Two short lines separated by a line break; keep the line break. Tone: calm, plain, second person, never hype."
+  },
+  "journalMoreEntries": "{count, plural, =1{+ 1 more} other{+ {count} more}}",
+  "@journalMoreEntries": {
+    "description": "Small text under a day card: how many more entries that day has beyond those shown.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "journalWeeklyEmpty": "Your weekly reviews will live here.",
+  "@journalWeeklyEmpty": {
+    "description": "Empty state of the Journal tab's weekly reviews filter. Tone: calm, plain, second person, never hype."
+  },
+  "journalWeekOf": "Week of {date}",
+  "@journalWeekOf": {
+    "description": "Heading of a weekly review card. date = the week's label such as 'Mar 3'.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "journalQuoted": "“{text}”",
+  "@journalQuoted": {
+    "description": "Wraps a user's written intention in quotation marks. Use your language's normal quotation marks.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  }
+}

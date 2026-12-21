@@ -10,6 +10,7 @@ import '../../core/widgets/kinwii_card.dart';
 import '../../data/database.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/week_repository.dart';
+import '../../l10n/l10n.dart';
 import '../tasks/task_widgets.dart';
 import 'priority_sheet.dart';
 
@@ -39,6 +40,7 @@ class WeekScreen extends ConsumerWidget {
     final reviewed = week.valueOrNull?.reviewedAt != null;
     final isPast = weekStart.compareTo(thisWeek) < 0;
     final isLateInWeek = weekStart == thisWeek && Dates.parse(today).weekday >= DateTime.saturday;
+    final l = context.l10n;
 
     void goWeek(int delta) {
       ref.read(_selectedWeekProvider.notifier).state = Dates.addDaysKey(weekStart, 7 * delta);
@@ -62,12 +64,13 @@ class WeekScreen extends ConsumerWidget {
                             style: Theme.of(context).textTheme.headlineMedium),
                         Text(
                           weekStart == thisWeek
-                              ? 'This week'
+                              ? l.weekThisWeek
                               : weekStart == Dates.addDaysKey(thisWeek, 7)
-                                  ? 'Next week'
+                                  ? l.weekNextWeek
                                   : isPast
-                                      ? 'Tap to go to this week'
-                                      : 'Upcoming',
+                                      ? l.weekTapToGoToThisWeek
+                                      : l.weekUpcoming,
+                          textAlign: TextAlign.center,
                           style: const TextStyle(fontSize: 12, color: AppColors.contentTertiary),
                         ),
                       ],
@@ -87,46 +90,46 @@ class WeekScreen extends ConsumerWidget {
                     KinwiiCard(
                       color: AppColors.kiwi400,
                       onTap: () => context.push('/week/review?week=$weekStart'),
-                      child: const Row(
+                      child: Row(
                         children: [
-                          Icon(Icons.auto_stories_outlined, color: Colors.white),
-                          SizedBox(width: 12),
+                          const Icon(Icons.auto_stories_outlined, color: Colors.white),
+                          const SizedBox(width: 12),
                           Expanded(
-                            child: Text('Weekly review & plan · 15 min',
-                                style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
+                            child: Text(l.weekReviewBanner,
+                                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
                           ),
-                          Icon(Icons.chevron_right, color: Colors.white),
+                          const Icon(Icons.chevron_right, color: Colors.white),
                         ],
                       ),
                     ),
                   ],
                   const SizedBox(height: 16),
-                  const SectionLabel('Intention'),
+                  SectionLabel(l.weekIntentionLabel),
                   if (week.hasValue)
                     WritingField(
                       key: ValueKey('week-intention-$weekStart'),
                       initialText: week.value?.intention ?? '',
                       minLines: 1,
-                      hint: 'What is this week about?',
+                      hint: l.weekIntentionHint,
                       onSave: (t) => weekRepo.setIntention(weekStart, t),
                     ),
                   const SizedBox(height: 20),
                   SectionLabel(
-                    'Priorities',
+                    l.weekPrioritiesLabel,
                     trailing: priorities.length < WeekRepository.maxPriorities
                         ? TextButton.icon(
                             onPressed: () => showPrioritySheet(context, weekStart: weekStart),
                             icon: const Icon(Icons.add, size: 16),
-                            label: const Text('Add'),
+                            label: Text(l.weekAdd),
                           )
                         : null,
                   ),
                   if (priorities.isEmpty)
                     KinwiiCard(
                       onTap: () => context.push('/week/plan?week=$weekStart'),
-                      child: const Text(
-                        'No priorities yet. Pick 1–3 outcomes that would make this week a win.',
-                        style: TextStyle(color: AppColors.contentSecondary),
+                      child: Text(
+                        l.weekNoPriorities,
+                        style: const TextStyle(color: AppColors.contentSecondary),
                       ),
                     ),
                   for (final p in priorities)
@@ -139,7 +142,7 @@ class WeekScreen extends ConsumerWidget {
                       ),
                     ),
                   const SizedBox(height: 20),
-                  const SectionLabel('Days'),
+                  SectionLabel(l.weekDaysLabel),
                   _DayStrip(
                     weekStart: weekStart,
                     selected: selectedDay,
@@ -165,7 +168,7 @@ class WeekScreen extends ConsumerWidget {
                                 onPressed: () => context.push(reflected.contains(selectedDay)
                                     ? '/journal/day/$selectedDay'
                                     : '/reflect?date=$selectedDay'),
-                                child: Text(reflected.contains(selectedDay) ? 'Journal' : 'Reflect'),
+                                child: Text(reflected.contains(selectedDay) ? l.weekJournalButton : l.weekReflectButton),
                               ),
                           ],
                         ),
@@ -174,7 +177,7 @@ class WeekScreen extends ConsumerWidget {
                         TextButton.icon(
                           onPressed: () => showTaskSheet(context, ref, date: selectedDay),
                           icon: const Icon(Icons.add, size: 18),
-                          label: const Text('Add task'),
+                          label: Text(l.weekAddTask),
                         ),
                       ],
                     ),
@@ -185,19 +188,19 @@ class WeekScreen extends ConsumerWidget {
                   if (reviewed)
                     KinwiiCard(
                       onTap: () => context.push('/week/review?week=$weekStart'),
-                      child: const Row(
+                      child: Row(
                         children: [
-                          Icon(Icons.check_circle, color: AppColors.kiwi400),
-                          SizedBox(width: 12),
-                          Expanded(child: Text('Week reviewed')),
-                          Text('Open', style: TextStyle(color: AppColors.kiwi600)),
+                          const Icon(Icons.check_circle, color: AppColors.kiwi400),
+                          const SizedBox(width: 12),
+                          Expanded(child: Text(l.weekReviewed)),
+                          Text(l.weekOpen, style: const TextStyle(color: AppColors.kiwi600)),
                         ],
                       ),
                     )
                   else if (!isLateInWeek && !isPast)
                     OutlinedButton(
                       onPressed: () => context.push('/week/review?week=$weekStart'),
-                      child: const Text('Review this week'),
+                      child: Text(l.weekReviewThisWeek),
                     ),
                 ],
               ),
@@ -221,6 +224,7 @@ class _PriorityCard extends ConsumerWidget {
     final active = tasks.where((t) => t.status != TaskStatus.dropped).toList();
     final done = active.where((t) => t.status == TaskStatus.done).length;
     final isDone = p.status == PriorityStatus.done;
+    final l = context.l10n;
 
     return KinwiiCard(
       onTap: () => showPrioritySheet(context, weekStart: weekStart, priority: p),
@@ -249,8 +253,8 @@ class _PriorityCard extends ConsumerWidget {
                 Text(
                   [
                     if (item.goal != null) item.goal!.title,
-                    if (active.isNotEmpty) '$done/${active.length} tasks',
-                    if (p.doneDefinition != null) 'Done: ${p.doneDefinition}',
+                    if (active.isNotEmpty) l.weekPriorityTasks(done, active.length),
+                    if (p.doneDefinition != null) l.weekPriorityDoneDefinition(p.doneDefinition!),
                   ].join(' · '),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
@@ -308,7 +312,7 @@ class _DayStrip extends StatelessWidget {
         ),
         child: Column(
           children: [
-            Text(DateFormat('E').format(date).substring(0, 1),
+            Text(DateFormat.E().dateSymbols.STANDALONENARROWWEEKDAYS[date.weekday % 7],
                 style: TextStyle(
                     fontSize: 12, fontWeight: FontWeight.w500, color: isSel ? Colors.white : AppColors.contentSecondary)),
             const SizedBox(height: 2),
@@ -347,6 +351,7 @@ class _LaterSectionState extends ConsumerState<_LaterSection> {
   @override
   Widget build(BuildContext context) {
     final later = ref.watch(laterTasksProvider).valueOrNull ?? [];
+    final l = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -356,19 +361,22 @@ class _LaterSectionState extends ConsumerState<_LaterSection> {
             padding: const EdgeInsets.symmetric(vertical: 4),
             child: Row(
               children: [
-                Text('LATER · ${later.length}',
-                    style: const TextStyle(
+                Flexible(
+                  child: Text(L10n.upper(l.weekLaterHeader(later.length)),
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                         letterSpacing: 0.8,
-                        color: AppColors.contentTertiary)),
+                          color: AppColors.contentTertiary)),
+                ),
                 Icon(_open ? Icons.expand_less : Icons.expand_more,
                     size: 18, color: AppColors.contentTertiary),
                 const Spacer(),
                 TextButton.icon(
                   onPressed: () => showTaskSheet(context, ref),
                   icon: const Icon(Icons.add, size: 16),
-                  label: const Text('Add'),
+                  label: Text(l.weekAdd),
                 ),
               ],
             ),
@@ -378,10 +386,10 @@ class _LaterSectionState extends ConsumerState<_LaterSection> {
           KinwiiCard(
             padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
             child: later.isEmpty
-                ? const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 8),
-                    child: Text('Ideas and tasks without a day land here.',
-                        style: TextStyle(color: AppColors.contentSecondary)),
+                ? Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: Text(l.weekLaterEmpty,
+                        style: const TextStyle(color: AppColors.contentSecondary)),
                   )
                 : Column(children: [for (final t in later) TaskTile(task: t)]),
           ),

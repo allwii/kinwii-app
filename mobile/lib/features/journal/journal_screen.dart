@@ -10,6 +10,7 @@ import '../../core/widgets/kinwii_card.dart';
 import '../../data/database.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/journal_repository.dart';
+import '../../l10n/l10n.dart';
 
 /// Filter used as a provider key. Kinds are a sorted comma-joined string so
 /// equal filters compare equal (Sets compare by identity).
@@ -67,13 +68,13 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
               sliver: SliverList.list(
                 children: [
-                  Text('Journal', style: Theme.of(context).textTheme.headlineLarge),
+                  Text(context.l10n.journalTitle, style: Theme.of(context).textTheme.headlineLarge),
                   const SizedBox(height: 12),
                   TextField(
                     controller: _search,
                     onChanged: (v) => setState(() => _query = v),
                     decoration: InputDecoration(
-                      hintText: 'Search everything you\'ve written',
+                      hintText: context.l10n.journalSearchHint,
                       prefixIcon: const Icon(Icons.search),
                       suffixIcon: _query.isEmpty
                           ? null
@@ -104,7 +105,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                             ),
                           ),
                         ChoiceChip(
-                          label: const Text('Weekly reviews'),
+                          label: Text(context.l10n.journalWeeklyReviews),
                           selected: _weekly,
                           onSelected: (v) => setState(() {
                             _weekly = v;
@@ -161,9 +162,7 @@ class _DayList extends ConsumerWidget {
         if (days.isEmpty) {
           return SliverToBoxAdapter(
             child: EmptyState(
-              message: filtering
-                  ? 'Nothing matches.'
-                  : 'Your reflections will live here.\nWrite your first one tonight.',
+              message: filtering ? context.l10n.journalNothingMatches : context.l10n.journalEmpty,
             ),
           );
         }
@@ -197,8 +196,8 @@ class _DayCard extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: Text(Dates.longDayLabel(day.date),
-                    style: const TextStyle(fontWeight: FontWeight.w600)),
+                child:
+                    Text(Dates.longDayLabel(day.date), style: const TextStyle(fontWeight: FontWeight.w600)),
               ),
               if (day.day?.reflectedAt != null)
                 const Icon(Icons.edit_note, size: 18, color: AppColors.kiwi500),
@@ -206,12 +205,13 @@ class _DayCard extends StatelessWidget {
           ),
           if (!compact && intention != null) ...[
             const SizedBox(height: 6),
-            Text('“$intention”',
+            Text(context.l10n.journalQuoted(intention),
                 style: const TextStyle(color: AppColors.contentSecondary, fontStyle: FontStyle.italic)),
           ],
           if (!compact && freeWrite != null) ...[
             const SizedBox(height: 8),
-            Text(freeWrite, maxLines: 4, overflow: TextOverflow.ellipsis, style: const TextStyle(height: 1.5)),
+            Text(freeWrite,
+                maxLines: 4, overflow: TextOverflow.ellipsis, style: const TextStyle(height: 1.5)),
           ],
           if (day.entries.isNotEmpty) ...[
             const SizedBox(height: 10),
@@ -236,7 +236,7 @@ class _DayCard extends StatelessWidget {
                 ),
               ),
             if (!compact && day.entries.length > 4)
-              Text('+ ${day.entries.length - 4} more',
+              Text(context.l10n.journalMoreEntries(day.entries.length - 4),
                   style: const TextStyle(fontSize: 12, color: AppColors.contentTertiary)),
           ],
         ],
@@ -260,8 +260,8 @@ class _WeeklyList extends ConsumerWidget {
                 .any((t) => t.toLowerCase().contains(q)))
         .toList();
     if (weeks.isEmpty) {
-      return const SliverToBoxAdapter(
-        child: EmptyState(message: 'Your weekly reviews will live here.'),
+      return SliverToBoxAdapter(
+        child: EmptyState(message: context.l10n.journalWeeklyEmpty),
       );
     }
     return SliverPadding(
@@ -276,13 +276,12 @@ class _WeeklyList extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Week of ${Dates.weekLabel(w.weekStart)}',
+                Text(context.l10n.journalWeekOf(Dates.weekLabel(w.weekStart)),
                     style: const TextStyle(fontWeight: FontWeight.w600)),
                 if (w.intention != null) ...[
                   const SizedBox(height: 6),
-                  Text('“${w.intention}”',
-                      style: const TextStyle(
-                          color: AppColors.contentSecondary, fontStyle: FontStyle.italic)),
+                  Text(context.l10n.journalQuoted(w.intention!),
+                      style: const TextStyle(color: AppColors.contentSecondary, fontStyle: FontStyle.italic)),
                 ],
                 if (w.reviewText != null) ...[
                   const SizedBox(height: 8),
@@ -297,4 +296,3 @@ class _WeeklyList extends ConsumerWidget {
     );
   }
 }
-

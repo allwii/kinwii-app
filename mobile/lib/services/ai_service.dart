@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import '../data/database.dart';
+import '../l10n/l10n.dart';
 
 /// On-device AI with a template fallback.
 ///
@@ -34,6 +35,37 @@ class AiService {
     }
     return _available!;
   }
+
+  /// The app language in English (e.g. "German"), for the model's
+  /// instructions: it writes plans and summaries in the user's language.
+  static String get appLanguage {
+    final l = L10n.locale;
+    if (l.languageCode == 'zh') {
+      return l.scriptCode == 'Hant' ? 'Traditional Chinese' : 'Simplified Chinese';
+    }
+    if (l.languageCode == 'pt') {
+      return l.countryCode == 'PT' ? 'European Portuguese' : 'Brazilian Portuguese';
+    }
+    return _languageNames[l.languageCode] ?? 'English';
+  }
+
+  static const _languageNames = {
+    'en': 'English', 'ar': 'Arabic', 'bn': 'Bangla', 'ca': 'Catalan',
+    'cs': 'Czech', 'da': 'Danish', 'de': 'German', 'el': 'Greek',
+    'es': 'Spanish', 'fi': 'Finnish', 'fr': 'French', 'gu': 'Gujarati',
+    'he': 'Hebrew', 'hi': 'Hindi', 'hr': 'Croatian', 'hu': 'Hungarian',
+    'id': 'Indonesian', 'it': 'Italian', 'ja': 'Japanese', 'kn': 'Kannada',
+    'ko': 'Korean', 'ml': 'Malayalam', 'mr': 'Marathi', 'ms': 'Malay',
+    'nb': 'Norwegian', 'nl': 'Dutch', 'or': 'Odia', 'pa': 'Punjabi',
+    'pl': 'Polish', 'ro': 'Romanian', 'ru': 'Russian', 'sk': 'Slovak',
+    'sl': 'Slovenian', 'sv': 'Swedish', 'ta': 'Tamil', 'te': 'Telugu',
+    'th': 'Thai', 'tr': 'Turkish', 'uk': 'Ukrainian', 'ur': 'Urdu',
+    'vi': 'Vietnamese',
+  };
+
+  static String get _writeInAppLanguage => ' Write everything in $appLanguage.';
+  static const _writeInTheirLanguage =
+      ' Write in the same language the person wrote in.';
 
   /// Ask the model for a list of `{kind, text}` items.
   Future<List<AiItem>?> _generate(String job, String instructions, String prompt) async {
@@ -69,7 +101,7 @@ class AiService {
   }) async {
     final items = await _generate(
       'priorities',
-      'You help people turn a big goal into this week\'s priorities.',
+      'You help people turn a big goal into this week\'s priorities.$_writeInAppLanguage',
       [
         'Goal: $goal',
         'Return $count priorities.',
@@ -85,37 +117,14 @@ class AiService {
 
   static List<String> _templatePriorities(
       String goal, String? category, int count) {
+    final l = L10n.current;
     final templates = switch (category) {
-      'business' => [
-          'Talk to 5 potential customers',
-          'Ship one small piece of the product',
-          'Set up one way to reach new people',
-        ],
-      'skill' => [
-          'Practice 4 focused sessions',
-          'Finish one lesson, chapter or module',
-          'Make one small thing using the skill',
-        ],
-      'fitness' => [
-          'Complete 3 workouts',
-          'Sleep 7+ hours on 5 nights',
-          'Plan and prep healthy meals',
-        ],
-      'career' => [
-          'Finish one visible piece of work',
-          'Have one career conversation',
-          'Learn one thing that moves you up',
-        ],
-      'money' => [
-          'Review every expense from last week',
-          'Move money to savings or debt',
-          'Cut or renegotiate one cost',
-        ],
-      _ => [
-          'Take the first concrete step on "$goal"',
-          'Block 3 focused sessions for it',
-          'Remove one thing that gets in the way',
-        ],
+      'business' => [l.aiPriorityBusiness1, l.aiPriorityBusiness2, l.aiPriorityBusiness3],
+      'skill' => [l.aiPrioritySkill1, l.aiPrioritySkill2, l.aiPrioritySkill3],
+      'fitness' => [l.aiPriorityFitness1, l.aiPriorityFitness2, l.aiPriorityFitness3],
+      'career' => [l.aiPriorityCareer1, l.aiPriorityCareer2, l.aiPriorityCareer3],
+      'money' => [l.aiPriorityMoney1, l.aiPriorityMoney2, l.aiPriorityMoney3],
+      _ => [l.aiPriorityAny1(goal), l.aiPriorityAny2, l.aiPriorityAny3],
     };
     return templates.take(count).toList();
   }
@@ -129,7 +138,8 @@ class AiService {
       'You read a person\'s end-of-day journal and pull out what matters. '
           'Each sentence of the journal goes in at most one list. Write each '
           'item as one short first-person sentence, keeping their words where '
-          'possible. Never invent anything that is not in the text.',
+          'possible. Never invent anything that is not in the text.'
+          '$_writeInTheirLanguage',
       text,
     );
     if (items != null) {
@@ -164,22 +174,41 @@ class AiService {
       r'\b(learned|learnt|realized|realised|noticed|discovered|found out|turns out|understood|lesson|insight)',
       caseSensitive: false);
 
+  /// The same keyword lists in the app's language (translated stems,
+  /// matched anywhere since many languages have no word spaces). Null in
+  /// English, where the lists above already apply.
+  static RegExp? _localWords(String Function(AppLocalizations) pick) {
+    if (L10n.locale.languageCode == 'en') return null;
+    final words = pick(L10n.current)
+        .split('|')
+        .map((w) => w.trim())
+        // Short Latin stems ("i", "to") would match almost any sentence.
+        .where((w) => w.isNotEmpty && !(RegExp(r'^[a-z ]+$', caseSensitive: false).hasMatch(w) && w.length < 3))
+        .map(RegExp.escape);
+    if (words.isEmpty) return null;
+    return RegExp('(${words.join('|')})', caseSensitive: false, unicode: true);
+  }
+
+  static bool _has(RegExp english, String Function(AppLocalizations) pick, String s) =>
+      english.hasMatch(s) || (_localWords(pick)?.hasMatch(s) ?? false);
+
   /// Keyword-based fallback: splits into sentences and tags the ones that
   /// clearly read as a learning, mistake or improvement.
   static List<({EntryKind kind, String text})> _heuristicSort(String text) {
     final sentences = text
-        .split(RegExp(r'(?<=[.!?])\s+|\n+'))
+        .split(RegExp(r'(?<=[.!?؟।۔])\s+|(?<=[。！？])|\n+'))
         .map((s) => s.trim())
-        .where((s) => s.length > 8);
+        // CJK sentences are short in characters.
+        .where((s) => s.runes.length > 4);
     final result = <({EntryKind kind, String text})>[];
     for (final s in sentences) {
-      final kind = _decideWords.hasMatch(s)
+      final kind = _has(_decideWords, (l) => l.aiKeywordsDecision, s)
           ? EntryKind.decision
-          : _learnWords.hasMatch(s)
+          : _has(_learnWords, (l) => l.aiKeywordsLearning, s)
           ? EntryKind.learning
-          : _mistakeWords.hasMatch(s)
+          : _has(_mistakeWords, (l) => l.aiKeywordsMistake, s)
               ? EntryKind.mistake
-              : _improveWords.hasMatch(s)
+              : _has(_improveWords, (l) => l.aiKeywordsImprovement, s)
                   ? EntryKind.improvement
                   : null;
       if (kind != null) result.add((kind: kind, text: s));
@@ -193,7 +222,7 @@ class AiService {
     final items = await _generate(
       'task',
       'Turn a person\'s note about what they will do differently into one '
-          'concrete task for tomorrow.',
+          'concrete task for tomorrow.$_writeInTheirLanguage',
       improvement,
     );
     final ai = items?.firstOrNull?.text;
@@ -202,12 +231,16 @@ class AiService {
   }
 
   static String _templateTask(String improvement) {
-    var t = improvement.trim().split(RegExp(r'(?<=[.!?])\s')).first;
+    var t = improvement.trim().split(RegExp(r'(?<=[.!?؟।۔])\s|(?<=[。！？])')).first;
     t = t.replaceFirst(
         RegExp(r"^(next time,?\s*|tomorrow,?\s*|i will\s+|i'll\s+|i should\s+|i need to\s+|i'm going to\s+|going to\s+)+",
             caseSensitive: false),
         '');
-    t = t.replaceAll(RegExp(r'[.!]+$'), '');
+    final local = _localWords((l) => l.aiTaskPrefixes);
+    if (local != null) {
+      t = t.replaceFirst(RegExp('^(${local.pattern}[,，、]?\\s*)+', caseSensitive: false, unicode: true), '');
+    }
+    t = t.replaceAll(RegExp(r'[.!。！।۔]+$'), '');
     if (t.isEmpty) return improvement.trim();
     return t[0].toUpperCase() + t.substring(1);
   }
@@ -232,7 +265,7 @@ class AiService {
     final items = await _generate(
       'week',
       'You help a person review their week, calmly and honestly, grounded '
-          'only in the data given.',
+          'only in the data given.$_writeInAppLanguage',
       [
         'Priorities: ${priorities.join('; ')}',
         'Focus tasks done: $focusDone of $focusPlanned',

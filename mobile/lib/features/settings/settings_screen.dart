@@ -14,6 +14,7 @@ import '../../core/widgets/common.dart';
 import '../../data/plan_limits.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/settings_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../services/analytics_service.dart';
 import '../../services/subscription_service.dart';
 import '../paywall/pro_widgets.dart';
@@ -83,7 +84,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
       Analytics.track('notif_permission_result', {'granted': granted, 'where': 'settings'});
       await _readNotificationStatus();
       if (!granted) {
-        if (mounted) showSnack(context, 'Notifications are off for Kinwii. Turn them on in Settings.');
+        if (mounted) showSnack(context, context.l10n.settingsNotificationsDenied);
         return;
       }
     }
@@ -101,13 +102,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
     final pro = ref.watch(proStatusProvider);
     final aiAvailable = ref.watch(aiServiceProvider).isAvailable();
     final remindersOn = s.remindersConfigured && _notificationsAllowed != false;
+    final l = context.l10n;
 
     return Scaffold(
       backgroundColor: AppColors.background,
       body: CustomScrollView(
         slivers: [
-          const SliverAppBar.large(
-            title: Text('Settings'),
+          SliverAppBar.large(
+            title: Text(l.settingsTitle),
             backgroundColor: AppColors.background,
             surfaceTintColor: Colors.transparent,
           ),
@@ -127,17 +129,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
 
                 // --- Reminders ---
                 _Section(
-                  header: 'Reminders',
+                  header: l.settingsReminders,
                   footer: _notificationsAllowed == false
                       ? _FooterWithAction(
-                          text: 'Notifications are off for Kinwii.',
-                          action: 'Open Settings',
+                          text: l.settingsNotificationsOff,
+                          action: l.settingsOpenSettings,
                           onTap: () => launchUrl(Uri.parse('app-settings:')),
                         )
-                      : const _FooterText('A short nudge to plan your day, one to reflect, and one for your weekly review.'),
+                      : _FooterText(l.settingsRemindersFooter),
                   children: [
                     _ReminderRow(
-                      title: 'Plan your day',
+                      title: l.settingsReminderPlan,
                       icon: Icons.wb_sunny,
                       tint: const Color(0xFFD97706),
                       reminder: s.morning,
@@ -146,7 +148,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
                       onTime: () => _pickTime(s.morning, (x, r) => x.copyWith(morning: r)),
                     ),
                     _ReminderRow(
-                      title: 'Evening reflection',
+                      title: l.settingsReminderEvening,
                       icon: Icons.nightlight_round,
                       tint: const Color(0xFF6366F1),
                       reminder: s.evening,
@@ -155,8 +157,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
                       onTime: () => _pickTime(s.evening, (x, r) => x.copyWith(evening: r)),
                     ),
                     _ReminderRow(
-                      title: 'Weekly review',
-                      subtitle: 'Sundays',
+                      title: l.settingsReminderWeekly,
+                      subtitle: l.settingsReminderWeeklyDay,
                       icon: Icons.auto_stories,
                       tint: AppColors.kiwi500,
                       reminder: s.weekly,
@@ -169,21 +171,22 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
 
                 // --- Reflection ---
                 _Section(
-                  header: 'Reflection',
-                  footer: const _FooterText(
-                      'Check your mood and answer four questions each evening, or write freely and let Kinwii pull out your learnings, mistakes, improvements and decisions.'),
+                  header: l.settingsReflection,
+                  footer: _FooterText(l.settingsReflectionFooter),
                   children: [
                     _Row(
                       icon: Icons.edit_note,
                       tint: const Color(0xFF0284C7),
-                      title: 'Reflection style',
-                      value: s.reflectionMode == ReflectionMode.prompts ? 'Prompts' : 'Free write',
+                      title: l.settingsReflectionStyle,
+                      value: s.reflectionMode == ReflectionMode.prompts
+                          ? l.settingsReflectionStylePrompts
+                          : l.settingsReflectionStyleFree,
                       onTap: () => _pickReflectionMode(s.reflectionMode),
                     ),
                     _Row(
                       icon: Icons.format_quote,
                       tint: const Color(0xFF7C3AED),
-                      title: 'Reflection prompts',
+                      title: l.settingsReflectionPrompts,
                       badge: pro.isPro ? null : const ProBadge(),
                       onTap: () => pro.isPro ? _editPrompts(s) : showPaywall(ref, ProPlacement.customPrompts),
                     ),
@@ -196,32 +199,33 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
                   builder: (context, snap) {
                     final ai = snap.data == true;
                     return _Section(
-                      header: 'Privacy',
-                      footer: _FooterText(
-                        '${_canLock ? 'Opening Kinwii asks for Face ID or your passcode. ' : 'Set a passcode on this phone to lock Kinwii. '}'
-                        '${ai ? 'AI runs on this phone; nothing you write is sent anywhere. ' : ''}'
-                        'Usage data is which screens are used, never what you write.',
-                      ),
+                      header: l.settingsPrivacy,
+                      // Whole sentences, joined: each stands on its own in any language.
+                      footer: _FooterText([
+                        _canLock ? l.settingsPrivacyLockOn : l.settingsPrivacyLockUnavailable,
+                        if (ai) l.settingsPrivacyAi,
+                        l.settingsPrivacyUsage,
+                      ].join(' ')),
                       children: [
                         _SwitchRow(
                           icon: Icons.face,
                           tint: const Color(0xFF16A34A),
-                          title: 'Lock with Face ID',
+                          title: l.settingsLockFaceId,
                           value: s.lockEnabled && _canLock,
                           onChanged: _canLock ? _setLock : null,
                         ),
                         _SwitchRow(
                           icon: Icons.auto_awesome,
                           tint: const Color(0xFF9333EA),
-                          title: 'On-device AI',
-                          subtitle: ai ? null : 'Not available on this phone',
+                          title: l.settingsOnDeviceAi,
+                          subtitle: ai ? null : l.settingsAiUnavailable,
                           value: s.aiEnabled && ai,
                           onChanged: ai ? (v) => _update((x) => x.copyWith(aiEnabled: v)) : null,
                         ),
                         _SwitchRow(
                           icon: Icons.bar_chart,
                           tint: const Color(0xFF2563EB),
-                          title: 'Share usage data',
+                          title: l.settingsShareUsage,
                           value: s.analyticsEnabled,
                           onChanged: (v) async {
                             await _update((x) => x.copyWith(analyticsEnabled: v));
@@ -235,20 +239,19 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
 
                 // --- Data ---
                 _Section(
-                  header: 'Your data',
-                  footer: const _FooterText(
-                      'Everything stays on this phone and is included in your iCloud or Google device backup. Export a copy any time.'),
+                  header: l.settingsYourData,
+                  footer: _FooterText(l.settingsDataFooter),
                   children: [
                     _Row(
                       icon: Icons.ios_share,
                       tint: const Color(0xFF0D9488),
-                      title: 'Export my data',
+                      title: l.settingsExport,
                       onTap: _export,
                     ),
                     _Row(
                       icon: Icons.download,
                       tint: const Color(0xFF64748B),
-                      title: 'Import from backup',
+                      title: l.settingsImport,
                       onTap: () => importBackup(context, ref),
                     ),
                   ],
@@ -256,13 +259,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
 
                 // --- Support ---
                 _Section(
-                  header: 'Support',
+                  header: l.settingsSupport,
                   children: [
-                    _Row(icon: Icons.mail, tint: AppColors.kiwi500, title: 'Send feedback', onTap: _sendFeedback),
+                    _Row(icon: Icons.mail, tint: AppColors.kiwi500, title: l.settingsSendFeedback, onTap: _sendFeedback),
                     _Row(
                       icon: Icons.star,
                       tint: const Color(0xFFEA580C),
-                      title: 'Rate Kinwii',
+                      title: l.settingsRate,
                       external: true,
                       onTap: () => launchUrl(
                           Uri.parse(Platform.isIOS ? '$_appStoreUrl?action=write-review' : _playStoreUrl),
@@ -271,29 +274,28 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
                     _Row(
                       icon: Icons.ios_share,
                       tint: const Color(0xFFDB2777),
-                      title: 'Share Kinwii',
+                      title: l.settingsShare,
                       onTap: () => SharePlus.instance.share(ShareParams(
-                          text: 'Kinwii: plan your week, focus your day, learn from every day.\n'
-                              '${Platform.isIOS ? _appStoreUrl : _playStoreUrl}')),
+                          text: '${l.settingsShareText}\n${Platform.isIOS ? _appStoreUrl : _playStoreUrl}')),
                     ),
                   ],
                 ),
 
                 // --- About ---
                 _Section(
-                  header: 'About',
+                  header: l.settingsAbout,
                   children: [
                     _Row(
                       icon: Icons.description,
                       tint: const Color(0xFF64748B),
-                      title: 'Terms of Use',
+                      title: l.settingsTerms,
                       external: true,
                       onTap: () => launchUrl(Uri.parse(termsUrl)),
                     ),
                     _Row(
                       icon: Icons.back_hand,
                       tint: const Color(0xFF64748B),
-                      title: 'Privacy Policy',
+                      title: l.settingsPrivacyPolicy,
                       external: true,
                       onTap: () => launchUrl(Uri.parse(privacyUrl)),
                     ),
@@ -306,9 +308,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
                       SelectableText('Kinwii $_version',
                           style: const TextStyle(fontSize: 13, color: AppColors.contentTertiary)),
                       const SizedBox(height: 4),
-                      const Text('Your journal stays on this phone. No account, no ads.',
+                      Text(l.settingsFooterTagline,
                           textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 13, color: AppColors.contentTertiary)),
+                          style: const TextStyle(fontSize: 13, color: AppColors.contentTertiary)),
                     ],
                   ),
                 ),
@@ -324,10 +326,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
   Widget _purchaseLinks() {
     final planned = ref.watch(plannedDayCountProvider).valueOrNull ?? 0;
     final left = (PlanLimits.freePlanningDays - planned).clamp(0, PlanLimits.freePlanningDays);
+    final l = context.l10n;
     return Column(
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+        Wrap(
+          alignment: WrapAlignment.center,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             TextButton(
               onPressed: _restoring ? null : _restore,
@@ -338,7 +342,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
                     const SizedBox(width: 12, height: 12, child: CircularProgressIndicator(strokeWidth: 1.5)),
                     const SizedBox(width: 6),
                   ],
-                  const Text('Restore Purchases', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500)),
+                  Text(l.settingsRestorePurchases, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500)),
                 ],
               ),
             ),
@@ -346,15 +350,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
               const Text('·', style: TextStyle(color: AppColors.contentTertiary)),
               TextButton(
                 onPressed: () => ref.read(proStatusProvider.notifier).redeemCode(),
-                child: const Text('Redeem Code', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500)),
+                child: Text(l.settingsRedeemCode, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500)),
               ),
             ],
           ],
         ),
         Text(
           left == 0
-              ? 'All ${PlanLimits.freePlanningDays} free planning days used · 1 goal on the free plan'
-              : '$left of ${PlanLimits.freePlanningDays} free planning days left · 1 goal on the free plan',
+              ? l.settingsFreeDaysUsed(PlanLimits.freePlanningDays)
+              : l.settingsFreeDaysLeft(left, PlanLimits.freePlanningDays),
           textAlign: TextAlign.center,
           style: const TextStyle(fontSize: 13, color: AppColors.contentTertiary),
         ),
@@ -363,13 +367,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
   }
 
   Widget _testingSection(ProStatus pro) => _Section(
-        header: 'Testing',
-        footer: const _FooterText('Test builds only. Opens every Pro feature without buying.'),
+        header: context.l10n.settingsTesting,
+        footer: _FooterText(context.l10n.settingsTestingFooter),
         children: [
           _SwitchRow(
             icon: Icons.bug_report,
             tint: const Color(0xFF64748B),
-            title: 'Unlock Pro',
+            title: context.l10n.settingsTestingUnlock,
             value: pro.testingUnlock,
             onChanged: (v) => ref.read(proStatusProvider.notifier).setTestingUnlock(v),
           ),
@@ -380,9 +384,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
     setState(() => _restoring = true);
     try {
       final found = await ref.read(proStatusProvider.notifier).restore();
-      if (mounted) showSnack(context, found ? 'Kinwii Pro is restored.' : 'No Kinwii Pro purchase found for this account.');
+      if (mounted) showSnack(context, found ? context.l10n.settingsProRestored : context.l10n.settingsProNotFound);
     } catch (_) {
-      if (mounted) showSnack(context, 'Couldn\'t restore purchases. Try again later.');
+      if (mounted) showSnack(context, context.l10n.settingsRestoreFailed);
     } finally {
       if (mounted) setState(() => _restoring = false);
     }
@@ -396,17 +400,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
   }
 
   Future<void> _pickReflectionMode(ReflectionMode current) async {
+    final l = context.l10n;
     final picked = await showKinwiiSheet<ReflectionMode>(
       context,
       Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text('Reflection style', style: Theme.of(context).textTheme.titleLarge),
+          Text(l.settingsReflectionStyle, style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 8),
           for (final (mode, title, detail) in [
-            (ReflectionMode.prompts, 'Answer prompts', 'Four questions: what you learned, what went wrong, what you\'ll do differently, and what you decided.'),
-            (ReflectionMode.freeWrite, 'Write freely', 'A blank page. Kinwii pulls out the learnings, mistakes and improvements.'),
+            (ReflectionMode.prompts, l.settingsStylePromptsTitle, l.settingsStylePromptsDetail),
+            (ReflectionMode.freeWrite, l.settingsStyleFreeTitle, l.settingsStyleFreeDetail),
           ])
             ListTile(
               contentPadding: EdgeInsets.zero,
@@ -433,7 +438,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
       }),
     );
     if (!await launchUrl(uri) && mounted) {
-      showSnack(context, 'No mail app found. Write to $_feedbackEmail from any email app.');
+      showSnack(context, context.l10n.settingsNoMailApp(_feedbackEmail));
     }
   }
 
@@ -445,13 +450,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
     try {
       final file = await ref.read(backupServiceProvider).exportToFile();
       Analytics.track('data_exported');
-      await SharePlus.instance.share(ShareParams(files: [XFile(file.path)], subject: 'Kinwii backup'));
+      await SharePlus.instance.share(ShareParams(files: [XFile(file.path)], subject: L10n.current.settingsBackupSubject));
     } catch (e) {
-      if (mounted) showSnack(context, 'Export failed: $e');
+      if (mounted) showSnack(context, context.l10n.settingsExportFailed('$e'));
     }
   }
 
   Future<void> _editPrompts(AppSettings s) async {
+    final l = context.l10n;
     final controllers = [for (final p in s.prompts) TextEditingController(text: p)];
     final saved = await showKinwiiSheet<bool>(
       context,
@@ -459,10 +465,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text('Reflection prompts', style: Theme.of(context).textTheme.titleLarge),
+          Text(l.settingsReflectionPrompts, style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 4),
-          const Text('The four questions you answer each evening: a learning, a mistake, an improvement, a decision.',
-              style: TextStyle(color: AppColors.contentSecondary)),
+          Text(l.settingsPromptsIntro,
+              style: const TextStyle(color: AppColors.contentSecondary)),
           const SizedBox(height: 16),
           for (final c in controllers) ...[
             TextField(controller: c, textCapitalization: TextCapitalization.sentences),
@@ -476,10 +482,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
                     controllers[i].text = defaultPrompts[i];
                   }
                 },
-                child: const Text('Reset'),
+                child: Text(l.settingsReset),
               ),
               const Spacer(),
-              ElevatedButton(onPressed: () => Navigator.pop(context, true), child: const Text('Save')),
+              ElevatedButton(onPressed: () => Navigator.pop(context, true), child: Text(l.settingsSave)),
             ],
           ),
         ],
@@ -497,10 +503,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
 
 /// Pick a backup file and replace all data with it. Also used by onboarding.
 Future<bool> importBackup(BuildContext context, WidgetRef ref) async {
+  final l = context.l10n;
   final ok = await confirm(context,
-      title: 'Import a backup?',
-      message: 'This replaces everything currently in Kinwii with the backup\'s contents.',
-      action: 'Choose file',
+      title: l.settingsImportTitle,
+      message: l.settingsImportMessage,
+      action: l.settingsImportAction,
       destructive: false);
   if (!ok) return false;
   try {
@@ -511,12 +518,12 @@ Future<bool> importBackup(BuildContext context, WidgetRef ref) async {
     final settings = await ref.read(settingsRepoProvider).load();
     await ref.read(notificationServiceProvider).apply(settings);
     Analytics.track('data_imported');
-    if (context.mounted) showSnack(context, 'Backup imported.');
+    if (context.mounted) showSnack(context, l.settingsImported);
     return true;
   } on FormatException catch (e) {
     if (context.mounted) showSnack(context, e.message);
   } catch (e) {
-    if (context.mounted) showSnack(context, 'Import failed: $e');
+    if (context.mounted) showSnack(context, l.settingsImportFailed('$e'));
   }
   return false;
 }
@@ -538,7 +545,7 @@ class _Section extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.only(left: 16, bottom: 8),
-            child: Text(header.toUpperCase(),
+            child: Text(L10n.upper(header),
                 style: const TextStyle(
                     fontSize: 12, letterSpacing: 0.6, fontWeight: FontWeight.w500, color: AppColors.contentSecondary)),
           ),
@@ -638,12 +645,21 @@ class _Row extends StatelessWidget {
           children: [
             _IconTile(icon, tint),
             const SizedBox(width: 14),
-            Text(title, style: const TextStyle(fontSize: 16, color: AppColors.content)),
-            if (badge != null) ...[const SizedBox(width: 8), badge!],
-            const Spacer(),
+            Expanded(
+              child: Row(
+                children: [
+                  Flexible(
+                    child: Text(title,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontSize: 16, color: AppColors.content)),
+                  ),
+                  if (badge != null) ...[const SizedBox(width: 8), badge!],
+                ],
+              ),
+            ),
             if (value != null)
               Padding(
-                padding: const EdgeInsets.only(right: 6),
+                padding: const EdgeInsets.only(left: 8, right: 6),
                 child: Text(value!, style: const TextStyle(fontSize: 16, color: AppColors.contentTertiary)),
               ),
             Icon(external ? Icons.north_east : Icons.chevron_right,
