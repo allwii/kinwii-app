@@ -6,7 +6,7 @@ HOW TO REVIEW
 
 - No login or account. No test credentials are needed.
 - Complete the short onboarding to reach the main app.
-- New in 2.1.0: Routines (Today tab, Routines card), a mood check-in and a decision question in the evening reflection, and a Mood & decisions section in the weekly review.
+- New in 2.2.0: the app, paywall and reminders are translated into 44 languages (plus English) and follow the device language. To check, change the iPhone language in Settings > General > Language & Region, or set a per-app language in Settings > Apps > Kinwii > Language. On-device AI now writes in the user's language. Arabic, Hebrew and Urdu use a right-to-left layout.
 
 SUBSCRIPTION
 
