@@ -9,7 +9,7 @@ import {
   useVariables,
 } from "superwall/hooks";
 import { benefitIcons, CheckIcon, CloseIcon, LockIcon, type Benefit } from "../components/Icons";
-import { TodayArt } from "../components/TodayArt";
+import { Spotlight, type SpotlightKind } from "../components/Spotlight";
 
 type Plan = "yearly" | "monthly";
 
@@ -28,14 +28,21 @@ const TERMS = "https://kinwii.com/terms";
 const PRIVACY = "https://kinwii.com/privacy";
 
 /** Which placement opened it decides the headline: the limit hit, or the general offer. */
-type Reason = "goal" | "planning" | "default";
-const reasonFor = (placement: unknown): Reason =>
-  placement === "goal_limit" ? "goal" : placement === "planning_limit" ? "planning" : "default";
+type Reason = "goal" | "planning" | "prompts" | "insights" | "default";
+const REASONS: Record<string, Reason> = {
+  goal_limit: "goal",
+  planning_limit: "planning",
+  custom_prompts: "prompts",
+  weekly_insights: "insights",
+};
+const reasonFor = (placement: unknown): Reason => REASONS[String(placement)] ?? "default";
 
 /**
- * Kinwii Pro: the yearly and monthly plans side by side, closable. The app
- * sets the `ai_available` user attribute, so AI summaries are only promised
- * on phones that can run them.
+ * Kinwii Pro: one feature shown working, the other benefits, and the yearly
+ * and monthly plans side by side, closable. The app sets the `ai_available`
+ * user attribute, so the AI week summary is only shown on phones that can run
+ * it; elsewhere, and when opened from the prompts setting, the spotlight is a
+ * reflection prompt of the person's own.
  */
 export default function Index() {
   const { close, restore, openUrl } = useActions();
@@ -59,8 +66,13 @@ export default function Index() {
   const [notice, setNotice] = React.useState<string>();
 
   const reason = reasonFor(params.event_name);
-  const benefits: Benefit[] = ["goals", "days", "insights", "prompts"];
-  if (user.ai_available === true || user.ai_available === "true") benefits.push("ai");
+  const aiAvailable = user.ai_available === true || user.ai_available === "true";
+  const spotlight: SpotlightKind = aiAvailable && reason !== "prompts" ? "ai" : "prompts";
+  // The spotlit feature isn't repeated in the list below it.
+  const benefits: Benefit[] = ["goals", "days", "insights", "prompts"].filter(
+    (b) => b !== spotlight,
+  ) as Benefit[];
+  if (spotlight === "prompts" && aiAvailable) benefits.push("ai");
 
   const v = { yearly: getProduct("yearly")?.variables, monthly: getProduct("monthly")?.variables };
 
@@ -115,20 +127,24 @@ export default function Index() {
             <CloseIcon />
           </button>
         </div>
-        <TodayArt
+        <Spotlight
+          kind={spotlight}
           labels={{
-            today: t("art.today"),
-            tasks: [t("art.task1"), t("art.task2"), t("art.task3")],
-            reflected: t("art.reflected"),
-            goal: t("art.goal"),
+            label: t(`spotlight.${spotlight}.label`),
+            caption: t(`spotlight.${spotlight}.caption`),
+            line1: t(`spotlight.${spotlight}.line1`),
+            line2: t(`spotlight.${spotlight}.line2`),
           }}
         />
         <div className="hero-text">
           <p className="eyebrow">{t("eyebrow")}</p>
           <h1>{t(`title.${reason}`)}</h1>
-          <p className="subtitle">{t(`subtitle.${reason}`)}</p>
+          <p className="subtitle">
+            {t(`subtitle.${reason === "default" && spotlight === "ai" ? "defaultAi" : reason}`)}
+          </p>
         </div>
       </header>
+
 
       <ul className="benefits">
         {benefits.map((b) => (

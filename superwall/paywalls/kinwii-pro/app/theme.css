@@ -91,130 +91,7 @@
   transition-duration: var(--duration-press);
 }
 
-/* The illustration: today's page over the goal card. */
-.art {
-  position: relative;
-  height: 118px;
-  margin: 0 auto 12px;
-  width: min(100%, 300px);
-  transform: scale(0.86);
-  transform-origin: top center;
-}
-
-.art-goal {
-  position: absolute;
-  inset-inline-start: 0;
-  top: 2px;
-  max-width: 60%;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 14px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 12px;
-  font-weight: 600;
-  transform: rotate(-6deg);
-}
-
-.art-flag {
-  width: 10px;
-  height: 12px;
-  border-left: 2px solid var(--lime);
-  background: linear-gradient(var(--lime), var(--lime)) 2px 0 / 8px 7px no-repeat;
-}
-
-.art-card {
-  position: absolute;
-  inset-inline-end: 6px;
-  top: 24px;
-  width: 190px;
-  padding: 14px 14px 12px;
-  border-radius: 18px;
-  background: #fff;
-  color: var(--ink);
-  box-shadow: 0 18px 40px rgba(6, 30, 18, 0.35), 0 2px 6px rgba(6, 30, 18, 0.18);
-  transform: rotate(3deg);
-}
-
-.art-title {
-  margin: 0 0 8px;
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.art-card ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 7px;
-}
-
-.art-card li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11.5px;
-  color: var(--ink);
-  white-space: nowrap;
-}
-
-/* Translated tasks run longer than English: clip the decorative card's text, never the card. */
-.art-card li span:last-child,
-.art-goal span:last-child {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.art-card li[data-done] span:last-child {
-  color: var(--ink-3);
-  text-decoration: line-through;
-}
-
-.art-box {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 15px;
-  height: 15px;
-  border-radius: 4px;
-  border: 1.6px solid var(--kiwi);
-  color: #fff;
-}
-
-.art-box svg {
-  width: 10px;
-  height: 10px;
-}
-
-li[data-done] .art-box {
-  background: var(--kiwi);
-}
-
-.art-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: 10px;
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: var(--mint);
-  color: var(--kiwi-deep);
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.art-pill svg {
-  width: 11px;
-  height: 11px;
-}
-
+/* The spark beside the spotlight card. */
 .art-spark {
   position: absolute;
   inset-inline-end: -2px;
@@ -253,32 +130,12 @@ li[data-done] .art-box {
 }
 
 /* Entrance, once, when the paywall opens (never on the hidden preload). */
-.art-card,
-.art-goal,
 .hero-text {
   opacity: 0;
 }
 
-.page[data-open] .art-goal {
-  animation: rise-goal 420ms var(--ease-out) 40ms both;
-}
-
-.page[data-open] .art-card {
-  animation: rise-card 460ms var(--ease-out) 110ms both;
-}
-
 .page[data-open] .hero-text {
   animation: fade-up 380ms var(--ease-out) 60ms both;
-}
-
-@keyframes rise-goal {
-  from { opacity: 0; transform: translateY(14px) rotate(-6deg); }
-  to { opacity: 1; transform: translateY(0) rotate(-6deg); }
-}
-
-@keyframes rise-card {
-  from { opacity: 0; transform: translateY(18px) rotate(3deg) scale(0.97); }
-  to { opacity: 1; transform: translateY(0) rotate(3deg) scale(1); }
 }
 
 @keyframes fade-up {
@@ -287,10 +144,135 @@ li[data-done] .art-box {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .page[data-open] .art-goal,
-  .page[data-open] .art-card,
   .page[data-open] .hero-text {
     animation-duration: 1ms;
+  }
+}
+
+/* ---------- Spotlight: one Pro feature shown working, in the hero ---------- */
+.spotlight {
+  position: relative;
+  width: min(100%, 320px);
+  margin: 0 auto 10px;
+  padding: 4px 10px 0;
+}
+
+.spotlight .art-spark {
+  top: -6px;
+  inset-inline-end: 0;
+  z-index: 1;
+}
+
+.spotlight-card {
+  padding: 11px 13px 12px;
+  border-radius: 18px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 18px 40px rgba(6, 30, 18, 0.35), 0 2px 6px rgba(6, 30, 18, 0.18);
+  transform: rotate(-1.5deg);
+}
+
+.spotlight-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 7px;
+  color: var(--kiwi-deep);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.spotlight-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: var(--forest);
+  color: var(--lime);
+}
+
+.spotlight-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.spotlight-summary,
+.spotlight-question {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.spotlight-repeat {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 7px 0 0;
+  padding: 5px 9px;
+  border-radius: 9px;
+  background: #fdecea;
+  color: #b3261e;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.spotlight-repeat svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.spotlight-answer {
+  margin: 5px 0 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.spotlight-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-inline-start: 2px;
+  vertical-align: -2px;
+  background: var(--kiwi);
+  animation: caret 1s steps(1) infinite;
+}
+
+@keyframes caret {
+  50% { opacity: 0; }
+}
+
+.spotlight {
+  opacity: 0;
+}
+
+.page[data-open] .spotlight {
+  animation: fade-up 420ms var(--ease-out) 60ms both;
+}
+
+.page[data-open] .spotlight-repeat {
+  animation: pop 360ms var(--ease-out) 560ms both;
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page[data-open] .spotlight,
+  .page[data-open] .spotlight-repeat {
+    animation-duration: 1ms;
+  }
+  .spotlight-caret {
+    animation: none;
   }
 }
 
@@ -546,10 +528,14 @@ li[data-done] .art-box {
   }
 }
 
-/* Short phones (iPhone SE): a smaller illustration keeps the plans in view. */
+/* Short phones (iPhone SE): the spotlight keeps its label and the moment that sells it, so the plans stay in view. */
 @media (max-height: 700px) {
-  .art {
+  .spotlight-summary,
+  .spotlight-answer {
     display: none;
+  }
+  .spotlight-repeat {
+    margin-top: 0;
   }
   .benefits {
     gap: 6px 12px;
@@ -586,29 +572,7 @@ li[data-done] .art-box {
   line-height: 1.6;
 }
 
-/* The illustration's card and goal tilt the other way when the page mirrors. */
-[dir="rtl"] .art-goal {
-  transform: rotate(6deg);
-}
-
-[dir="rtl"] .art-card {
-  transform: rotate(-3deg);
-}
-
-[dir="rtl"] .page[data-open] .art-goal {
-  animation-name: rise-goal-rtl;
-}
-
-[dir="rtl"] .page[data-open] .art-card {
-  animation-name: rise-card-rtl;
-}
-
-@keyframes rise-goal-rtl {
-  from { opacity: 0; transform: translateY(14px) rotate(6deg); }
-  to { opacity: 1; transform: translateY(0) rotate(6deg); }
-}
-
-@keyframes rise-card-rtl {
-  from { opacity: 0; transform: translateY(18px) rotate(-3deg) scale(0.97); }
-  to { opacity: 1; transform: translateY(0) rotate(-3deg) scale(1); }
+/* The spotlight card tilts the other way when the page mirrors. */
+[dir="rtl"] .spotlight-card {
+  transform: rotate(1.5deg);
 }
