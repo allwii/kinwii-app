@@ -19,14 +19,12 @@ export default {
   spotlight: {
     ai: {
       label: "KI-Wochencoach",
-      line1: "Deine besten Tage begannen mit einem Plan am Vorabend.",
-      line2: "Nachfass-Anrufe wieder aufgeschoben",
+      example: "Nachfass-Anrufe wieder aufgeschoben",
       caption: "Erkennt die Fehler, die du immer wieder machst. Privat, auf deinem iPhone.",
     },
     prompts: {
       label: "Eigene Reflexionsfragen",
-      line1: "Was hat mir heute Energie geraubt?",
-      line2: "Calls ohne Pause. Morgen eine 10-Minuten-Pause",
+      example: "Was hat mir heute Energie geraubt?",
       caption: "Stell dir jeden Abend die Fragen, die dir wichtig sind.",
     },
   },

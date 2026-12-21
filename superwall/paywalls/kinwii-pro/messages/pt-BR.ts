@@ -19,14 +19,12 @@ export default {
   spotlight: {
     ai: {
       label: "Coach semanal com IA",
-      line1: "Seus melhores dias começaram com um plano na noite anterior.",
-      line2: "Adiei de novo as ligações de retorno",
+      example: "Adiei de novo as ligações de retorno",
       caption: "Identifica os erros que você vive repetindo. Privado, no seu iPhone.",
     },
     prompts: {
       label: "Suas perguntas de reflexão",
-      line1: "O que drenou minha energia hoje?",
-      line2: "Ligações seguidas. Amanhã, uma pausa de 10 minutos",
+      example: "O que drenou minha energia hoje?",
       caption: "Responda toda noite às perguntas que importam para você.",
     },
   },

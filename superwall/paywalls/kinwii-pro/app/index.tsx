@@ -115,6 +115,14 @@ export default function Index() {
       <header className="hero">
         <div className="hero-glow" aria-hidden="true" />
         <div className="hero-bar">
+          <Spotlight
+            kind={spotlight}
+            labels={{
+              label: t(`spotlight.${spotlight}.label`),
+              caption: t(`spotlight.${spotlight}.caption`),
+              example: t(`spotlight.${spotlight}.example`),
+            }}
+          />
           <button
             type="button"
             className="close"
@@ -127,15 +135,6 @@ export default function Index() {
             <CloseIcon />
           </button>
         </div>
-        <Spotlight
-          kind={spotlight}
-          labels={{
-            label: t(`spotlight.${spotlight}.label`),
-            caption: t(`spotlight.${spotlight}.caption`),
-            line1: t(`spotlight.${spotlight}.line1`),
-            line2: t(`spotlight.${spotlight}.line2`),
-          }}
-        />
         <div className="hero-text">
           <p className="eyebrow">{t("eyebrow")}</p>
           <h1>{t(`title.${reason}`)}</h1>

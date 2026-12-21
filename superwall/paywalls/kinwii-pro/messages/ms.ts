@@ -19,14 +19,12 @@ export default {
   spotlight: {
     ai: {
       label: "Jurulatih AI mingguan",
-      line1: "Hari terbaik anda bermula dengan rancangan pada malam sebelumnya.",
-      line2: "Menangguhkan panggilan susulan lagi",
+      example: "Menangguhkan panggilan susulan lagi",
       caption: "Mengesan kesilapan yang anda ulangi. Peribadi, dalam iPhone anda.",
     },
     prompts: {
       label: "Soalan refleksi anda sendiri",
-      line1: "Apa yang menghabiskan tenaga saya hari ini?",
-      line2: "Panggilan berturut-turut. Esok, rehat 10 minit",
+      example: "Apa yang menghabiskan tenaga saya hari ini?",
       caption: "Tanya diri soalan yang penting bagi anda, setiap petang.",
     },
   },

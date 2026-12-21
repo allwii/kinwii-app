@@ -19,14 +19,12 @@ export default {
   spotlight: {
     ai: {
       label: "Tygodniowy coach AI",
-      line1: "Najlepsze dni zaczynały się od planu z poprzedniego wieczoru.",
-      line2: "Znów odłożone telefony do klientów",
+      example: "Znów odłożone telefony do klientów",
       caption: "Wychwytuje błędy, które powtarzasz. Prywatnie, na Twoim iPhonie.",
     },
     prompts: {
       label: "Twoje pytania do refleksji",
-      line1: "Co dziś odebrało mi energię?",
-      line2: "Rozmowy jedna po drugiej. Jutro 10 minut przerwy",
+      example: "Co dziś odebrało mi energię?",
       caption: "Zadawaj sobie co wieczór pytania, które są dla Ciebie ważne.",
     },
   },

@@ -19,14 +19,12 @@ export default {
   spotlight: {
     ai: {
       label: "Heti MI-coach",
-      line1: "A legjobb napjaid előző esti tervvel kezdődtek.",
-      line2: "Megint halogattam a visszahívásokat",
+      example: "Megint halogattam a visszahívásokat",
       caption: "Észreveszi a hibákat, amelyeket újra és újra elkövetsz. Privát, az iPhone-odon.",
     },
     prompts: {
       label: "Saját esti kérdéseid",
-      line1: "Mi szívta el ma az energiámat?",
-      line2: "Egymást érő hívások. Holnap 10 perc szünet",
+      example: "Mi szívta el ma az energiámat?",
       caption: "Tedd fel magadnak minden este a számodra fontos kérdéseket.",
     },
   },

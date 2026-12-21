@@ -19,14 +19,12 @@ export default {
   spotlight: {
     ai: {
       label: "Tedenski trener z UI",
-      line1: "Vaši najboljši dnevi so se začeli z načrtom prejšnji večer.",
-      line2: "Spet odloženi klici strankam",
+      example: "Spet odloženi klici strankam",
       caption: "Opazi napake, ki jih ponavljate. Zasebno, na vašem iPhonu.",
     },
     prompts: {
       label: "Vaša vprašanja za razmislek",
-      line1: "Kaj mi je danes vzelo energijo?",
-      line2: "Klici drug za drugim. Jutri 10 minut odmora",
+      example: "Kaj mi je danes vzelo energijo?",
       caption: "Vsak večer si zastavite vprašanja, ki so vam pomembna.",
     },
   },

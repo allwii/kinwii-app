@@ -19,14 +19,12 @@ export default {
   spotlight: {
     ai: {
       label: "Trợ lý AI hằng tuần",
-      line1: "Những ngày tốt nhất của bạn bắt đầu bằng kế hoạch từ tối hôm trước.",
-      line2: "Lại hoãn các cuộc gọi theo dõi",
+      example: "Lại hoãn các cuộc gọi theo dõi",
       caption: "Phát hiện những sai lầm bạn cứ lặp lại. Riêng tư, ngay trên iPhone.",
     },
     prompts: {
       label: "Câu hỏi suy ngẫm của bạn",
-      line1: "Hôm nay điều gì làm tôi cạn năng lượng?",
-      line2: "Các cuộc gọi nối tiếp nhau. Mai nghỉ 10 phút",
+      example: "Hôm nay điều gì làm tôi cạn năng lượng?",
       caption: "Mỗi tối, tự hỏi những câu quan trọng với bạn.",
     },
   },
