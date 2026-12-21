@@ -1,0 +1,70 @@
+export default {
+  close: "Isara",
+  eyebrow: "Kinwii Pro",
+  title: {
+    default: "Gawing tunay na progreso ang bawat goal",
+    goal: "Magtrabaho sa higit sa isang goal",
+    planning: "Ituloy ang iyong momentum",
+    prompts: "Pagnilayan ang mahalaga sa iyo",
+    insights: "Tingnan ang mga pattern ng linggo mo",
+  },
+  subtitle: {
+    default: "Walang limitasyong goal, walang limitasyong araw ng pagpaplano, at insights mula sa iyong mga pagninilay.",
+    defaultAi: "Walang limitasyong goal at araw ng pagpaplano, at AI coach na natututo mula sa iyong mga pagninilay.",
+    goal: "Isang goal lang ang libreng plan. Sa Pro, puwede kang magkaroon ng kahit ilan.",
+    planning: "Nagamit mo na ang mga libreng araw ng pagpaplano. Sa Pro, bukas ang bawat araw.",
+    prompts: "Isulat ang sarili mong mga tanong sa gabi, at panatilihing bukas ang bawat goal at araw ng pagpaplano.",
+    insights: "Tingnan kung aling mga task ang laging naaantala at bakit, habang bukas ang bawat goal at araw ng pagpaplano.",
+  },
+  spotlight: {
+    ai: {
+      label: "AI coach bawat linggo",
+      example: "Magtiyaga. Isipin ang malayo.",
+      detail: "Nagsimula ang pinakamagaganda mong araw sa plano noong gabi bago.",
+      caption: "Natututo mula sa iyong mga pagninilay at ginagabayan ka bawat linggo. Pribado, nasa iyong iPhone.",
+    },
+    prompts: {
+      label: "Sarili mong mga tanong",
+      example: "Ano ang umubos ng lakas ko ngayon?",
+      detail: "Sunod-sunod na tawag. Bukas, 10 minutong pahinga",
+      caption: "Tanungin ang sarili ng mga tanong na mahalaga sa iyo, gabi-gabi.",
+    },
+  },
+  benefits: {
+    goals: { title: "Walang limitasyong goal", detail: "Negosyo, bagong skill, fitness, sabay-sabay" },
+    days: { title: "Walang limit na pagpaplano", detail: "Magplano at magnilay araw-araw, walang limitasyon" },
+    insights: { title: "Lingguhang insights", detail: "Tingnan kung aling mga task ang laging naiipagpaliban, at bakit" },
+    prompts: { title: "Sariling mga tanong", detail: "Tanungin ang sarili ng mga tanong na mahalaga sa iyo" },
+    ai: { title: "AI coach bawat linggo", detail: "Pribado at nasa phone mo, walang ipinapadala kahit saan" },
+  },
+  trust: "Pribado · Walang account · Kanselahin anumang oras",
+  plansLabel: "Mga plan",
+  plan: {
+    yearly: "Taunan",
+    monthly: "Buwanan",
+    perMonth: "{price} / buwan",
+    price: "{price} / {period}",
+    yearlyCaption: "Sinisingil taon-taon",
+    monthlyCaption: "Sinisingil buwan-buwan",
+  },
+  period: {
+    yearly: "taon",
+    monthly: "buwan",
+  },
+  badge: {
+    save: "Makatipid ng {pct}",
+  },
+  cta: "Magpatuloy",
+  fine: {
+    billed: "{price}/{period}, sisingilin ngayon. Awtomatikong nire-renew hanggang kanselahin sa Settings.",
+    renews: "Awtomatikong nire-renew hanggang kanselahin sa Settings.",
+  },
+  restore: "I-restore",
+  terms: "Terms",
+  privacy: "Privacy",
+  notice: {
+    purchaseFailed: "Hindi natuloy. Hindi ka siningil. Subukan ulit.",
+    restored: "Na-restore ang mga nabili.",
+    restoreFailed: "Walang ma-restore, o hindi sumagot ang App Store. Subukan ulit.",
+  },
+} as const;

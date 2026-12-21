@@ -1,0 +1,70 @@
+export default {
+  close: "Aizvērt",
+  eyebrow: "Kinwii Pro",
+  title: {
+    default: "Pārvērtiet katru mērķi īstā progresā",
+    goal: "Strādājiet pie vairāk nekā viena mērķa",
+    planning: "Saglabājiet tempu",
+    prompts: "Pārdomājiet to, kas jums svarīgs",
+    insights: "Ieraugiet savas nedēļas likumsakarības",
+  },
+  subtitle: {
+    default: "Neierobežoti mērķi, neierobežotas plānošanas dienas un atziņas no jūsu pārdomām.",
+    defaultAi: "Neierobežoti mērķi un plānošanas dienas, kā arī MI treneris, kas mācās no jūsu pārdomām.",
+    goal: "Bezmaksas plānā ir viens mērķis. Ar Pro varat tiekties pēc tik daudziem, cik vēlaties.",
+    planning: "Bezmaksas plānošanas dienas ir izlietotas. Ar Pro katra diena paliek atvērta.",
+    prompts: "Rakstiet savus vakara jautājumus, un visi mērķi un plānošanas dienas paliek atvērti.",
+    insights: "Ieraugiet, kuri uzdevumi tiek atlikti atkal un atkal un kāpēc, ar visiem mērķiem un plānošanas dienām.",
+  },
+  spotlight: {
+    ai: {
+      label: "MI nedēļas treneris",
+      example: "Pacietību. Domājiet ilgtermiņā.",
+      detail: "Jūsu labākās dienas sākās ar plānu iepriekšējā vakarā.",
+      caption: "Mācās no jūsu pārdomām un katru nedēļu sniedz padomus. Privāti, jūsu iPhone.",
+    },
+    prompts: {
+      label: "Jūsu pārdomu jautājumi",
+      example: "Kas šodien man atņēma enerģiju?",
+      detail: "Zvani bez pārtraukuma. Rīt 10 minūšu pauze",
+      caption: "Katru vakaru uzdodiet sev jautājumus, kas jums svarīgi.",
+    },
+  },
+  benefits: {
+    goals: { title: "Neierobežoti mērķi", detail: "Veidojiet biznesu, apgūstiet prasmi, uzlabojiet formu – visu reizē" },
+    days: { title: "Neierobežotas plānošanas dienas", detail: "Plānojiet un pārdomājiet katru dienu bez ierobežojumiem" },
+    insights: { title: "Nedēļas atziņas", detail: "Ieraugiet, kuri uzdevumi tiek atlikti, un kāpēc" },
+    prompts: { title: "Savi pārdomu jautājumi", detail: "Uzdodiet sev jautājumus, kas jums svarīgi" },
+    ai: { title: "MI nedēļas treneris", detail: "Privāti jūsu tālrunī, nekas netiek nosūtīts" },
+  },
+  trust: "Privāti · Bez konta · Atceliet jebkurā laikā",
+  plansLabel: "Plāni",
+  plan: {
+    yearly: "Gada",
+    monthly: "Mēneša",
+    perMonth: "{price} / mēnesī",
+    price: "{price} / {period}",
+    yearlyCaption: "Maksā reizi gadā",
+    monthlyCaption: "Maksā reizi mēnesī",
+  },
+  period: {
+    yearly: "gadā",
+    monthly: "mēnesī",
+  },
+  badge: {
+    save: "Ietaupiet {pct}",
+  },
+  cta: "Turpināt",
+  fine: {
+    billed: "{price}/{period}, maksa tiek iekasēta šodien. Atjaunojas automātiski, līdz to atcelsiet Iestatījumos.",
+    renews: "Atjaunojas automātiski, līdz to atcelsiet Iestatījumos.",
+  },
+  restore: "Atjaunot",
+  terms: "Noteikumi",
+  privacy: "Privātums",
+  notice: {
+    purchaseFailed: "Neizdevās. Maksa netika iekasēta. Mēģiniet vēlreiz.",
+    restored: "Pirkumi atjaunoti.",
+    restoreFailed: "Nav ko atjaunot, vai App Store neatbildēja. Mēģiniet vēlreiz.",
+  },
+} as const;

@@ -1,0 +1,70 @@
+export default {
+  close: "Loka",
+  eyebrow: "Kinwii Pro",
+  title: {
+    default: "Láttu markmiðin skila árangri",
+    goal: "Vinndu að fleiri en einu markmiði",
+    planning: "Haltu skriðþunganum",
+    prompts: "Hugleiddu það sem skiptir þig máli",
+    insights: "Sjáðu mynstrin í vikunni þinni",
+  },
+  subtitle: {
+    default: "Ótakmörkuð markmið, ótakmarkaðir skipulagsdagar og innsýn úr hugleiðingum þínum.",
+    defaultAi: "Ótakmörkuð markmið og skipulagsdagar, og gervigreindarþjálfari sem lærir af hugleiðingum þínum.",
+    goal: "Ókeypis áskriftin snýst um eitt markmið. Með Pro geturðu unnið að eins mörgum og þú vilt.",
+    planning: "Ókeypis skipulagsdagarnir eru búnir. Með Pro er hver dagur opinn.",
+    prompts: "Skrifaðu eigin kvöldspurningar og haltu öllum markmiðum og skipulagsdögum opnum.",
+    insights: "Sjáðu hvaða verkefnum er sífellt frestað og hvers vegna, með öll markmið og skipulagsdaga opna.",
+  },
+  spotlight: {
+    ai: {
+      label: "Vikuþjálfari með gervigreind",
+      example: "Þolinmæði. Horfðu lengra.",
+      detail: "Bestu dagarnir þínir hófust með áætlun kvöldið áður.",
+      caption: "Lærir af hugleiðingum þínum og leiðbeinir þér vikulega. Allt helst á iPhone-símanum þínum.",
+    },
+    prompts: {
+      label: "Eigin íhugunarspurningar",
+      example: "Hvað tók orkuna frá mér í dag?",
+      detail: "Símtöl hvert á eftir öðru. Á morgun 10 mínútna hlé",
+      caption: "Spurðu þig spurninganna sem skipta þig máli, á hverju kvöldi.",
+    },
+  },
+  benefits: {
+    goals: { title: "Ótakmörkuð markmið", detail: "Byggðu upp fyrirtækið, lærðu nýtt, komdu þér í form, allt í einu" },
+    days: { title: "Ótakmarkaðir skipulagsdagar", detail: "Skipuleggðu og hugleiddu á hverjum degi, án takmarka" },
+    insights: { title: "Vikuleg innsýn", detail: "Sjáðu hvaða verkefnum er sífellt frestað, og hvers vegna" },
+    prompts: { title: "Eigin íhugunarspurningar", detail: "Spurðu þig spurninganna sem skipta þig máli" },
+    ai: { title: "Vikuþjálfari með gervigreind", detail: "Í símanum þínum, ekkert er sent út" },
+  },
+  trust: "Einkalíf varið · Enginn reikningur · Segðu upp hvenær sem er",
+  plansLabel: "Áskriftir",
+  plan: {
+    yearly: "Árlega",
+    monthly: "Mánaðarlega",
+    perMonth: "{price} / mán.",
+    price: "{price} / {period}",
+    yearlyCaption: "Innheimt árlega",
+    monthlyCaption: "Innheimt mánaðarlega",
+  },
+  period: {
+    yearly: "ár",
+    monthly: "mánuð",
+  },
+  badge: {
+    save: "Sparaðu {pct}",
+  },
+  cta: "Halda áfram",
+  fine: {
+    billed: "{price}/{period}, innheimt í dag. Endurnýjast sjálfkrafa þar til henni er sagt upp í Stillingum.",
+    renews: "Endurnýjast sjálfkrafa þar til henni er sagt upp í Stillingum.",
+  },
+  restore: "Endurheimta",
+  terms: "Skilmálar",
+  privacy: "Persónuvernd",
+  notice: {
+    purchaseFailed: "Það tókst ekki. Engin greiðsla var tekin. Reyndu aftur.",
+    restored: "Kaup endurheimt.",
+    restoreFailed: "Ekkert að endurheimta, eða App Store svaraði ekki. Reyndu aftur.",
+  },
+} as const;

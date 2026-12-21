@@ -1,0 +1,70 @@
+export default {
+  close: "Funga",
+  eyebrow: "Kinwii Pro",
+  title: {
+    default: "Geuza kila lengo kuwa maendeleo halisi",
+    goal: "Fanyia kazi zaidi ya lengo moja",
+    planning: "Endeleza kasi yako",
+    prompts: "Tafakari mambo muhimu kwako",
+    insights: "Ona mwelekeo wa wiki yako",
+  },
+  subtitle: {
+    default: "Malengo bila kikomo, siku za kupanga bila kikomo, na maarifa kutoka kwenye tafakari zako.",
+    defaultAi: "Malengo na siku za kupanga bila kikomo, pamoja na kocha wa AI anayejifunza kutoka kwenye tafakari zako.",
+    goal: "Mpango wa bure unalenga lengo moja. Ukiwa na Pro, fuatilia malengo mengi upendavyo.",
+    planning: "Umetumia siku zako za kupanga za bure. Ukiwa na Pro, kila siku iko wazi.",
+    prompts: "Andika maswali yako mwenyewe ya jioni, na kila lengo na siku ya kupanga ibaki wazi.",
+    insights: "Ona ni kazi zipi zinaahirishwa mara kwa mara na kwa nini, huku kila lengo na siku ya kupanga ikiwa wazi.",
+  },
+  spotlight: {
+    ai: {
+      label: "Kocha wa AI wa kila wiki",
+      example: "Kuwa mvumilivu. Fikiria mbali.",
+      detail: "Siku zako bora zilianza na mpango wa usiku uliotangulia.",
+      caption: "Hujifunza kutoka kwenye tafakari zako na kukushauri kila wiki. Faragha, kwenye iPhone yako.",
+    },
+    prompts: {
+      label: "Maswali yako ya tafakari",
+      example: "Ni nini kilinichosha leo?",
+      detail: "Simu mfululizo. Kesho, mapumziko ya dakika 10",
+      caption: "Jiulize kila jioni maswali yaliyo muhimu kwako.",
+    },
+  },
+  benefits: {
+    goals: { title: "Malengo bila kikomo", detail: "Jenga biashara, jifunze ujuzi, jiweke fiti, vyote kwa pamoja" },
+    days: { title: "Kupanga bila kikomo", detail: "Panga na tafakari kila siku, bila kikomo" },
+    insights: { title: "Maarifa ya kila wiki", detail: "Ona ni kazi zipi zinaahirishwa, na kwa nini" },
+    prompts: { title: "Maswali yako ya tafakari", detail: "Jiulize maswali yaliyo muhimu kwako" },
+    ai: { title: "Kocha wa AI wa kila wiki", detail: "Faragha na kwenye simu yako, hakuna kinachotumwa" },
+  },
+  trust: "Faragha kwanza · Bila akaunti · Ghairi wakati wowote",
+  plansLabel: "Mipango",
+  plan: {
+    yearly: "Kila mwaka",
+    monthly: "Kila mwezi",
+    perMonth: "{price} / mwezi",
+    price: "{price} / {period}",
+    yearlyCaption: "Hutozwa kila mwaka",
+    monthlyCaption: "Hutozwa kila mwezi",
+  },
+  period: {
+    yearly: "mwaka",
+    monthly: "mwezi",
+  },
+  badge: {
+    save: "Okoa {pct}",
+  },
+  cta: "Endelea",
+  fine: {
+    billed: "{price}/{period}, hutozwa leo. Husasishwa kiotomatiki hadi ughairi kwenye Mipangilio.",
+    renews: "Husasishwa kiotomatiki hadi ughairi kwenye Mipangilio.",
+  },
+  restore: "Rejesha",
+  terms: "Masharti",
+  privacy: "Faragha",
+  notice: {
+    purchaseFailed: "Haikufanikiwa. Hujatozwa chochote. Jaribu tena.",
+    restored: "Ununuzi umerejeshwa.",
+    restoreFailed: "Hakuna cha kurejesha, au App Store haikujibu. Jaribu tena.",
+  },
+} as const;

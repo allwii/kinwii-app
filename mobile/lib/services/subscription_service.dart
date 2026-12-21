@@ -9,6 +9,7 @@ import 'package:superwallkit_flutter/superwallkit_flutter.dart' as sw show LogLe
 
 import '../data/providers.dart';
 import '../data/repositories/settings_repository.dart';
+import '../l10n/l10n.dart';
 import 'analytics_service.dart';
 
 // Superwall public keys — pass via --dart-define (see dart_defines.json).
@@ -116,7 +117,10 @@ class ProAccess extends StateNotifier<ProStatus> {
   static void configure() {
     final key = Platform.isIOS ? _superwallIosKey : _superwallAndroidKey;
     if (!key.startsWith('pk_')) return;
-    final options = SuperwallOptions()..logging.level = kDebugMode ? sw.LogLevel.warn : sw.LogLevel.error;
+    final options = SuperwallOptions()
+      ..logging.level = kDebugMode ? sw.LogLevel.warn : sw.LogLevel.error
+      // The paywall speaks more languages than the app: pass the phone's own.
+      ..localeIdentifier = L10n.paywallLocale;
     Superwall.configure(key, options: options);
     usesSuperwall = true;
   }

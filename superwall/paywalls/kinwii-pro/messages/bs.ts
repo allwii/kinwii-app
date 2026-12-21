@@ -1,0 +1,70 @@
+export default {
+  close: "Zatvori",
+  eyebrow: "Kinwii Pro",
+  title: {
+    default: "Pretvorite svaki cilj u stvarni napredak",
+    goal: "Radite na više od jednog cilja",
+    planning: "Zadržite zamah",
+    prompts: "Razmislite o onome što vam je važno",
+    insights: "Uočite obrasce u svojoj sedmici",
+  },
+  subtitle: {
+    default: "Neograničeni ciljevi, neograničeni dani planiranja i uvidi iz vaših razmišljanja.",
+    defaultAi: "Neograničeni ciljevi i dani planiranja te AI trener koji uči iz vaših razmišljanja.",
+    goal: "Besplatni plan je usmjeren na jedan cilj. S Pro ih možete imati koliko želite.",
+    planning: "Iskoristili ste besplatne dane planiranja. S Pro je svaki dan otvoren.",
+    prompts: "Pišite vlastita večernja pitanja, uz sve ciljeve i dane planiranja otvorene.",
+    insights: "Pogledajte koje zadatke stalno odgađate i zašto, uz sve ciljeve i dane planiranja otvorene.",
+  },
+  spotlight: {
+    ai: {
+      label: "Sedmični AI trener",
+      example: "Strpljivo. Mislite dugoročno.",
+      detail: "Vaši najbolji dani počeli su planom od prethodne večeri.",
+      caption: "Uči iz vaših razmišljanja i usmjerava vas svake sedmice. Privatno, na vašem iPhoneu.",
+    },
+    prompts: {
+      label: "Vaša pitanja za osvrt",
+      example: "Šta mi je danas iscrpilo energiju?",
+      detail: "Pozivi jedan za drugim. Sutra 10 minuta pauze",
+      caption: "Svake večeri postavljajte sebi pitanja koja su vam važna.",
+    },
+  },
+  benefits: {
+    goals: { title: "Neograničeni ciljevi", detail: "Posao, nova vještina, forma, sve odjednom" },
+    days: { title: "Neograničeno planiranje", detail: "Planirajte i razmišljajte svaki dan, bez ograničenja" },
+    insights: { title: "Sedmični uvidi", detail: "Pogledajte koje zadatke stalno odgađate, i zašto" },
+    prompts: { title: "Vlastita pitanja za osvrt", detail: "Postavljajte sebi pitanja koja su vam važna" },
+    ai: { title: "Sedmični AI trener", detail: "Privatno, na vašem telefonu, ništa se ne šalje" },
+  },
+  trust: "Privatno · Bez računa · Otkažite bilo kada",
+  plansLabel: "Planovi",
+  plan: {
+    yearly: "Godišnje",
+    monthly: "Mjesečno",
+    perMonth: "{price} / mjesec",
+    price: "{price} / {period}",
+    yearlyCaption: "Naplata godišnje",
+    monthlyCaption: "Naplata mjesečno",
+  },
+  period: {
+    yearly: "godina",
+    monthly: "mjesec",
+  },
+  badge: {
+    save: "Uštedite {pct}",
+  },
+  cta: "Nastavi",
+  fine: {
+    billed: "{price}/{period}, naplaćuje se danas. Pretplata se automatski obnavlja dok je ne otkažete u Postavkama.",
+    renews: "Pretplata se automatski obnavlja dok je ne otkažete u Postavkama.",
+  },
+  restore: "Vrati",
+  terms: "Uslovi",
+  privacy: "Privatnost",
+  notice: {
+    purchaseFailed: "Nije uspjelo. Ništa vam nije naplaćeno. Pokušajte ponovo.",
+    restored: "Kupovine su vraćene.",
+    restoreFailed: "Nema šta da se vrati ili App Store nije odgovorio. Pokušajte ponovo.",
+  },
+} as const;

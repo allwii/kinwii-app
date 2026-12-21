@@ -1,0 +1,70 @@
+export default {
+  close: "Agħlaq",
+  eyebrow: "Kinwii Pro",
+  title: {
+    default: "Ibdel kull għan fi progress veru",
+    goal: "Aħdem fuq aktar minn għan wieħed",
+    planning: "Żomm il-momentum",
+    prompts: "Irrifletti fuq dak li jgħodd għalik",
+    insights: "Ara x-xejriet tal-ġimgħa tiegħek",
+  },
+  subtitle: {
+    default: "Għanijiet bla limitu, jiem tal-ippjanar bla limitu, u għarfien mir-riflessjonijiet tiegħek.",
+    defaultAi: "Għanijiet u jiem tal-ippjanar bla limitu, u kowċ tal-AI li jitgħallem mir-riflessjonijiet tiegħek.",
+    goal: "Il-pjan b'xejn jiffoka fuq għan wieħed. Bi Pro tista' ssegwi kemm trid.",
+    planning: "Użajt il-jiem tal-ippjanar b'xejn. Bi Pro kull jum jibqa' miftuħ.",
+    prompts: "Ikteb il-mistoqsijiet tiegħek għall-għaxija, b'kull għan u jum tal-ippjanar miftuħ.",
+    insights: "Ara liema kompiti jibqgħu jiġu posposti u għaliex, b'kull għan u jum tal-ippjanar miftuħ.",
+  },
+  spotlight: {
+    ai: {
+      label: "Kowċ tal-AI kull ġimgħa",
+      example: "Paċenzja. Aħseb fit-tul.",
+      detail: "L-aħjar jiem tiegħek bdew bi pjan mil-lejla ta' qabel.",
+      caption: "Jitgħallem mir-riflessjonijiet tiegħek u jagħtik parir kull ġimgħa. Privat, fuq l-iPhone tiegħek.",
+    },
+    prompts: {
+      label: "Il-mistoqsijiet tiegħek",
+      example: "X'ħadli l-enerġija llum?",
+      detail: "Sejħiet waħda wara l-oħra. Għada, pawża ta' 10 minuti",
+      caption: "Staqsi lilek innifsek il-mistoqsijiet li jgħoddu għalik, kull filgħaxija.",
+    },
+  },
+  benefits: {
+    goals: { title: "Għanijiet bla limitu", detail: "Ibni n-negozju, tgħallem ħila, sir f'forma, kollox f'daqqa" },
+    days: { title: "Jiem tal-ippjanar bla limitu", detail: "Ippjana u rrifletti kuljum, bla limitu" },
+    insights: { title: "Għarfien kull ġimgħa", detail: "Ara liema kompiti jibqgħu jiġu posposti, u għaliex" },
+    prompts: { title: "Mistoqsijiet tiegħek", detail: "Staqsi lilek innifsek il-mistoqsijiet li jgħoddu għalik" },
+    ai: { title: "Kowċ tal-AI kull ġimgħa", detail: "Privat u fuq it-telefon tiegħek, xejn ma jintbagħat" },
+  },
+  trust: "Privat mid-disinn · L-ebda kont · Ikkanċella meta trid",
+  plansLabel: "Pjanijiet",
+  plan: {
+    yearly: "Annwali",
+    monthly: "Kull xahar",
+    perMonth: "{price} / xahar",
+    price: "{price} / {period}",
+    yearlyCaption: "Jitħallas kull sena",
+    monthlyCaption: "Jitħallas kull xahar",
+  },
+  period: {
+    yearly: "sena",
+    monthly: "xahar",
+  },
+  badge: {
+    save: "Iffranka {pct}",
+  },
+  cta: "Kompli",
+  fine: {
+    billed: "{price}/{period}, jitħallas illum. Jiġġedded awtomatikament sakemm tikkanċellah fis-Settings.",
+    renews: "Jiġġedded awtomatikament sakemm tikkanċellah fis-Settings.",
+  },
+  restore: "Irrestawra",
+  terms: "Termini",
+  privacy: "Privatezza",
+  notice: {
+    purchaseFailed: "Ma rnexxiex. Ma ttieħed l-ebda ħlas. Erġa' pprova.",
+    restored: "Ix-xiri ġie rrestawrat.",
+    restoreFailed: "M'hemm xejn x'tirrestawra, jew l-App Store ma weġibx. Erġa' pprova.",
+  },
+} as const;

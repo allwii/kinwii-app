@@ -64,6 +64,24 @@ class L10n {
     return const Locale('en');
   }
 
+  /// The phone's first language as a locale identifier (bg_BG, zh-Hant_TW),
+  /// when the app has no translation for that language; otherwise null.
+  /// iOS then reports the app's fallback language (English) as the current
+  /// locale, so Superwall would show an English paywall even though the
+  /// paywall has a catalog in the phone's language.
+  static String? get paywallLocale => paywallLocaleFor(PlatformDispatcher.instance.locales);
+
+  @visibleForTesting
+  static String? paywallLocaleFor(List<Locale> locales) {
+    if (locales.isEmpty) return null;
+    final want = locales.first;
+    const app = AppLocalizations.supportedLocales;
+    if (app.any((l) => l.languageCode == want.languageCode)) return null;
+    final script = want.scriptCode == null ? '' : '-${want.scriptCode}';
+    final region = want.countryCode == null ? '' : '_${want.countryCode}';
+    return '${want.languageCode}$script$region';
+  }
+
   /// Chinese locales often arrive as zh_TW / zh_HK without a script code.
   static String? _script(Locale l) {
     if (l.scriptCode != null) return l.scriptCode;

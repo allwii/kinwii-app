@@ -1,0 +1,70 @@
+export default {
+  close: "Uždaryti",
+  eyebrow: "Kinwii Pro",
+  title: {
+    default: "Paverskite tikslus tikra pažanga",
+    goal: "Siekite daugiau nei vieno tikslo",
+    planning: "Išlaikykite pagreitį",
+    prompts: "Apmąstykite tai, kas jums svarbu",
+    insights: "Pamatykite savo savaitės dėsningumus",
+  },
+  subtitle: {
+    default: "Neriboti tikslai, neribotos planavimo dienos ir įžvalgos iš jūsų apmąstymų.",
+    defaultAi: "Neriboti tikslai ir planavimo dienos bei DI treneris, kuris mokosi iš jūsų apmąstymų.",
+    goal: "Nemokamas planas skirtas vienam tikslui. Su Pro galite siekti tiek tikslų, kiek norite.",
+    planning: "Išnaudojote nemokamas planavimo dienas. Su Pro kiekviena diena lieka atvira.",
+    prompts: "Rašykite savo vakaro klausimus, o visi tikslai ir planavimo dienos lieka atviri.",
+    insights: "Pamatykite, kurios užduotys vis atidedamos ir kodėl, su visais tikslais ir planavimo dienomis.",
+  },
+  spotlight: {
+    ai: {
+      label: "DI savaitės treneris",
+      example: "Kantrybės. Žvelkite toliau.",
+      detail: "Geriausios jūsų dienos prasidėjo planu, sudarytu iš vakaro.",
+      caption: "Mokosi iš jūsų apmąstymų ir kas savaitę pataria. Privatu, jūsų iPhone.",
+    },
+    prompts: {
+      label: "Jūsų apmąstymų klausimai",
+      example: "Kas šiandien atėmė mano energiją?",
+      detail: "Skambučiai be pertraukų. Rytoj – 10 min. pertrauka",
+      caption: "Kiekvieną vakarą užduokite sau jums svarbius klausimus.",
+    },
+  },
+  benefits: {
+    goals: { title: "Neriboti tikslai", detail: "Kurkite verslą, mokykitės, stiprinkite sveikatą – viską kartu" },
+    days: { title: "Neribotos planavimo dienos", detail: "Planuokite ir apmąstykite kasdien, be ribų" },
+    insights: { title: "Savaitės įžvalgos", detail: "Pamatykite, kurios užduotys vis atidedamos, ir kodėl" },
+    prompts: { title: "Savi apmąstymų klausimai", detail: "Užduokite sau jums svarbius klausimus" },
+    ai: { title: "DI savaitės treneris", detail: "Privatu ir jūsų telefone, niekas niekur nesiunčiama" },
+  },
+  trust: "Privatu · Be paskyros · Atšaukite bet kada",
+  plansLabel: "Planai",
+  plan: {
+    yearly: "Metinis",
+    monthly: "Mėnesinis",
+    perMonth: "{price} / mėn.",
+    price: "{price} / {period}",
+    yearlyCaption: "Mokama kas metus",
+    monthlyCaption: "Mokama kas mėnesį",
+  },
+  period: {
+    yearly: "metus",
+    monthly: "mėnesį",
+  },
+  badge: {
+    save: "Sutaupykite {pct}",
+  },
+  cta: "Tęsti",
+  fine: {
+    billed: "{price}/{period}, mokama šiandien. Prenumerata atnaujinama automatiškai, kol jos neatšauksite Nustatymuose.",
+    renews: "Prenumerata atnaujinama automatiškai, kol jos neatšauksite Nustatymuose.",
+  },
+  restore: "Atkurti",
+  terms: "Sąlygos",
+  privacy: "Privatumas",
+  notice: {
+    purchaseFailed: "Nepavyko. Mokestis nebuvo nuskaitytas. Bandykite dar kartą.",
+    restored: "Pirkiniai atkurti.",
+    restoreFailed: "Nėra ką atkurti arba App Store neatsakė. Bandykite dar kartą.",
+  },
+} as const;

@@ -587,23 +587,23 @@
 
 /*
  * The provider sets lang and dir on <html> from the active catalog. Tracking
- * breaks Arabic joining and crowds Indic and Thai marks, so those scripts get
+ * breaks Arabic joining and crowds Indic, Sinhala and Southeast Asian marks, so those scripts get
  * none; their stacked marks also need more line height than Latin.
  */
-:root:is(:lang(ar), :lang(ur), :lang(he), :lang(hi), :lang(mr), :lang(bn), :lang(gu), :lang(pa), :lang(or), :lang(ta), :lang(te), :lang(kn), :lang(ml), :lang(th)) * {
+:root:is(:lang(ar), :lang(ur), :lang(he), :lang(hi), :lang(mr), :lang(bn), :lang(gu), :lang(pa), :lang(or), :lang(ta), :lang(te), :lang(kn), :lang(ml), :lang(th), :lang(ne), :lang(si), :lang(km), :lang(lo), :lang(my)) * {
   letter-spacing: normal !important;
 }
 
-:root:is(:lang(ar), :lang(ur), :lang(hi), :lang(mr), :lang(bn), :lang(gu), :lang(pa), :lang(or), :lang(ta), :lang(te), :lang(kn), :lang(ml), :lang(th)) .hero h1 {
+:root:is(:lang(ar), :lang(ur), :lang(hi), :lang(mr), :lang(bn), :lang(gu), :lang(pa), :lang(or), :lang(ta), :lang(te), :lang(kn), :lang(ml), :lang(th), :lang(ne), :lang(si), :lang(km), :lang(lo), :lang(my)) .hero h1 {
   line-height: 1.35;
 }
 
-/* Tamil, Telugu, Kannada and Malayalam set long words: a step smaller keeps the headline to its lines. */
-:root:is(:lang(ta), :lang(te), :lang(kn), :lang(ml)) .hero h1 {
+/* Tamil, Telugu, Kannada, Malayalam and Georgian set long words: a step smaller keeps the headline to its lines. */
+:root:is(:lang(ta), :lang(te), :lang(kn), :lang(ml), :lang(ka)) .hero h1 {
   font-size: clamp(1.4rem, 6vw, 1.7rem);
 }
 
-:root:is(:lang(ar), :lang(ur), :lang(hi), :lang(mr), :lang(bn), :lang(gu), :lang(pa), :lang(or), :lang(ta), :lang(te), :lang(kn), :lang(ml), :lang(th)) .subtitle {
+:root:is(:lang(ar), :lang(ur), :lang(hi), :lang(mr), :lang(bn), :lang(gu), :lang(pa), :lang(or), :lang(ta), :lang(te), :lang(kn), :lang(ml), :lang(th), :lang(ne), :lang(si), :lang(km), :lang(lo), :lang(my)) .subtitle {
   line-height: 1.6;
 }
 

@@ -1,0 +1,70 @@
+export default {
+  close: "Bağla",
+  eyebrow: "Kinwii Pro",
+  title: {
+    default: "Hər hədəfi real irəliləyişə çevirin",
+    goal: "Birdən çox hədəf üzərində çalışın",
+    planning: "Tempinizi qoruyun",
+    prompts: "Sizin üçün önəmli olanı düşünün",
+    insights: "Həftənizdəki qanunauyğunluqları görün",
+  },
+  subtitle: {
+    default: "Limitsiz hədəflər, limitsiz planlama günləri və düşüncələrinizdən çıxan nəticələr.",
+    defaultAi: "Limitsiz hədəflər və planlama günləri, üstəlik düşüncələrinizdən öyrənən Sİ kouç.",
+    goal: "Pulsuz plan bir hədəfə fokuslanır. Pro ilə istədiyiniz qədər hədəfin arxasınca gedin.",
+    planning: "Pulsuz planlama günləriniz bitdi. Pro ilə hər gün açıqdır.",
+    prompts: "Öz axşam suallarınızı yazın, bütün hədəflər və planlama günləri açıq qalsın.",
+    insights: "Hansı tapşırıqların davamlı təxirə salındığını və səbəbini görün, bütün hədəflər və planlama günləri açıq.",
+  },
+  spotlight: {
+    ai: {
+      label: "Həftəlik Sİ kouç",
+      example: "Səbirli olun. Uzağı düşünün.",
+      detail: "Ən yaxşı günləriniz ötən axşam qurulan planla başladı.",
+      caption: "Düşüncələrinizdən öyrənir və hər həftə sizə məsləhət verir. Məxfi, iPhone-unuzda.",
+    },
+    prompts: {
+      label: "Öz düşüncə suallarınız",
+      example: "Bu gün enerjimi nə apardı?",
+      detail: "Ardıcıl zənglər. Sabah 10 dəqiqəlik fasilə",
+      caption: "Hər axşam özünüzə sizin üçün önəmli olan sualları verin.",
+    },
+  },
+  benefits: {
+    goals: { title: "Limitsiz hədəflər", detail: "Biznes qurun, bacarıq öyrənin, formaya düşün, hamısı birlikdə" },
+    days: { title: "Limitsiz planlama", detail: "Hər gün planlayın və düşünün, limitsiz" },
+    insights: { title: "Həftəlik nəticələr", detail: "Hansı tapşırıqların təxirə salındığını və səbəbini görün" },
+    prompts: { title: "Fərdi düşüncə sualları", detail: "Özünüzə önəmli olan sualları verin" },
+    ai: { title: "Həftəlik Sİ kouç", detail: "Məxfi və telefonunuzda, heç nə göndərilmir" },
+  },
+  trust: "Məxfi · Hesab yoxdur · İstənilən vaxt ləğv edin",
+  plansLabel: "Planlar",
+  plan: {
+    yearly: "İllik",
+    monthly: "Aylıq",
+    perMonth: "{price} / ay",
+    price: "{price} / {period}",
+    yearlyCaption: "İllik ödəniş",
+    monthlyCaption: "Aylıq ödəniş",
+  },
+  period: {
+    yearly: "il",
+    monthly: "ay",
+  },
+  badge: {
+    save: "{pct} qənaət",
+  },
+  cta: "Davam et",
+  fine: {
+    billed: "{price}/{period}, bu gün ödənilir. Parametrlərdə ləğv edilənədək avtomatik yenilənir.",
+    renews: "Parametrlərdə ləğv edilənədək avtomatik yenilənir.",
+  },
+  restore: "Bərpa et",
+  terms: "Şərtlər",
+  privacy: "Məxfilik",
+  notice: {
+    purchaseFailed: "Alış baş tutmadı. Sizdən ödəniş alınmadı. Yenidən cəhd edin.",
+    restored: "Alışlar bərpa edildi.",
+    restoreFailed: "Bərpa ediləcək heç nə yoxdur və ya App Store cavab vermədi. Yenidən cəhd edin.",
+  },
+} as const;

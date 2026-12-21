@@ -1,0 +1,70 @@
+export default {
+  close: "Funga",
+  eyebrow: "Kinwii Pro",
+  title: {
+    default: "Hindura buri ntego mo intambwe nyayo",
+    goal: "Kora ku ntego zirenze imwe",
+    planning: "Komeza umurava wawe",
+    prompts: "Tekereza ku bigufitiye akamaro",
+    insights: "Menya uko icyumweru cyawe kigenda",
+  },
+  subtitle: {
+    default: "Intego nta mupaka, iminsi yo gutegura nta mupaka, n'ibyo wigira ku bitekerezo byawe.",
+    defaultAi: "Intego n'iminsi yo gutegura nta mupaka, hamwe n'umutoza wa AI wigira ku bitekerezo byawe.",
+    goal: "Gahunda y'ubuntu yibanda ku ntego imwe. Na Pro, kurikirana izo ushaka zose.",
+    planning: "Iminsi yawe y'ubuntu yo gutegura yarangiye. Na Pro, buri munsi uba ufunguye.",
+    prompts: "Andika ibibazo byawe bya nimugoroba, kandi buri ntego n'umunsi wo gutegura bikomeze gufunguka.",
+    insights: "Reba imirimo ihora isubikwa n'impamvu, buri ntego n'umunsi wo gutegura bifunguye.",
+  },
+  spotlight: {
+    ai: {
+      label: "Umutoza wa AI w'icyumweru",
+      example: "Ihangane. Tekereza kure.",
+      detail: "Iminsi yawe myiza yatangiraga na gahunda yakozwe ku mugoroba ubanziriza.",
+      caption: "Yigira ku bitekerezo byawe ikakugira inama buri cyumweru. Ni ibanga, kuri iPhone yawe.",
+    },
+    prompts: {
+      label: "Ibibazo byo kwisuzuma",
+      example: "Ni iki cyantwaye imbaraga uyu munsi?",
+      detail: "Telefone zikurikiranye. Ejo, ikiruhuko cy'iminota 10",
+      caption: "Ibaze buri mugoroba ibibazo bigufitiye akamaro.",
+    },
+  },
+  benefits: {
+    goals: { title: "Intego nta mupaka", detail: "Ubaka ubucuruzi, wige ubumenyi, ugire imbaraga, icyarimwe" },
+    days: { title: "Gutegura nta mupaka", detail: "Tegura kandi wisuzume buri munsi, nta mupaka" },
+    insights: { title: "Isesengura ry'icyumweru", detail: "Reba imirimo ihora isubikwa, n'impamvu" },
+    prompts: { title: "Ibibazo byo kwisuzuma", detail: "Ibaze ibibazo bigufitiye akamaro" },
+    ai: { title: "Umutoza wa AI w'icyumweru", detail: "Ni ibanga kuri telefone yawe, nta kintu cyoherezwa" },
+  },
+  trust: "Ibanga ryawe · Nta konti · Hagarika igihe cyose",
+  plansLabel: "Gahunda",
+  plan: {
+    yearly: "Buri mwaka",
+    monthly: "Buri kwezi",
+    perMonth: "{price} / ukwezi",
+    price: "{price} / {period}",
+    yearlyCaption: "Wishyura buri mwaka",
+    monthlyCaption: "Wishyura buri kwezi",
+  },
+  period: {
+    yearly: "umwaka",
+    monthly: "ukwezi",
+  },
+  badge: {
+    save: "Zigama {pct}",
+  },
+  cta: "Komeza",
+  fine: {
+    billed: "{price}/{period}, wishyuzwa uyu munsi. Byongera kwishyurwa byikora kugeza ubihagaritse muri Igenamiterere.",
+    renews: "Byongera kwishyurwa byikora kugeza ubihagaritse muri Igenamiterere.",
+  },
+  restore: "Garura",
+  terms: "Amabwiriza",
+  privacy: "Ubuzima bwite",
+  notice: {
+    purchaseFailed: "Ntibyakunze. Nta mafaranga wishyujwe. Ongera ugerageze.",
+    restored: "Ibyaguzwe byagaruwe.",
+    restoreFailed: "Nta cyo kugarura, cyangwa App Store ntiyasubije. Ongera ugerageze.",
+  },
+} as const;

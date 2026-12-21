@@ -1,0 +1,70 @@
+export default {
+  close: "Zoumaachen",
+  eyebrow: "Kinwii Pro",
+  title: {
+    default: "Maacht aus all Zil echte Fortschrëtt",
+    goal: "Schafft u méi wéi engem Zil",
+    planning: "Bleift a Schwong",
+    prompts: "Reflektéiert, wat Iech wichteg ass",
+    insights: "Gesitt d'Musteren an Ärer Woch",
+  },
+  subtitle: {
+    default: "Onbegrenzt Ziler, onbegrenzt Planungsdeeg an Abléck aus Äre Reflexiounen.",
+    defaultAi: "Onbegrenzt Ziler a Planungsdeeg, an e KI-Coach, deen aus Äre Reflexioune léiert.",
+    goal: "De gratis Plang konzentréiert sech op een Zil. Mat Pro verfollegt Dir esou vill, wéi Dir wëllt.",
+    planning: "Är gratis Planungsdeeg sinn opgebraucht. Mat Pro bleift all Dag op.",
+    prompts: "Schreift Är eege Froe fir den Owend, an all Zil an all Planungsdag bleift op.",
+    insights: "Gesitt, wéi eng Aufgaben ëmmer erëm verschoben ginn a firwat, mat allen Ziler a Planungsdeeg.",
+  },
+  spotlight: {
+    ai: {
+      label: "KI-Wochecoach",
+      example: "Gedold. Denkt laangfristeg.",
+      detail: "Är bescht Deeg hu mat engem Plang vum Owend virdrun ugefaangen.",
+      caption: "Léiert aus Äre Reflexiounen a coacht Iech all Woch. Privat, op Ärem iPhone.",
+    },
+    prompts: {
+      label: "Är eege Reflexiounsfroen",
+      example: "Wat huet mir haut d'Energie geholl?",
+      detail: "Ee Call nom aneren. Muer eng 10-Minutte-Paus",
+      caption: "Stellt Iech all Owend d'Froen, déi Iech wichteg sinn.",
+    },
+  },
+  benefits: {
+    goals: { title: "Onbegrenzt Ziler", detail: "Firma opbauen, eppes léieren, fit ginn, alles gläichzäiteg" },
+    days: { title: "Onbegrenzt Planungsdeeg", detail: "All Dag plangen a reflektéieren, ouni Limit" },
+    insights: { title: "Wochen-Abléck", detail: "Gesitt, wéi eng Aufgaben ëmmer erëm verschoben ginn, a firwat" },
+    prompts: { title: "Eege Reflexiounsfroen", detail: "Stellt Iech d'Froen, déi Iech wichteg sinn" },
+    ai: { title: "KI-Wochecoach", detail: "Privat op Ärem Handy, näischt gëtt verschéckt" },
+  },
+  trust: "Privat · Kee Kont · Zu all Moment kënnegen",
+  plansLabel: "Pläng",
+  plan: {
+    yearly: "Jäerlech",
+    monthly: "Méintlech",
+    perMonth: "{price} / Mount",
+    price: "{price} / {period}",
+    yearlyCaption: "Jäerlech ofgerechent",
+    monthlyCaption: "Méintlech ofgerechent",
+  },
+  period: {
+    yearly: "Joer",
+    monthly: "Mount",
+  },
+  badge: {
+    save: "{pct} spueren",
+  },
+  cta: "Weider",
+  fine: {
+    billed: "{price}/{period}, haut ofgerechent. Verlängert sech automatesch, bis et an den Astellunge gekënnegt gëtt.",
+    renews: "Verlängert sech automatesch, bis et an den Astellunge gekënnegt gëtt.",
+  },
+  restore: "Erëmhierstellen",
+  terms: "Bedéngungen",
+  privacy: "Dateschutz",
+  notice: {
+    purchaseFailed: "Dat huet net geklappt. Iech gouf näischt verrechent. Probéiert nach eng Kéier.",
+    restored: "Akeef erëmhiergestallt.",
+    restoreFailed: "Näischt erëmzehierstellen, oder den App Store huet net geäntwert. Probéiert nach eng Kéier.",
+  },
+} as const;

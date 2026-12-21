@@ -1,0 +1,70 @@
+export default {
+  close: "Yopish",
+  eyebrow: "Kinwii Pro",
+  title: {
+    default: "Har maqsadni real natijaga aylantiring",
+    goal: "Bir nechta maqsad ustida ishlang",
+    planning: "Sur’atingizni yoʻqotmang",
+    prompts: "Siz uchun muhim narsalar haqida oʻylang",
+    insights: "Haftangizdagi qonuniyatlarni koʻring",
+  },
+  subtitle: {
+    default: "Cheksiz maqsadlar, cheksiz rejalashtirish kunlari va mulohazalaringizdan xulosalar.",
+    defaultAi: "Cheksiz maqsadlar va rejalashtirish kunlari, hamda mulohazalaringizdan oʻrganadigan SI murabbiy.",
+    goal: "Bepul tarif bitta maqsadga moʻljallangan. Pro bilan xohlagancha maqsad sari intiling.",
+    planning: "Bepul rejalashtirish kunlaringiz tugadi. Pro bilan har kun ochiq.",
+    prompts: "Kechki savollaringizni oʻzingiz yozing, barcha maqsad va rejalashtirish kunlari esa ochiq qoladi.",
+    insights: "Qaysi vazifalar doim keyinga surilayotganini va nega ekanini koʻring, barcha maqsad va rejalashtirish kunlari ochiq.",
+  },
+  spotlight: {
+    ai: {
+      label: "Haftalik SI murabbiy",
+      example: "Sabr qiling. Uzoqni koʻzlang.",
+      detail: "Eng yaxshi kunlaringiz oldingi kechadagi rejadan boshlangan.",
+      caption: "Mulohazalaringizdan oʻrganadi va har hafta maslahat beradi. Maxfiy, iPhone’ingizda.",
+    },
+    prompts: {
+      label: "Oʻz mulohaza savollaringiz",
+      example: "Bugun energiyamni nima oldi?",
+      detail: "Ketma-ket qoʻngʻiroqlar. Ertaga 10 daqiqa tanaffus",
+      caption: "Har kech oʻzingizga muhim boʻlgan savollarni bering.",
+    },
+  },
+  benefits: {
+    goals: { title: "Cheksiz maqsadlar", detail: "Biznes qurish, koʻnikma oʻrganish, sport — hammasi birga" },
+    days: { title: "Cheksiz reja kunlari", detail: "Har kuni rejalang va mulohaza qiling, cheklovsiz" },
+    insights: { title: "Haftalik xulosalar", detail: "Qaysi vazifalar keyinga surilayotganini va nega ekanini koʻring" },
+    prompts: { title: "Oʻz mulohaza savollari", detail: "Oʻzingizga muhim boʻlgan savollarni bering" },
+    ai: { title: "Haftalik SI murabbiy", detail: "Maxfiy va telefoningizda, hech narsa yuborilmaydi" },
+  },
+  trust: "Maxfiy · Hisobsiz · Istalgan vaqtda bekor qilish",
+  plansLabel: "Tariflar",
+  plan: {
+    yearly: "Yillik",
+    monthly: "Oylik",
+    perMonth: "{price} / oy",
+    price: "{price} / {period}",
+    yearlyCaption: "Yiliga toʻlov",
+    monthlyCaption: "Oyiga toʻlov",
+  },
+  period: {
+    yearly: "yil",
+    monthly: "oy",
+  },
+  badge: {
+    save: "{pct} tejash",
+  },
+  cta: "Davom etish",
+  fine: {
+    billed: "{price}/{period}, bugun toʻlanadi. Sozlamalarda bekor qilinmaguncha avtomatik yangilanadi.",
+    renews: "Sozlamalarda bekor qilinmaguncha avtomatik yangilanadi.",
+  },
+  restore: "Tiklash",
+  terms: "Shartlar",
+  privacy: "Maxfiylik",
+  notice: {
+    purchaseFailed: "Xarid amalga oshmadi. Sizdan pul yechilmadi. Qayta urinib koʻring.",
+    restored: "Xaridlar tiklandi.",
+    restoreFailed: "Tiklanadigan narsa yoʻq yoki App Store javob bermadi. Qayta urinib koʻring.",
+  },
+} as const;

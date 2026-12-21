@@ -1,0 +1,70 @@
+export default {
+  close: "Sulge",
+  eyebrow: "Kinwii Pro",
+  title: {
+    default: "Muuda iga eesmärk päris edusammuks",
+    goal: "Tööta rohkem kui ühe eesmärgi kallal",
+    planning: "Hoia hoogu",
+    prompts: "Mõtiskle selle üle, mis on sulle oluline",
+    insights: "Näe oma nädala mustreid",
+  },
+  subtitle: {
+    default: "Piiramatult eesmärke ja planeerimispäevi ning ülevaated sinu mõtisklustest.",
+    defaultAi: "Piiramatult eesmärke ja planeerimispäevi ning AI-coach, kes õpib sinu mõtisklustest.",
+    goal: "Tasuta pakett keskendub ühele eesmärgile. Pro-ga saad neid seada nii palju, kui soovid.",
+    planning: "Oled tasuta planeerimispäevad ära kasutanud. Pro-ga on iga päev avatud.",
+    prompts: "Kirjuta oma õhtused küsimused ning hoia kõik eesmärgid ja planeerimispäevad avatuna.",
+    insights: "Vaata, millised ülesanded ikka edasi lükkuvad ja miks, kõigi eesmärkide ja päevadega avatud.",
+  },
+  spotlight: {
+    ai: {
+      label: "Iganädalane AI-coach",
+      example: "Ole kannatlik. Mõtle kaugele.",
+      detail: "Sinu parimad päevad algasid eelmise õhtu plaaniga.",
+      caption: "Õpib sinu mõtisklustest ja juhendab sind iga nädal. Privaatselt, sinu iPhone'is.",
+    },
+    prompts: {
+      label: "Oma mõtisklusküsimused",
+      example: "Mis mu energia täna ära võttis?",
+      detail: "Kõned järjest. Homme 10-minutiline paus",
+      caption: "Küsi endalt igal õhtul küsimusi, mis on sulle olulised.",
+    },
+  },
+  benefits: {
+    goals: { title: "Piiramatult eesmärke", detail: "Äri, uus oskus, parem vorm – kõik korraga" },
+    days: { title: "Piiramatu planeerimine", detail: "Planeeri ja mõtiskle iga päev, piiranguteta" },
+    insights: { title: "Nädala ülevaated", detail: "Vaata, millised ülesanded ikka edasi lükkuvad, ja miks" },
+    prompts: { title: "Oma mõtisklusküsimused", detail: "Küsi endalt küsimusi, mis on sulle olulised" },
+    ai: { title: "Iganädalane AI-coach", detail: "Privaatne ja sinu telefonis, midagi ei saadeta" },
+  },
+  trust: "Privaatne · Kontot pole vaja · Tühista igal ajal",
+  plansLabel: "Paketid",
+  plan: {
+    yearly: "Aastane",
+    monthly: "Kuine",
+    perMonth: "{price} / kuus",
+    price: "{price} / {period}",
+    yearlyCaption: "Arveldus kord aastas",
+    monthlyCaption: "Arveldus kord kuus",
+  },
+  period: {
+    yearly: "aasta",
+    monthly: "kuu",
+  },
+  badge: {
+    save: "Säästa {pct}",
+  },
+  cta: "Jätka",
+  fine: {
+    billed: "{price}/{period}, tasutakse täna. Uueneb automaatselt, kuni tühistad selle Seadetes.",
+    renews: "Uueneb automaatselt, kuni tühistad selle Seadetes.",
+  },
+  restore: "Taasta",
+  terms: "Tingimused",
+  privacy: "Privaatsus",
+  notice: {
+    purchaseFailed: "See ei õnnestunud. Sinult ei võetud tasu. Proovi uuesti.",
+    restored: "Ostud taastatud.",
+    restoreFailed: "Pole midagi taastada või App Store ei vastanud. Proovi uuesti.",
+  },
+} as const;

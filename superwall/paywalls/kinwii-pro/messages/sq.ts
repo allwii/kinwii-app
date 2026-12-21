@@ -1,0 +1,70 @@
+export default {
+  close: "Mbyll",
+  eyebrow: "Kinwii Pro",
+  title: {
+    default: "Ktheje çdo qëllim në përparim real",
+    goal: "Puno për më shumë se një qëllim",
+    planning: "Ruaje vrullin",
+    prompts: "Reflekto për atë që ka rëndësi për ty",
+    insights: "Shih modelet e javës sate",
+  },
+  subtitle: {
+    default: "Qëllime pa limit, ditë planifikimi pa limit dhe njohuri nga reflektimet e tua.",
+    defaultAi: "Qëllime dhe ditë planifikimi pa limit, plus një trajner AI që mëson nga reflektimet e tua.",
+    goal: "Plani falas fokusohet te një qëllim. Me Pro mund të ndjekësh sa të duash.",
+    planning: "I ke përdorur ditët falas të planifikimit. Me Pro çdo ditë mbetet e hapur.",
+    prompts: "Shkruaj pyetjet e tua të mbrëmjes, me çdo qëllim dhe ditë planifikimi të hapur.",
+    insights: "Shih cilat detyra shtyhen vazhdimisht dhe pse, me çdo qëllim dhe ditë planifikimi të hapur.",
+  },
+  spotlight: {
+    ai: {
+      label: "Trajneri javor AI",
+      example: "Ki durim. Mendo afatgjatë.",
+      detail: "Ditët e tua më të mira nisën me një plan nga mbrëmja më parë.",
+      caption: "Mëson nga reflektimet e tua dhe të udhëzon çdo javë. Privat, në iPhone-in tënd.",
+    },
+    prompts: {
+      label: "Pyetje të tuat reflektimi",
+      example: "Çfarë ma shteroi energjinë sot?",
+      detail: "Telefonata pa pushim. Nesër, 10 minuta pushim",
+      caption: "Bëji vetes çdo mbrëmje pyetjet që kanë rëndësi për ty.",
+    },
+  },
+  benefits: {
+    goals: { title: "Qëllime pa limit", detail: "Biznes, një aftësi e re, forma fizike, të gjitha njëherësh" },
+    days: { title: "Planifikim pa limit", detail: "Planifiko dhe reflekto çdo ditë, pa kufi" },
+    insights: { title: "Njohuri javore", detail: "Shih cilat detyra shtyhen vazhdimisht, dhe pse" },
+    prompts: { title: "Pyetje të tuat reflektimi", detail: "Bëji vetes pyetjet që kanë rëndësi për ty" },
+    ai: { title: "Trajneri javor AI", detail: "Privat, në telefonin tënd, asgjë nuk dërgohet" },
+  },
+  trust: "Privat · Pa llogari · Anulo kur të duash",
+  plansLabel: "Planet",
+  plan: {
+    yearly: "Vjetor",
+    monthly: "Mujor",
+    perMonth: "{price} / muaj",
+    price: "{price} / {period}",
+    yearlyCaption: "Faturohet çdo vit",
+    monthlyCaption: "Faturohet çdo muaj",
+  },
+  period: {
+    yearly: "vit",
+    monthly: "muaj",
+  },
+  badge: {
+    save: "Kurse {pct}",
+  },
+  cta: "Vazhdo",
+  fine: {
+    billed: "{price}/{period}, faturohet sot. Rinovohet automatikisht derisa ta anulosh te Cilësimet.",
+    renews: "Rinovohet automatikisht derisa ta anulosh te Cilësimet.",
+  },
+  restore: "Rikthe",
+  terms: "Kushtet",
+  privacy: "Privatësia",
+  notice: {
+    purchaseFailed: "Nuk funksionoi. Nuk je tarifuar. Provo sërish.",
+    restored: "Blerjet u rikthyen.",
+    restoreFailed: "S'ka asgjë për të rikthyer, ose App Store nuk u përgjigj. Provo sërish.",
+  },
+} as const;
