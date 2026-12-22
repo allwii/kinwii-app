@@ -449,6 +449,10 @@ class AppLocalizationsRo extends AppLocalizations {
       'La deschidere, Kinwii cere Face ID sau codul de acces.';
 
   @override
+  String get settingsPrivacyLockOnAndroid =>
+      'Deschiderea Kinwii cere amprenta, fața sau blocarea ecranului.';
+
+  @override
   String get settingsPrivacyLockUnavailable =>
       'Setează un cod de acces pe acest telefon ca să blochezi Kinwii.';
 
@@ -462,6 +466,9 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get settingsLockFaceId => 'Blocare cu Face ID';
+
+  @override
+  String get settingsLockAndroid => 'Blochează Kinwii';
 
   @override
   String get settingsOnDeviceAi => 'AI pe dispozitiv';

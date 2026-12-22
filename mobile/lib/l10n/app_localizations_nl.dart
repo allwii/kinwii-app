@@ -446,6 +446,10 @@ class AppLocalizationsNl extends AppLocalizations {
       'Bij het openen vraagt Kinwii om Face ID of je toegangscode.';
 
   @override
+  String get settingsPrivacyLockOnAndroid =>
+      'Voor het openen van Kinwii is je vingerafdruk, gezicht of schermvergrendeling nodig.';
+
+  @override
   String get settingsPrivacyLockUnavailable =>
       'Stel een toegangscode in op deze telefoon om Kinwii te vergrendelen.';
 
@@ -459,6 +463,9 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get settingsLockFaceId => 'Vergrendel met Face ID';
+
+  @override
+  String get settingsLockAndroid => 'Kinwii vergrendelen';
 
   @override
   String get settingsOnDeviceAi => 'AI op het apparaat';

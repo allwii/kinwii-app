@@ -426,6 +426,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsPrivacyLockOn => 'Kinwii를 열 때 Face ID 또는 암호를 요구합니다.';
 
   @override
+  String get settingsPrivacyLockOnAndroid =>
+      'Kinwii를 열 때 지문, 얼굴 또는 화면 잠금이 필요합니다.';
+
+  @override
   String get settingsPrivacyLockUnavailable => 'Kinwii를 잠그려면 이 휴대폰에 암호를 설정하세요.';
 
   @override
@@ -437,6 +441,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsLockFaceId => 'Face ID로 잠금';
+
+  @override
+  String get settingsLockAndroid => 'Kinwii 잠금';
 
   @override
   String get settingsOnDeviceAi => '기기 내 AI';

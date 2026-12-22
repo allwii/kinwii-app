@@ -440,6 +440,10 @@ class AppLocalizationsSl extends AppLocalizations {
       'Ob odpiranju Kinwii zahteva Face ID ali kodo.';
 
   @override
+  String get settingsPrivacyLockOnAndroid =>
+      'Za odpiranje Kinwii bo potreben prstni odtis, obraz ali zaklepanje zaslona.';
+
+  @override
   String get settingsPrivacyLockUnavailable =>
       'Za zaklepanje aplikacije Kinwii v tem telefonu nastavite kodo.';
 
@@ -453,6 +457,9 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get settingsLockFaceId => 'Zakleni s Face ID';
+
+  @override
+  String get settingsLockAndroid => 'Zakleni Kinwii';
 
   @override
   String get settingsOnDeviceAi => 'UI v napravi';

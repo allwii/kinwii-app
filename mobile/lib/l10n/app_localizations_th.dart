@@ -441,6 +441,10 @@ class AppLocalizationsTh extends AppLocalizations {
       'การเปิด Kinwii จะต้องใช้ Face ID หรือรหัสของคุณ';
 
   @override
+  String get settingsPrivacyLockOnAndroid =>
+      'การเปิด Kinwii จะต้องใช้ลายนิ้วมือ ใบหน้า หรือการล็อกหน้าจอ';
+
+  @override
   String get settingsPrivacyLockUnavailable =>
       'ตั้งรหัสบนโทรศัพท์เครื่องนี้เพื่อล็อก Kinwii';
 
@@ -454,6 +458,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get settingsLockFaceId => 'ล็อกด้วย Face ID';
+
+  @override
+  String get settingsLockAndroid => 'ล็อก Kinwii';
 
   @override
   String get settingsOnDeviceAi => 'AI บนอุปกรณ์';

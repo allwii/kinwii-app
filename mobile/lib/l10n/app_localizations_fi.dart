@@ -448,6 +448,10 @@ class AppLocalizationsFi extends AppLocalizations {
       'Kinwii pyytää avattaessa Face ID:tä tai pääsykoodia.';
 
   @override
+  String get settingsPrivacyLockOnAndroid =>
+      'Kinwiin avaaminen vaatii sormenjäljen, kasvot tai näytön lukituksen.';
+
+  @override
   String get settingsPrivacyLockUnavailable =>
       'Aseta puhelimeen pääsykoodi, niin voit lukita Kinwiin.';
 
@@ -461,6 +465,9 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get settingsLockFaceId => 'Lukitse Face ID:llä';
+
+  @override
+  String get settingsLockAndroid => 'Lukitse Kinwii';
 
   @override
   String get settingsOnDeviceAi => 'Laitteen tekoäly';

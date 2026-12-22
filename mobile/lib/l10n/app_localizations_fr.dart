@@ -455,6 +455,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Kinwii demande Face ID ou votre code à l’ouverture.';
 
   @override
+  String get settingsPrivacyLockOnAndroid =>
+      'L\'ouverture de Kinwii demande votre empreinte, votre visage ou le verrouillage de l\'écran.';
+
+  @override
   String get settingsPrivacyLockUnavailable =>
       'Définissez un code sur ce téléphone pour verrouiller Kinwii.';
 
@@ -468,6 +472,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsLockFaceId => 'Verrouiller avec Face ID';
+
+  @override
+  String get settingsLockAndroid => 'Verrouiller Kinwii';
 
   @override
   String get settingsOnDeviceAi => 'IA sur l’appareil';

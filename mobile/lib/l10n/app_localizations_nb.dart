@@ -439,6 +439,10 @@ class AppLocalizationsNb extends AppLocalizations {
       'Når du åpner Kinwii, blir du bedt om Face ID eller koden din.';
 
   @override
+  String get settingsPrivacyLockOnAndroid =>
+      'For å åpne Kinwii trenger du fingeravtrykk, ansikt eller skjermlås.';
+
+  @override
   String get settingsPrivacyLockUnavailable =>
       'Angi en kode på denne telefonen for å låse Kinwii.';
 
@@ -452,6 +456,9 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get settingsLockFaceId => 'Lås med Face ID';
+
+  @override
+  String get settingsLockAndroid => 'Lås Kinwii';
 
   @override
   String get settingsOnDeviceAi => 'KI på enheten';

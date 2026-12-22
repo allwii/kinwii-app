@@ -447,6 +447,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Kinwii açılırken Face ID veya parolanı ister.';
 
   @override
+  String get settingsPrivacyLockOnAndroid =>
+      'Kinwii\'yi açmak için parmak iziniz, yüzünüz veya ekran kilidiniz gerekir.';
+
+  @override
   String get settingsPrivacyLockUnavailable =>
       'Kinwii’yi kilitlemek için bu telefonda bir parola belirle.';
 
@@ -460,6 +464,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsLockFaceId => 'Face ID ile kilitle';
+
+  @override
+  String get settingsLockAndroid => 'Kinwii\'yi kilitle';
 
   @override
   String get settingsOnDeviceAi => 'Cihaz üzerinde yapay zekâ';

@@ -443,6 +443,10 @@ class AppLocalizationsCs extends AppLocalizations {
       'Při otevření Kinwii vyžaduje Face ID nebo kód.';
 
   @override
+  String get settingsPrivacyLockOnAndroid =>
+      'Otevření Kinwii vyžaduje otisk prstu, obličej nebo zámek obrazovky.';
+
+  @override
   String get settingsPrivacyLockUnavailable =>
       'Chcete-li Kinwii zamknout, nastavte si v telefonu kód.';
 
@@ -456,6 +460,9 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get settingsLockFaceId => 'Zamykat pomocí Face ID';
+
+  @override
+  String get settingsLockAndroid => 'Zamknout Kinwii';
 
   @override
   String get settingsOnDeviceAi => 'AI v zařízení';

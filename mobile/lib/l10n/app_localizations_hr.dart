@@ -444,6 +444,10 @@ class AppLocalizationsHr extends AppLocalizations {
       'Za otvaranje aplikacije Kinwii traži se Face ID ili šifra.';
 
   @override
+  String get settingsPrivacyLockOnAndroid =>
+      'Za otvaranje Kinwiija trebat će otisak prsta, lice ili zaključavanje zaslona.';
+
+  @override
   String get settingsPrivacyLockUnavailable =>
       'Postavi šifru na ovom telefonu kako bi se Kinwii mogao zaključati.';
 
@@ -457,6 +461,9 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get settingsLockFaceId => 'Zaključaj s Face ID-jem';
+
+  @override
+  String get settingsLockAndroid => 'Zaključaj Kinwii';
 
   @override
   String get settingsOnDeviceAi => 'AI na uređaju';

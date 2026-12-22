@@ -447,6 +447,10 @@ class AppLocalizationsTe extends AppLocalizations {
       'Kinwii తెరిచేటప్పుడు Face ID లేదా మీ పాస్‌కోడ్ అడుగుతుంది.';
 
   @override
+  String get settingsPrivacyLockOnAndroid =>
+      'Kinwii తెరవడానికి మీ వేలిముద్ర, ముఖం లేదా స్క్రీన్ లాక్ కావాలి.';
+
+  @override
   String get settingsPrivacyLockUnavailable =>
       'Kinwiiని లాక్ చేయడానికి ఈ ఫోన్‌లో పాస్‌కోడ్ సెట్ చేయండి.';
 
@@ -460,6 +464,9 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get settingsLockFaceId => 'Face IDతో లాక్ చేయండి';
+
+  @override
+  String get settingsLockAndroid => 'Kinwii లాక్ చేయండి';
 
   @override
   String get settingsOnDeviceAi => 'పరికరంలోనే AI';

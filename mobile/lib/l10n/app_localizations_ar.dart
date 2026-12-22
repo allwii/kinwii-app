@@ -438,6 +438,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'يطلب Kinwii بصمة الوجه أو رمز الدخول عند فتحه.';
 
   @override
+  String get settingsPrivacyLockOnAndroid =>
+      'يطلب فتح Kinwii بصمة إصبعك أو وجهك أو قفل الشاشة.';
+
+  @override
   String get settingsPrivacyLockUnavailable =>
       'عيّن رمز دخول لهذا الهاتف لقفل Kinwii.';
 
@@ -451,6 +455,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsLockFaceId => 'القفل ببصمة الوجه';
+
+  @override
+  String get settingsLockAndroid => 'قفل Kinwii';
 
   @override
   String get settingsOnDeviceAi => 'ذكاء اصطناعي على الجهاز';

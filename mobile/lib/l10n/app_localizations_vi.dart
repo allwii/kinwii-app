@@ -444,6 +444,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Mở Kinwii cần Face ID hoặc mật mã của bạn.';
 
   @override
+  String get settingsPrivacyLockOnAndroid =>
+      'Mở Kinwii sẽ cần vân tay, khuôn mặt hoặc khóa màn hình của bạn.';
+
+  @override
   String get settingsPrivacyLockUnavailable =>
       'Đặt mật mã cho điện thoại này để khóa Kinwii.';
 
@@ -457,6 +461,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsLockFaceId => 'Khóa bằng Face ID';
+
+  @override
+  String get settingsLockAndroid => 'Khóa Kinwii';
 
   @override
   String get settingsOnDeviceAi => 'AI trên thiết bị';

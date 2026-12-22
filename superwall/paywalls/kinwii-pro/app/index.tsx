@@ -1,6 +1,7 @@
 import * as React from "react";
 import {
   useActions,
+  useDevice,
   useHaptics,
   useProducts,
   usePurchase,
@@ -10,6 +11,14 @@ import {
 } from "superwall/hooks";
 import { benefitIcons, CheckIcon, CloseIcon, LockIcon, type Benefit } from "../components/Icons";
 import { Spotlight, type SpotlightKind } from "../components/Spotlight";
+
+/** The restore message names the App Store; on Android it's Google Play (with the article some languages put first). */
+const toGooglePlay = (text: string) =>
+  text
+    .replace(/\b(?:the|der|den|de|el|az) App Store\b/g, (m) => (m.startsWith("az") ? "a Google Play" : "Google Play"))
+    .replace(/\b[lL][-'’]App Store\b/g, "Google Play")
+    .replace(/ה-App Store/g, "-Google Play")
+    .replace(/App Store/g, "Google Play");
 
 type Plan = "yearly" | "monthly";
 
@@ -49,6 +58,7 @@ export default function Index() {
   const { getProduct } = useProducts();
   const { purchase } = usePurchase();
   const { t, locale } = useTranslation();
+  const { hostPlatform } = useDevice();
   const haptics = useHaptics();
   const { user, params } = useVariables();
   // The SDK preloads paywalls hidden: the entrance waits for paywall_open.
@@ -107,7 +117,7 @@ export default function Index() {
     // "Nothing to restore" and a store error both resolve `failed`; the copy covers both.
     const result = await restore();
     if (result.status === "restored") haptics.success();
-    setNotice(result.status === "restored" ? t("notice.restored") : t("notice.restoreFailed"));
+    setNotice(result.status === "restored" ? t("notice.restored") : (hostPlatform === "android" ? toGooglePlay(t("notice.restoreFailed")) : t("notice.restoreFailed")));
   };
 
   return (

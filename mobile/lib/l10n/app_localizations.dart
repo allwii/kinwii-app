@@ -962,6 +962,12 @@ abstract class AppLocalizations {
   /// **'Opening Kinwii asks for Face ID or your passcode.'**
   String get settingsPrivacyLockOn;
 
+  /// Settings privacy footer on Android, first sentence, when the phone can lock the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening Kinwii asks for your fingerprint, face or screen lock.'**
+  String get settingsPrivacyLockOnAndroid;
+
   /// Settings privacy footer, first sentence, when the phone has no passcode so the app can't be locked.
   ///
   /// In en, this message translates to:
@@ -985,6 +991,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Lock with Face ID'**
   String get settingsLockFaceId;
+
+  /// Settings switch row title on Android: require the fingerprint, face or screen lock to open the app. Keep 'Kinwii'. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock Kinwii'**
+  String get settingsLockAndroid;
 
   /// Settings switch row title: turn the AI that runs only on the phone on or off. Short.
   ///

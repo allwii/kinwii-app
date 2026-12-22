@@ -451,6 +451,10 @@ class AppLocalizationsHu extends AppLocalizations {
       'A Kinwii megnyitásához Face ID vagy jelkód szükséges.';
 
   @override
+  String get settingsPrivacyLockOnAndroid =>
+      'A Kinwii megnyitásához ujjlenyomat, arc vagy képernyőzár kell.';
+
+  @override
   String get settingsPrivacyLockUnavailable =>
       'Állíts be jelkódot a telefonon, hogy zárolhasd a Kinwiit.';
 
@@ -464,6 +468,9 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get settingsLockFaceId => 'Zárolás Face ID-val';
+
+  @override
+  String get settingsLockAndroid => 'Kinwii zárolása';
 
   @override
   String get settingsOnDeviceAi => 'Eszközön futó MI';

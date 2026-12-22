@@ -453,6 +453,10 @@ class AppLocalizationsMs extends AppLocalizations {
       'Membuka Kinwii memerlukan Face ID atau kod laluan anda.';
 
   @override
+  String get settingsPrivacyLockOnAndroid =>
+      'Membuka Kinwii memerlukan cap jari, wajah atau kunci skrin anda.';
+
+  @override
   String get settingsPrivacyLockUnavailable =>
       'Tetapkan kod laluan pada telefon ini untuk mengunci Kinwii.';
 
@@ -466,6 +470,9 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get settingsLockFaceId => 'Kunci dengan Face ID';
+
+  @override
+  String get settingsLockAndroid => 'Kunci Kinwii';
 
   @override
   String get settingsOnDeviceAi => 'AI pada peranti';

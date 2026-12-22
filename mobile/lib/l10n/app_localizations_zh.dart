@@ -413,6 +413,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsPrivacyLockOn => '打开 Kinwii 时需要面容 ID 或密码。';
 
   @override
+  String get settingsPrivacyLockOnAndroid => '打开 Kinwii 时需要指纹、人脸或屏幕锁。';
+
+  @override
   String get settingsPrivacyLockUnavailable => '在这台手机上设置密码后，即可锁定 Kinwii。';
 
   @override
@@ -423,6 +426,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsLockFaceId => '用面容 ID 锁定';
+
+  @override
+  String get settingsLockAndroid => '锁定 Kinwii';
 
   @override
   String get settingsOnDeviceAi => '设备端 AI';
@@ -2425,6 +2431,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get settingsPrivacyLockOn => '打開 Kinwii 時需要 Face ID 或密碼。';
 
   @override
+  String get settingsPrivacyLockOnAndroid => '開啟 Kinwii 時需要指紋、臉孔或螢幕鎖定。';
+
+  @override
   String get settingsPrivacyLockUnavailable => '請為這支手機設定密碼，才能鎖定 Kinwii。';
 
   @override
@@ -2435,6 +2444,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsLockFaceId => '使用 Face ID 鎖定';
+
+  @override
+  String get settingsLockAndroid => '鎖定 Kinwii';
 
   @override
   String get settingsOnDeviceAi => '裝置端 AI';

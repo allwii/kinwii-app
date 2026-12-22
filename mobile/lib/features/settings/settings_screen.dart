@@ -202,7 +202,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
                       header: l.settingsPrivacy,
                       // Whole sentences, joined: each stands on its own in any language.
                       footer: _FooterText([
-                        _canLock ? l.settingsPrivacyLockOn : l.settingsPrivacyLockUnavailable,
+                        _canLock
+                            ? (Platform.isIOS ? l.settingsPrivacyLockOn : l.settingsPrivacyLockOnAndroid)
+                            : l.settingsPrivacyLockUnavailable,
                         if (ai) l.settingsPrivacyAi,
                         l.settingsPrivacyUsage,
                       ].join(' ')),
@@ -210,7 +212,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
                         _SwitchRow(
                           icon: Icons.face,
                           tint: const Color(0xFF16A34A),
-                          title: l.settingsLockFaceId,
+                          title: Platform.isIOS ? l.settingsLockFaceId : l.settingsLockAndroid,
                           value: s.lockEnabled && _canLock,
                           onChanged: _canLock ? _setLock : null,
                         ),

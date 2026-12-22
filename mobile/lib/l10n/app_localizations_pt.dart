@@ -449,6 +449,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Ao abrir o Kinwii, será pedido o Face ID ou seu código.';
 
   @override
+  String get settingsPrivacyLockOnAndroid =>
+      'Abrir o Kinwii vai pedir sua digital, seu rosto ou o bloqueio de tela.';
+
+  @override
   String get settingsPrivacyLockUnavailable =>
       'Defina um código neste celular para bloquear o Kinwii.';
 
@@ -462,6 +466,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsLockFaceId => 'Bloquear com Face ID';
+
+  @override
+  String get settingsLockAndroid => 'Bloquear o Kinwii';
 
   @override
   String get settingsOnDeviceAi => 'IA no dispositivo';
@@ -2580,6 +2587,10 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
       'Abrir o Kinwii pede o Face ID ou o código.';
 
   @override
+  String get settingsPrivacyLockOnAndroid =>
+      'Abrir o Kinwii vai pedir a sua impressão digital, rosto ou bloqueio de ecrã.';
+
+  @override
   String get settingsPrivacyLockUnavailable =>
       'Defina um código neste telemóvel para bloquear o Kinwii.';
 
@@ -2593,6 +2604,9 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get settingsLockFaceId => 'Bloquear com Face ID';
+
+  @override
+  String get settingsLockAndroid => 'Bloquear o Kinwii';
 
   @override
   String get settingsOnDeviceAi => 'IA no dispositivo';

@@ -548,6 +548,10 @@
   "@settingsPrivacyLockOn": {
     "description": "Settings privacy footer, first sentence, when the phone can lock the app. 'Face ID' is Apple's name; keep it."
   },
+  "settingsPrivacyLockOnAndroid": "Opening Kinwii asks for your fingerprint, face or screen lock.",
+  "@settingsPrivacyLockOnAndroid": {
+    "description": "Settings privacy footer on Android, first sentence, when the phone can lock the app."
+  },
   "settingsPrivacyLockUnavailable": "Set a passcode on this phone to lock Kinwii.",
   "@settingsPrivacyLockUnavailable": {
     "description": "Settings privacy footer, first sentence, when the phone has no passcode so the app can't be locked."
@@ -563,6 +567,10 @@
   "settingsLockFaceId": "Lock with Face ID",
   "@settingsLockFaceId": {
     "description": "Settings switch row title: require Face ID (or the passcode) to open the app. Keep short."
+  },
+  "settingsLockAndroid": "Lock Kinwii",
+  "@settingsLockAndroid": {
+    "description": "Settings switch row title on Android: require the fingerprint, face or screen lock to open the app. Keep 'Kinwii'. Short."
   },
   "settingsOnDeviceAi": "On-device AI",
   "@settingsOnDeviceAi": {
