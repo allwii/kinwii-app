@@ -1,0 +1,166 @@
+{
+ "locale": "zh-Hans",
+ "proposal": {
+  "name": "Kinwii: 目标管理与每日反思日记",
+  "subtitle": "改变人生:每日聚焦与复盘,周计划,成长与规划",
+  "keywords": "journal,diary,私密,AI,计划表,手账,周报,年度,愿望,备忘,感恩,晨间,专注,优先"
+ },
+ "name_en": "Kinwii: Goal management & daily reflection diary",
+ "subtitle_en": "Change your life: daily focus & review, weekly plan, growth & planning",
+ "judgments": {
+  "日记": {
+   "intent": "good",
+   "note": "established diary apps, all large"
+  },
+  "计划": {
+   "intent": "good",
+   "note": "to-do, pomodoro and plan apps, all large"
+  },
+  "日记本": {
+   "intent": "good",
+   "note": "established diary apps"
+  },
+  "计划表": {
+   "intent": "good",
+   "note": "to-do and plan-sheet apps"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "diary apps plus a few food/photo logs"
+  },
+  "写日记": {
+   "intent": "good",
+   "note": "established diary apps"
+  },
+  "journal": {
+   "intent": "good",
+   "note": "journals and diaries, one vocab app"
+  },
+  "每日计划": {
+   "intent": "good",
+   "note": "daily plan and to-do apps"
+  },
+  "目标": {
+   "intent": "good",
+   "note": "goal maps, progress bars, plan apps"
+  },
+  "规划": {
+   "intent": "good",
+   "note": "plan and to-do apps"
+  },
+  "复盘": {
+   "intent": "mixed",
+   "note": "half stock-trading review tools, half personal review diaries"
+  },
+  "planner": {
+   "intent": "mixed",
+   "note": "Microsoft Planner, interior design, game tools"
+  },
+  "手账": {
+   "intent": "mixed",
+   "note": "decorative sticker journals and scrapbooks"
+  },
+  "周计划": {
+   "intent": "good",
+   "note": "weekly planners and plan books"
+  },
+  "目标打卡": {
+   "intent": "mixed",
+   "note": "mostly habit check-in trackers"
+  },
+  "goal": {
+   "intent": "wrong",
+   "note": "football scores and fitness"
+  },
+  "目标管理": {
+   "intent": "good",
+   "note": "goal/OKR management and plan apps"
+  },
+  "目标计划": {
+   "intent": "good",
+   "note": "goal plan apps, some savings goals"
+  },
+  "私密日记": {
+   "intent": "good",
+   "note": "private diaries"
+  },
+  "反思日记": {
+   "intent": "good",
+   "note": "reflection and morning diaries"
+  },
+  "ai日记": {
+   "intent": "good",
+   "note": "AI life-log and diary companions"
+  },
+  "人生规划": {
+   "intent": "good",
+   "note": "life-goal planners and OKR apps"
+  },
+  "每日复盘": {
+   "intent": "good",
+   "note": "daily review diaries, one trading app"
+  },
+  "成长日记": {
+   "intent": "mixed",
+   "note": "diaries plus baby, pet and plant growth logs"
+  }
+ },
+ "top4_targets": [
+  "计划表",
+  "journal",
+  "复盘",
+  "周计划",
+  "私密日记",
+  "反思日记",
+  "人生规划",
+  "每日复盘"
+ ],
+ "top10_targets": [
+  "diary",
+  "每日计划",
+  "目标管理",
+  "目标计划",
+  "ai日记"
+ ],
+ "wrong_intent": [
+  "goal"
+ ],
+ "value_now": 50.7,
+ "value_proposal": 232.2,
+ "dropped": [
+  {
+   "word": "打卡/习惯",
+   "why": "habit check-in intent; brief bans habit words"
+  },
+  {
+   "word": "自律",
+   "why": "hustle tone, no target"
+  },
+  {
+   "word": "待办/清单/todo",
+   "why": "to-do intent, no target"
+  },
+  {
+   "word": "心情",
+   "why": "mood word, banned"
+  },
+  {
+   "word": "效率",
+   "why": "no target phrase"
+  },
+  {
+   "word": "记录",
+   "why": "no target phrase"
+  },
+  {
+   "word": "时间管理",
+   "why": "keyword field is 100 bytes; least value per byte"
+  },
+  {
+   "word": "自我提升",
+   "why": "keyword field is 100 bytes; least value per byte"
+  }
+ ],
+ "rationale": "Name and subtitle written by the owner (21 Dec). Name '周计划表与反思日记' covers 计划表 and 周计划 (weak4=1) plus 反思日记 (weak4=3); the subtitle covers 每日复盘, 人生规划 (weak4=2), 目标管理 and 每日计划. English journal/diary and 私密 go in keywords. 复盘 alone is half stock-trading tools, so it counts at half value.",
+ "relevance_changes": {}
+}

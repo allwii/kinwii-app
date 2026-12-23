@@ -1,0 +1,55 @@
+{
+ "locale": "ro",
+ "proposal": {
+  "name": "Kinwii: Planificator și jurnal",
+  "subtitle": "Obiective, focus și reflecție",
+  "keywords": "agenda,journal,planner,diary,weekly,daily,coach,to,do,list,productivity,obiectiv,sarcini,motivatie"
+ },
+ "name_en": "Kinwii: Planner and journal",
+ "subtitle_en": "Goals, focus and reflection",
+ "protected": [],
+ "top3_targets": [
+  "journal",
+  "diary",
+  "weekly planner",
+  "planificator"
+ ],
+ "top10_targets": [
+  "jurnal",
+  "planner",
+  "agenda",
+  "daily planner"
+ ],
+ "dropped": [
+  {
+   "word": "săptămânal",
+   "why": "no tracked volume"
+  },
+  {
+   "word": "obiceiuri",
+   "why": "off-intent (relevance 2: habits)"
+  },
+  {
+   "word": "productivitate",
+   "why": "no measurable volume (pop 5)"
+  },
+  {
+   "word": "motivație",
+   "why": "no measurable volume (pop 5)"
+  },
+  {
+   "word": "dezvoltare",
+   "why": "off-intent (relevance 2: development)"
+  },
+  {
+   "word": "personală",
+   "why": "no tracked volume"
+  },
+  {
+   "word": "disciplină",
+   "why": "no measurable volume (pop 5)"
+  }
+ ],
+ "rationale": "Name now holds 'planificator' (top-3) and 'jurnal' (pop 48). 'focus' (pop 48) moves to subtitle as a word Romanians use; keywords hold 'agenda' plus English journal/planner/diary/weekly/daily which are cheap here. Dropped pop-5 words (dezvoltare, personală, disciplină) and rel-2 'obiceiuri'.",
+ "relevance_changes": {}
+}

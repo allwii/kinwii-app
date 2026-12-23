@@ -1,0 +1,47 @@
+{
+ "locale": "en-AU",
+ "proposal": {
+  "name": "Kinwii: Goal Planner & Journal",
+  "subtitle": "Weekly Reflection, Daily Diary",
+  "keywords": "tracker,setting,day,lock,prompts,app,motivation,study,self,improvement,focus,organiser,discipline"
+ },
+ "name_en": "Kinwii: Goal Planner & Journal",
+ "subtitle_en": "Weekly Reflection, Daily Diary",
+ "protected": [
+  "goal journal"
+ ],
+ "top3_targets": [
+  "goals",
+  "goal setting",
+  "diary with lock",
+  "reflection",
+  "day planner",
+  "journal prompts"
+ ],
+ "top10_targets": [
+  "weekly planner",
+  "goal tracker",
+  "journal app",
+  "daily journal"
+ ],
+ "dropped": [
+  {
+   "word": "accountability",
+   "why": "R3, 14 chars; discipline/organiser chosen for the space"
+  },
+  {
+   "word": "mindset",
+   "why": "no AU volume"
+  },
+  {
+   "word": "grow",
+   "why": "no tracked volume; space reused"
+  },
+  {
+   "word": "reflect",
+   "why": "no tracked volume; space reused"
+  }
+ ],
+ "rationale": "Same name as before, which protects 'goal journal' (rank 49). Subtitle adds weekly/daily/diary/reflection for weekly planner, daily journal, diary with lock, reflection. Keywords complete day planner, journal app, journal prompts, goal setting/tracker and add low-difficulty AU terms (motivation, study planner, self improvement).",
+ "relevance_changes": {}
+}

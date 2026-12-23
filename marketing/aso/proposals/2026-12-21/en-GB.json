@@ -1,0 +1,53 @@
+{
+ "locale": "en-GB",
+ "proposal": {
+  "name": "Kinwii: Goal Planner & Journal",
+  "subtitle": "Weekly Reflection, Daily Diary",
+  "keywords": "tracker,setting,life,lock,prompts,study,mindset,motivation,focus,revision,journaling,discipline"
+ },
+ "name_en": "Kinwii: Goal Planner & Journal",
+ "subtitle_en": "Weekly Reflection, Daily Diary",
+ "protected": [],
+ "top3_targets": [
+  "goals",
+  "goal tracker",
+  "goal setting",
+  "life planner",
+  "diary with lock",
+  "reflection",
+  "journal prompts"
+ ],
+ "top10_targets": [
+  "weekly planner",
+  "daily journal",
+  "daily diary"
+ ],
+ "dropped": [
+  {
+   "word": "accountability",
+   "why": "no tracked phrase with volume in GB"
+  },
+  {
+   "word": "self",
+   "why": "self improvement R3 d43, lower value than study/focus/mindset"
+  },
+  {
+   "word": "improvement",
+   "why": "see self"
+  },
+  {
+   "word": "organiser",
+   "why": "R3 d52, too hard"
+  },
+  {
+   "word": "grow",
+   "why": "no tracked volume; space reused"
+  },
+  {
+   "word": "reflect",
+   "why": "no tracked volume; space reused"
+  }
+ ],
+ "rationale": "Name keeps goal/planner/journal (goals, goal setting, goal tracker, life planner, journal prompts all top-3 candidates). Subtitle moves 'weekly'+'daily'+'diary'+'reflection' up so weekly planner, daily journal, daily diary, diary with lock and reflection are indexed in stronger fields. Keyword field adds the cheap top-3 completers (tracker, setting, life, lock, prompts) and the low-difficulty R3 study/revision/mindset terms; 'revision timetable' left out because Kinwii is not a timetable.",
+ "relevance_changes": {}
+}

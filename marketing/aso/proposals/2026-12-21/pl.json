@@ -1,0 +1,66 @@
+{
+ "locale": "pl",
+ "proposal": {
+  "name": "Kinwii: Dziennik i planer dnia",
+  "subtitle": "Cele, skupienie i refleksja",
+  "keywords": "pamietnik,planner,journal,diary,tygodniowy,weekly,daily,cel,plan,nauki,motywacja,coach,zadania"
+ },
+ "name_en": "Kinwii: Journal and daily planner",
+ "subtitle_en": "Goals, focus and reflection",
+ "protected": [],
+ "top3_targets": [
+  "pamietnik",
+  "cele"
+ ],
+ "top10_targets": [
+  "planer",
+  "dziennik",
+  "planner",
+  "planer dnia",
+  "planer tygodniowy",
+  "journal",
+  "diary",
+  "weekly planner",
+  "cel"
+ ],
+ "dropped": [
+  {
+   "word": "celów",
+   "why": "no tracked volume"
+  },
+  {
+   "word": "rozwój",
+   "why": "off-intent (relevance 2: growth/development)"
+  },
+  {
+   "word": "nawyki",
+   "why": "off-intent (relevance 2: habits)"
+  },
+  {
+   "word": "produktywność",
+   "why": "no measurable volume (pop 5)"
+  },
+  {
+   "word": "samorozwój",
+   "why": "no measurable volume (pop 5)"
+  },
+  {
+   "word": "organizer",
+   "why": "pop 32, diff 51: lower value than what replaced it"
+  },
+  {
+   "word": "kalendarz",
+   "why": "off-intent (relevance 2: calendar)"
+  },
+  {
+   "word": "pamiętnik",
+   "why": "replaced by the no-diacritic spelling 'pamietnik' users actually type (pop 39 vs 5)"
+  },
+  {
+   "word": "rutyna",
+   "why": "off-intent (relevance 2: routine)"
+  }
+ ],
+ "rationale": "Name carries the three biggest native words (planer, dziennik) plus 'dnia' for 'planer dnia'/'plan dnia'; 'cele' (top-3 chance) and 'skupienie' sit in the subtitle. Keywords add the no-diacritic 'pamietnik' (top-3), English planner/journal/diary/weekly/daily with real volume here, and 'tygodniowy' for 'planer tygodniowy'. Dropped rel-2 words (habits, calendar, routine) and zero-volume ones.",
+ "relevance_changes": {}
+}

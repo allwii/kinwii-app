@@ -1,0 +1,66 @@
+{
+ "locale": "ms",
+ "proposal": {
+  "name": "Kinwii: Jurnal, Planner Harian",
+  "subtitle": "Matlamat Mingguan & Refleksi",
+  "keywords": "journal,journaling,diary,weekly,daily,goal,jadual,to,do,list,productivity,diari,catatan,fokus"
+ },
+ "name_en": "Kinwii: Journal, daily planner",
+ "subtitle_en": "Weekly goals & reflection",
+ "protected": [],
+ "top3_targets": [
+  "journaling"
+ ],
+ "top10_targets": [
+  "journal",
+  "diary",
+  "weekly planner",
+  "goal",
+  "jurnal",
+  "daily planner"
+ ],
+ "dropped": [
+  {
+   "word": "disiplin",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "maju",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "motivasi",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "pelan",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "perancang",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "produktiviti",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "renung",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "sasaran",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "tabiat",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "tugasan",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  }
+ ],
+ "rationale": "Malay native terms have almost no volume, so the name leads with Jurnal + Planner + Harian (covers jurnal, planner, jadual harian, daily/weekly planner with keywords). Keywords are mostly English (journal, journaling, diary, goal, to do list, productivity); Matlamat moves to subtitle to keep the goal meaning.",
+ "relevance_changes": {}
+}

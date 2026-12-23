@@ -1,0 +1,102 @@
+{
+ "locale": "nl-NL",
+ "proposal": {
+  "name": "Kinwii: Doelplanner & Dagboek",
+  "subtitle": "Weekfocus, reflectie en groei",
+  "keywords": "doelen,weekly,planner,tracker,met,wachtwoord,journal,weekplanner,zelfontwikkeling,mindset,routine"
+ },
+ "name_en": "Kinwii: Goal Planner & Diary",
+ "subtitle_en": "Weekly focus, reflection and growth",
+ "judgments": {
+  "planner": {
+   "intent": "mixed",
+   "note": "day planners, calendars, to-do and habit apps"
+  },
+  "dagboek": {
+   "intent": "good",
+   "note": "diary and private journal apps"
+  },
+  "focus": {
+   "intent": "wrong",
+   "note": "focus timers, screen-time blockers, unrelated brands"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "diary and private journal apps"
+  },
+  "daily planner": {
+   "intent": "mixed",
+   "note": "daily planners, to-do lists and habit trackers"
+  },
+  "weekplanner": {
+   "intent": "good",
+   "note": "weekly planner apps, some calendars"
+  },
+  "goal tracker": {
+   "intent": "mixed",
+   "note": "mostly habit trackers, sobriety and self-care pets"
+  },
+  "planning": {
+   "intent": "mixed",
+   "note": "planners, work rostering, field service"
+  },
+  "journal": {
+   "intent": "good",
+   "note": "journaling and diary apps"
+  },
+  "doelen": {
+   "intent": "good",
+   "note": "goal and habit trackers, goal planners"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "weekly planner apps, some calendars"
+  },
+  "doelen tracker": {
+   "intent": "mixed",
+   "note": "habit/streak trackers with goals"
+  },
+  "dagboek met wachtwoord": {
+   "intent": "good",
+   "note": "diary and private journal apps"
+  },
+  "journaling": {
+   "intent": "good",
+   "note": "journaling and diary apps"
+  }
+ },
+ "top4_targets": [
+  "doelen",
+  "weekly planner",
+  "doelen tracker"
+ ],
+ "top10_targets": [
+  "dagboek",
+  "dagboek met wachtwoord"
+ ],
+ "wrong_intent": [
+  "focus"
+ ],
+ "value_now": 41.5,
+ "value_proposal": 86.5,
+ "dropped": [
+  {
+   "word": "gewoontes",
+   "why": "habit word"
+  },
+  {
+   "word": "agenda",
+   "why": "calendar intent, rel 2"
+  },
+  {
+   "word": "productiviteit",
+   "why": "no target, needed room"
+  },
+  {
+   "word": "discipline",
+   "why": "no target, needed room"
+  }
+ ],
+ "rationale": "Name and subtitle already read well and cover dagboek and doelen. Keywords add 'weekly' (weekly planner: 2- and 0-rating apps in top 4), 'tracker' for 'doelen tracker' (two apps under 35 ratings) and 'met,wachtwoord' for the password-diary top 10.",
+ "relevance_changes": {}
+}

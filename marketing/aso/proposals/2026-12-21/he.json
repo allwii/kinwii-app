@@ -1,0 +1,59 @@
+{
+ "locale": "he",
+ "proposal": {
+  "name": "Kinwii: יומן אישי, מתכנן מטרות",
+  "subtitle": "תכנון שבועי, מיקוד ורפלקציה",
+  "keywords": "journal,diary,goals,weekly,planner,daily,todo,to,do,list,סדר,יום,משימות,ניהול,זמן,ארגון,מטלות"
+ },
+ "name_en": "Kinwii: Personal journal, goal planner",
+ "subtitle_en": "Weekly planning, focus and reflection",
+ "protected": [],
+ "top3_targets": [
+  "journal",
+  "יומן אישי",
+  "diary",
+  "weekly planner",
+  "תכנון",
+  "goals"
+ ],
+ "top10_targets": [
+  "planner",
+  "daily planner"
+ ],
+ "dropped": [
+  {
+   "word": "אישית",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "הרגלים",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "התפתחות",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "ויומן",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "וצמיחה",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "יעדים",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "מוטיבציה",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "רפלקציה",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  }
+ ],
+ "rationale": "יומן אישי (pop 37, diff 23) goes in the name; תכנון (diff 17) bare in subtitle. Israel has easy English terms (journal diff 15, diary 11, goals 13, weekly planner 17), all in keywords, plus סדר יום, משימות, ניהול זמן, ארגון, מטלות for rel-3 volume. Note יומן alone is ambiguous (calendar), kept as rel 3.",
+ "relevance_changes": {}
+}

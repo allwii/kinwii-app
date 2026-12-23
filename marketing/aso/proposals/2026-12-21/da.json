@@ -1,0 +1,73 @@
+{
+ "locale": "da",
+ "proposal": {
+  "name": "Kinwii: Mål, planner & dagbog",
+  "subtitle": "Ugeplan, refleksion & AI-coach",
+  "keywords": "diary,journal,weekly,daily,to,do,list,huskeliste,motivation,planlægning,opgaver,målsætning,fokus"
+ },
+ "name_en": "Kinwii: Goals, planner & diary",
+ "subtitle_en": "Weekly plan, reflection & AI coach",
+ "protected": [],
+ "top3_targets": [
+  "dagbog",
+  "diary",
+  "journal"
+ ],
+ "top10_targets": [
+  "planner",
+  "weekly planner",
+  "daily planner"
+ ],
+ "dropped": [
+  {
+   "word": "målplanlægger",
+   "why": "pop 5"
+  },
+  {
+   "word": "planlægger",
+   "why": "pop 5; 'planner' has the volume"
+  },
+  {
+   "word": "vaner",
+   "why": "habits, R2"
+  },
+  {
+   "word": "produktivitet",
+   "why": "no volume"
+  },
+  {
+   "word": "mindset",
+   "why": "no volume"
+  },
+  {
+   "word": "selvudvikling",
+   "why": "no volume"
+  },
+  {
+   "word": "disciplin",
+   "why": "no volume"
+  },
+  {
+   "word": "rutiner",
+   "why": "no volume"
+  },
+  {
+   "word": "kalender",
+   "why": "R2 calendar"
+  },
+  {
+   "word": "noter",
+   "why": "R2 notes"
+  },
+  {
+   "word": "ugefokus",
+   "why": "pop 5"
+  },
+  {
+   "word": "vækst",
+   "why": "no volume"
+  }
+ ],
+ "rationale": "Danish native goal/reflection terms all sit at the popularity floor, so the name uses 'planner' (pop 54, d41) next to 'dagbog' (pop 56, d17) while keeping goals+diary meaning. Subtitle keeps reflection and adds 'ugeplan' and AI coach; English diary/journal/weekly/daily in keywords complete diary, journal, weekly planner, daily planner, plus to-do and huskeliste terms.",
+ "relevance_changes": {}
+}

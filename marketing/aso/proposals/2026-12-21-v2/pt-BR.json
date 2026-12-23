@@ -1,0 +1,135 @@
+{
+ "locale": "pt-BR",
+ "proposal": {
+  "name": "Kinwii: Planner & Diário",
+  "subtitle": "Metas e planejamento semanal",
+  "keywords": "diario,journal,journaling,weekly,autoconhecimento,objetivos,reflexão,revisão,produtividade,rotina"
+ },
+ "name_en": "Kinwii: Planner & Diary",
+ "subtitle_en": "Goals and weekly planning",
+ "judgments": {
+  "agenda": {
+   "intent": "wrong",
+   "note": "salon/professional booking agendas and calendars"
+  },
+  "diario": {
+   "intent": "good",
+   "note": "diary and private journal apps"
+  },
+  "foco": {
+   "intent": "wrong",
+   "note": "car rental, camera, focus timers"
+  },
+  "planner": {
+   "intent": "mixed",
+   "note": "day planners, calendars, to-do and habit apps"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "diary and private journal apps"
+  },
+  "metas": {
+   "intent": "good",
+   "note": "goal and habit trackers, goal planners"
+  },
+  "planejamento semanal": {
+   "intent": "good",
+   "note": "weekly planner apps, some calendars"
+  },
+  "planner semanal": {
+   "intent": "good",
+   "note": "weekly planner apps, some calendars"
+  },
+  "diário": {
+   "intent": "good",
+   "note": "diary and private journal apps"
+  },
+  "planner diario": {
+   "intent": "mixed",
+   "note": "daily planners, to-do lists and habit trackers"
+  },
+  "planejamento": {
+   "intent": "mixed",
+   "note": "Notion, finance, planners, habit apps"
+  },
+  "journal": {
+   "intent": "good",
+   "note": "journaling and diary apps"
+  },
+  "daily planner": {
+   "intent": "mixed",
+   "note": "daily planners, to-do lists and habit trackers"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "weekly planner apps, some calendars"
+  },
+  "autoconhecimento": {
+   "intent": "mixed",
+   "note": "self-knowledge, reflection, astrology and affirmation apps"
+  },
+  "journaling": {
+   "intent": "good",
+   "note": "journaling and diary apps"
+  },
+  "planejador": {
+   "intent": "mixed",
+   "note": "day planners, calendars, to-do and habit apps"
+  }
+ },
+ "top4_targets": [
+  "planejamento semanal",
+  "diario",
+  "journal",
+  "planner semanal",
+  "autoconhecimento",
+  "diário",
+  "weekly planner"
+ ],
+ "top10_targets": [
+  "metas",
+  "journaling"
+ ],
+ "wrong_intent": [
+  "agenda",
+  "foco"
+ ],
+ "value_now": 102.9,
+ "value_proposal": 223.9,
+ "dropped": [
+  {
+   "word": "agenda",
+   "why": "searchers want booking agendas/calendars"
+  },
+  {
+   "word": "hábitos",
+   "why": "habit word, not a habit tracker"
+  },
+  {
+   "word": "foco",
+   "why": "focus timers and car rental"
+  },
+  {
+   "word": "tarefas",
+   "why": "to-do intent, no target"
+  },
+  {
+   "word": "lista",
+   "why": "to-do intent, rel 2"
+  },
+  {
+   "word": "organização",
+   "why": "no target, needed room"
+  },
+  {
+   "word": "motivação",
+   "why": "no target, needed room"
+  },
+  {
+   "word": "cresça",
+   "why": "subtitle now targets planejamento semanal"
+  }
+ ],
+ "rationale": "Subtitle now carries 'planejamento semanal' (top 4 is three apps under 20 ratings) and keeps metas; 'Foco' brought focus-timer and car-rental searchers. Keywords add 'diario' (unaccented, weak #3), 'weekly' for weekly planner (two zero-rating apps in top 4), autoconhecimento and journaling.",
+ "relevance_changes": {}
+}

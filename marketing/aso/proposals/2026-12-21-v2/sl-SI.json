@@ -1,0 +1,81 @@
+{
+ "locale": "sl-SI",
+ "proposal": {
+  "name": "Kinwii: Planer in dnevnik",
+  "subtitle": "Cilji, fokus tedna, razmislek",
+  "keywords": "planner,diary,journal,daily,weekly,cilj,načrtovalnik,motivacija,opravila,rokovnik,samorazvoj"
+ },
+ "name_en": "Kinwii: Planner and journal",
+ "subtitle_en": "Goals, the week's focus, reflection",
+ "judgments": {
+  "planer": {
+   "intent": "good",
+   "note": "day planners and calendars"
+  },
+  "planner": {
+   "intent": "good",
+   "note": "day planners; two tiny apps in top 4"
+  },
+  "dnevnik": {
+   "intent": "mixed",
+   "note": "newspapers, school e-diaries, period tracker, few diaries"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "private diaries with lock"
+  },
+  "journal": {
+   "intent": "good",
+   "note": "journaling apps"
+  },
+  "daily planner": {
+   "intent": "good",
+   "note": "daily planners, two tiny in top 4"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "weekly planners, mostly tiny"
+  }
+ },
+ "top4_targets": [
+  "planer",
+  "planner",
+  "dnevnik",
+  "diary",
+  "journal",
+  "daily planner",
+  "weekly planner"
+ ],
+ "top10_targets": [],
+ "wrong_intent": [],
+ "value_now": 18.0,
+ "value_proposal": 202.6,
+ "dropped": [
+  {
+   "word": "plan",
+   "why": "rel 3; planer covers it"
+  },
+  {
+   "word": "rast",
+   "why": "no target"
+  },
+  {
+   "word": "navade",
+   "why": "habit word, banned"
+  },
+  {
+   "word": "rutina",
+   "why": "habit-adjacent"
+  },
+  {
+   "word": "produktivnost",
+   "why": "pop 5"
+  },
+  {
+   "word": "disciplina",
+   "why": "rel 3, no target"
+  }
+ ],
+ "rationale": "All seven searched phrases are top-4 targets with at least one weak app. Name gets planer (pop 46) next to dnevnik; subtitle keeps goals, weekly focus and reflection; English planner/diary/journal/daily/weekly go in keywords.",
+ "relevance_changes": {}
+}

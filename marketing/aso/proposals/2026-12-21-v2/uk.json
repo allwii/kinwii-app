@@ -1,0 +1,109 @@
+{
+ "locale": "uk",
+ "proposal": {
+  "name": "Kinwii: Цілі, планер, щоденник",
+  "subtitle": "Планувальник тижня і рефлексія",
+  "keywords": "journal,weekly,planner,ежедневник,goals,diary,daily,дневник,фокус"
+ },
+ "name_en": "Kinwii: Goals, planner, journal",
+ "subtitle_en": "Week planner and reflection",
+ "judgments": {
+  "планер": {
+   "intent": "good",
+   "note": "day/week planners and to-do calendars"
+  },
+  "щоденник": {
+   "intent": "mixed",
+   "note": "school e-journals (NZ.UA) plus diaries and planners"
+  },
+  "дневник": {
+   "intent": "good",
+   "note": "diaries with lock; one period tracker"
+  },
+  "journal": {
+   "intent": "good",
+   "note": "journaling apps; a few logs"
+  },
+  "планувальник": {
+   "intent": "good",
+   "note": "day/week planners"
+  },
+  "цілі": {
+   "intent": "good",
+   "note": "goal and habit trackers, vision boards"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "weekly planners, most with 0 ratings"
+  },
+  "planner": {
+   "intent": "good",
+   "note": "day planners, Microsoft Planner"
+  },
+  "ежедневник": {
+   "intent": "good",
+   "note": "paper-style planners"
+  },
+  "goals": {
+   "intent": "good",
+   "note": "goal and habit trackers; one game, one running app"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "private diaries"
+  },
+  "daily planner": {
+   "intent": "good",
+   "note": "daily planners and to-do apps"
+  }
+ },
+ "top4_targets": [
+  "journal",
+  "планувальник",
+  "цілі",
+  "weekly planner",
+  "ежедневник",
+  "goals",
+  "diary"
+ ],
+ "top10_targets": [
+  "планер",
+  "planner",
+  "daily planner"
+ ],
+ "wrong_intent": [],
+ "value_now": 39.5,
+ "value_proposal": 219.4,
+ "dropped": [
+  {
+   "word": "звички",
+   "why": "habit word, banned"
+  },
+  {
+   "word": "продуктивність",
+   "why": "rel 3"
+  },
+  {
+   "word": "todo",
+   "why": "rel 3, to-do intent"
+  },
+  {
+   "word": "ріст",
+   "why": "no target"
+  },
+  {
+   "word": "саморозвиток",
+   "why": "keyword field is 100 bytes; least value per byte"
+  },
+  {
+   "word": "пріоритети",
+   "why": "keyword field is 100 bytes; least value per byte"
+  },
+  {
+   "word": "завдання",
+   "why": "keyword field is 100 bytes; least value per byte"
+  }
+ ],
+ "rationale": "Ten Ukrainian-store phrases are targets; цілі, планувальник, ежедневник, diary have one weak top-4 app and journal, weekly planner, goals two. Name holds цілі + планер + щоденник; subtitle adds планувальник; English and Russian planner/diary words go in keywords.",
+ "relevance_changes": {}
+}

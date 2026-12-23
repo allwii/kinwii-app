@@ -1,0 +1,59 @@
+{
+ "locale": "vi",
+ "proposal": {
+  "name": "Kinwii: Lập mục tiêu & Nhật ký",
+  "subtitle": "Kế hoạch tuần, viết, suy ngẫm",
+  "keywords": "planner,journal,diary,daily,goal,khởi,nghiệp,thời,gian,biểu,sổ,tay,tập,trung,việc,cần,làm,học"
+ },
+ "name_en": "Kinwii: Set goals & diary",
+ "subtitle_en": "Weekly plan, write, reflect",
+ "protected": [],
+ "top3_targets": [
+  "mục tiêu",
+  "daily planner"
+ ],
+ "top10_targets": [
+  "nhật ký",
+  "planner",
+  "journal",
+  "lập kế hoạch",
+  "kế hoạch",
+  "viết nhật ký"
+ ],
+ "dropped": [
+  {
+   "word": "kế hoạch",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "kỷ luật",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "mỗi",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "năng suất",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "sổ tay",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "thói quen",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "việc cần làm",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "động lực",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  }
+ ],
+ "rationale": "Name kept (mục tiêu is the top-3 target, nhật ký the biggest native term); subtitle now spells kế hoạch + viết so 'lập kế hoạch', 'kế hoạch' and 'viết nhật ký' are covered from higher-weight fields. Keywords use single syllables to assemble daily planner, khởi nghiệp, thời gian biểu, sổ tay, việc cần làm, kế hoạch học tập.",
+ "relevance_changes": {}
+}

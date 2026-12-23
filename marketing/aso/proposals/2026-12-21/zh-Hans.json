@@ -1,0 +1,73 @@
+{
+ "locale": "zh-Hans",
+ "proposal": {
+  "name": "Kinwii: 目标规划与复盘日记",
+  "subtitle": "每周计划，每日反思，个人成长",
+  "keywords": "diary,journal,planner,goal,ai,教练,周计划,激励,手账,日记本,写日记,计划表,人生,管理,打卡,私密,自律,专注,待办,清单,效率,todo,创业"
+ },
+ "name_en": "Kinwii: Goal planning & review diary",
+ "subtitle_en": "Weekly plans, daily reflection, personal growth",
+ "protected": [],
+ "top3_targets": [
+  "复盘"
+ ],
+ "top10_targets": [
+  "diary",
+  "journal",
+  "planner",
+  "goal",
+  "反思日记",
+  "每日复盘",
+  "ai日记",
+  "成长日记"
+ ],
+ "dropped": [
+  {
+   "word": "习惯",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "备忘录",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "复盘反思",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "心情",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "持续成长",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "时间管理",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "每周专注",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "目标规划与日记",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "计划",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "记录",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  }
+ ],
+ "rationale": "复盘 (only low-difficulty rel-5 phrase) moves into the name; subtitle pairs 每周计划/每日反思/个人成长, which with 日记 covers 反思日记, 每日复盘, 成长日记. English diary/journal/planner/goal (diff ~40) are the best remaining top-10 targets in keywords; ai+教练 covers ai教练 and ai日记.",
+ "relevance_changes": {
+  "ai教练": [
+   4,
+   "Kinwii has an on-device AI weekly coach"
+  ]
+ }
+}

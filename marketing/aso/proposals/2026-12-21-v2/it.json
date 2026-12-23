@@ -1,0 +1,116 @@
+{
+ "locale": "it",
+ "proposal": {
+  "name": "Kinwii: Obiettivi & Planner",
+  "subtitle": "Diario segreto e riflessione",
+  "keywords": "weekly,settimanale,journal,journaling,giornaliero,traguardi,crescita,motivazione,mindset,routine"
+ },
+ "name_en": "Kinwii: Goals & Planner",
+ "subtitle_en": "Secret diary and reflection",
+ "judgments": {
+  "agenda": {
+   "intent": "mixed",
+   "note": "calendars and planners"
+  },
+  "diario": {
+   "intent": "good",
+   "note": "diary and private journal apps"
+  },
+  "planner": {
+   "intent": "mixed",
+   "note": "day planners, calendars, to-do and habit apps"
+  },
+  "focus": {
+   "intent": "wrong",
+   "note": "focus timers, screen-time blockers, unrelated brands"
+  },
+  "diario segreto": {
+   "intent": "good",
+   "note": "private password-protected diaries"
+  },
+  "planner settimanale": {
+   "intent": "good",
+   "note": "weekly planner apps, some calendars"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "diary and private journal apps"
+  },
+  "daily planner": {
+   "intent": "mixed",
+   "note": "daily planners, to-do lists and habit trackers"
+  },
+  "journaling": {
+   "intent": "good",
+   "note": "journaling and diary apps"
+  },
+  "obiettivi": {
+   "intent": "good",
+   "note": "goal and habit trackers, goal planners"
+  },
+  "planner giornaliero": {
+   "intent": "mixed",
+   "note": "daily planners, to-do lists and habit trackers"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "weekly planner apps, some calendars"
+  },
+  "agenda giornaliera": {
+   "intent": "mixed",
+   "note": "daily planners, to-do lists and habit trackers"
+  },
+  "pianificazione settimanale": {
+   "intent": "mixed",
+   "note": "weekly planners, school timetables, meal planners"
+  },
+  "journal": {
+   "intent": "good",
+   "note": "journaling and diary apps"
+  },
+  "pianificatore": {
+   "intent": "wrong",
+   "note": "route, travel and meal planners"
+  },
+  "agenda settimanale": {
+   "intent": "good",
+   "note": "weekly planner apps, some calendars"
+  }
+ },
+ "top4_targets": [
+  "diario segreto",
+  "weekly planner",
+  "obiettivi"
+ ],
+ "top10_targets": [],
+ "wrong_intent": [
+  "focus",
+  "pianificatore"
+ ],
+ "value_now": 22.4,
+ "value_proposal": 73.5,
+ "dropped": [
+  {
+   "word": "abitudini",
+   "why": "habit word"
+  },
+  {
+   "word": "agenda",
+   "why": "calendar intent, no target"
+  },
+  {
+   "word": "organizzazione",
+   "why": "no target, needed room"
+  },
+  {
+   "word": "produttività",
+   "why": "no target, needed room"
+  },
+  {
+   "word": "focus",
+   "why": "focus timers and Focus magazine"
+  }
+ ],
+ "rationale": "'Diario segreto' has an 8-rating app at #3, so it moves to the subtitle (Kinwii is private with a passcode); 'Diario' leaves the name to avoid repeating it. 'Obiettivi' stays in the name and 'Planner' moves there so 'weekly' in keywords completes 'weekly planner' (a 1-rating app at #4).",
+ "relevance_changes": {}
+}

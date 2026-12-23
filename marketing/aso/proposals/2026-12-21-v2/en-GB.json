@@ -1,0 +1,148 @@
+{
+ "locale": "en-GB",
+ "proposal": {
+  "name": "Kinwii: Goal Planner & Journal",
+  "subtitle": "Weekly Reflection & AI Coach",
+  "keywords": "prompts,life,tracker,setting,daily,diary,day,journaling,lock,priorities,evening,week,self,review,app"
+ },
+ "name_en": "Kinwii: Goal Planner & Journal",
+ "subtitle_en": "Weekly Reflection & AI Coach",
+ "judgments": {
+  "journal": {
+   "intent": "good",
+   "note": "journal/diary apps; big incumbents, two tiny apps"
+  },
+  "planner": {
+   "intent": "good",
+   "note": "day planners and calendars, all well rated"
+  },
+  "goals": {
+   "intent": "mixed",
+   "note": "top 2 are football apps; rest goal trackers"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "lock diaries and journals, all well rated"
+  },
+  "daily planner": {
+   "intent": "good",
+   "note": "day planners and to-do planners"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "week planners; two tiny apps in top 10"
+  },
+  "diary planner": {
+   "intent": "good",
+   "note": "diary-style calendars and planners"
+  },
+  "goal tracker": {
+   "intent": "good",
+   "note": "goal trackers, many with zero ratings"
+  },
+  "daily journal": {
+   "intent": "good",
+   "note": "daily journals; five zero-rating apps at 6-10"
+  },
+  "journaling": {
+   "intent": "good",
+   "note": "journaling apps; small apps at 6-10"
+  },
+  "life planner": {
+   "intent": "good",
+   "note": "life planners, mostly new tiny apps"
+  },
+  "diary with lock": {
+   "intent": "good",
+   "note": "lock diaries; Kinwii has a passcode"
+  },
+  "reflection": {
+   "intent": "good",
+   "note": "reflection journals, plus a puzzle and piano app"
+  },
+  "day planner": {
+   "intent": "good",
+   "note": "time-block day planners"
+  },
+  "goal setting": {
+   "intent": "good",
+   "note": "goal-setting apps, several tiny"
+  },
+  "journal prompts": {
+   "intent": "good",
+   "note": "prompt journals, almost all tiny"
+  },
+  "daily diary": {
+   "intent": "good",
+   "note": "simple daily diaries"
+  },
+  "ai journal": {
+   "intent": "good",
+   "note": "AI journals, mental-health leaning"
+  },
+  "priorities": {
+   "intent": "good",
+   "note": "priority planners, plus two party games"
+  }
+ },
+ "top4_targets": [
+  "goals",
+  "weekly planner",
+  "goal tracker",
+  "goal setting",
+  "life planner",
+  "reflection",
+  "journal prompts",
+  "ai journal",
+  "priorities"
+ ],
+ "top10_targets": [
+  "journal",
+  "daily planner",
+  "diary with lock",
+  "daily journal",
+  "diary planner",
+  "journaling",
+  "daily diary",
+  "day planner"
+ ],
+ "wrong_intent": [],
+ "value_now": 194.7,
+ "value_proposal": 302.5,
+ "dropped": [
+  {
+   "word": "Focus",
+   "why": "'focus' top 10 is focus timers and app blockers (wrong intent)"
+  },
+  {
+   "word": "Reflect",
+   "why": "replaced by 'Reflection' (reflect alone brings a bank/notes app in US check)"
+  },
+  {
+   "word": "Grow",
+   "why": "no target phrase uses it"
+  },
+  {
+   "word": "mindset",
+   "why": "relevance 3, not a target; space needed for target words"
+  },
+  {
+   "word": "accountability",
+   "why": "relevance 3, not a target"
+  },
+  {
+   "word": "improvement",
+   "why": "self improvement relevance 3, not a target"
+  },
+  {
+   "word": "discipline",
+   "why": "relevance 3, not a target"
+  },
+  {
+   "word": "organiser",
+   "why": "relevance 3, not a target"
+  }
+ ],
+ "rationale": "Keeps the name (goals, planner, journal) and moves 'weekly' and 'reflection' into the subtitle, where weekly planner (pop 43, one open top-4 slot) and reflection (two open slots) get field weight. The keyword field now carries only words that complete targets: life planner, goal tracker, goal setting, journal prompts, AI journal, priorities, plus top-10 diary/daily phrases. Drops focus/reflect/grow and rel-3 words that had no open slot.",
+ "relevance_changes": {}
+}

@@ -1,0 +1,89 @@
+{
+ "locale": "pt-PT",
+ "proposal": {
+  "name": "Kinwii: Objetivos & Diário",
+  "subtitle": "Planeador semanal e reflexão",
+  "keywords": "diario,diary,weekly,planner,metas,journal,agenda,produtividade,rotina,organização,motivação"
+ },
+ "name_en": "Kinwii: Goals & Diary",
+ "subtitle_en": "Weekly planner and reflection",
+ "judgments": {
+  "agenda": {
+   "intent": "mixed",
+   "note": "calendars, booking agendas, some planners"
+  },
+  "diario": {
+   "intent": "good",
+   "note": "diary and private journal apps"
+  },
+  "planner": {
+   "intent": "mixed",
+   "note": "day planners, calendars, to-do and habit apps"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "diary and private journal apps"
+  },
+  "diário": {
+   "intent": "good",
+   "note": "diary and private journal apps"
+  },
+  "daily planner": {
+   "intent": "mixed",
+   "note": "daily planners, to-do lists and habit trackers"
+  },
+  "foco": {
+   "intent": "wrong",
+   "note": "focus timers, screen-time blockers, unrelated brands"
+  },
+  "journaling": {
+   "intent": "good",
+   "note": "journaling and diary apps"
+  },
+  "journal": {
+   "intent": "good",
+   "note": "journaling and diary apps"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "weekly planner apps, some calendars"
+  }
+ },
+ "top4_targets": [
+  "diário"
+ ],
+ "top10_targets": [
+  "diario",
+  "diary",
+  "weekly planner"
+ ],
+ "wrong_intent": [
+  "foco"
+ ],
+ "value_now": 21.0,
+ "value_proposal": 54.6,
+ "dropped": [
+  {
+   "word": "hábitos",
+   "why": "habit word"
+  },
+  {
+   "word": "tarefas",
+   "why": "to-do intent, no target"
+  },
+  {
+   "word": "lista",
+   "why": "rel 2, no target"
+  },
+  {
+   "word": "foco",
+   "why": "focus timers and car rental"
+  },
+  {
+   "word": "planeador",
+   "why": "moved to subtitle"
+  }
+ ],
+ "rationale": "Only 'diário' has an open top-4 slot and it stays in the name. The rest are top-10 chances with weak bottoms: unaccented 'diario', English 'diary' and 'weekly planner' go in keywords. Subtitle swaps 'Foco' (focus-timer searchers) for 'Planeador semanal'.",
+ "relevance_changes": {}
+}

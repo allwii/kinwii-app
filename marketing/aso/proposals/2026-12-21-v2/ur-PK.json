@@ -1,0 +1,81 @@
+{
+ "locale": "ur-PK",
+ "proposal": {
+  "name": "Kinwii: Daily Planner & Diary",
+  "subtitle": "Private Goal Journal with Lock",
+  "keywords": "weekly,reflection,focus,notebook,self,improvement,اہداف,ڈائری,پلانر,غور"
+ },
+ "name_en": "Kinwii: Daily Planner & Diary",
+ "subtitle_en": "Private Goal Journal with Lock",
+ "judgments": {
+  "journal": {
+   "intent": "good",
+   "note": "journals and lock diaries, few outliers"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "lock/password diary apps"
+  },
+  "planner": {
+   "intent": "good",
+   "note": "day planners; some outfit planners"
+  },
+  "diary with lock": {
+   "intent": "good",
+   "note": "lock diaries; Kinwii has a passcode lock"
+  },
+  "goals": {
+   "intent": "mixed",
+   "note": "goal planners plus football, running, savings apps"
+  },
+  "daily planner": {
+   "intent": "good",
+   "note": "daily planners and to-do apps"
+  }
+ },
+ "top4_targets": [
+  "diary",
+  "planner",
+  "diary with lock",
+  "goals",
+  "daily planner"
+ ],
+ "top10_targets": [
+  "journal"
+ ],
+ "wrong_intent": [],
+ "value_now": 0,
+ "value_proposal": 114.0,
+ "dropped": [
+  {
+   "word": "عادات",
+   "why": "habits; banned"
+  },
+  {
+   "word": "کام,فہرست",
+   "why": "to-do list intent, rel 3"
+  },
+  {
+   "word": "نوٹ",
+   "why": "notes; wrong product"
+  },
+  {
+   "word": "مقصد,نظم,خود,بہتری",
+   "why": "no searches; room for English targets"
+  },
+  {
+   "word": "روزنامچہ",
+   "why": "keyword field is 100 bytes; least value per byte"
+  },
+  {
+   "word": "productivity",
+   "why": "keyword field is 100 bytes; least value per byte"
+  },
+  {
+   "word": "منصوبہ",
+   "why": "keyword field is 100 bytes; least value per byte"
+  }
+ ],
+ "rationale": "All searched phrases in Pakistan are English; none in Urdu. Name and subtitle now carry diary, daily planner, diary with lock, goal(s) and journal, which together cover every target; four of six have 2+ open top-4 slots. Urdu words kept in keywords.",
+ "relevance_changes": {}
+}

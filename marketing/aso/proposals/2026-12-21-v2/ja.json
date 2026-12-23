@@ -1,0 +1,186 @@
+{
+ "locale": "ja",
+ "proposal": {
+  "name": "Kinwii: 目標設定と振り返り日記",
+  "subtitle": "週間プランナーとAIジャーナリング",
+  "keywords": "ジャーナル,鍵付き,達成,管理,weekly,planner,journal,journaling,デイリー,手帳"
+ },
+ "name_en": "Kinwii: Goal setting & reflection diary",
+ "subtitle_en": "Weekly planner and AI journaling",
+ "judgments": {
+  "日記": {
+   "intent": "good",
+   "note": "established diary apps, all with many ratings"
+  },
+  "ジャーナル": {
+   "intent": "good",
+   "note": "journals and diaries, AI journaling"
+  },
+  "手帳": {
+   "intent": "mixed",
+   "note": "mostly calendar/schedule apps, some planner notebooks"
+  },
+  "目標": {
+   "intent": "good",
+   "note": "goal and habit-achievement apps"
+  },
+  "ジャーナリング": {
+   "intent": "good",
+   "note": "AI journaling and self-reflection diaries"
+  },
+  "planner": {
+   "intent": "mixed",
+   "note": "Microsoft Planner, calendars, travel, interior apps"
+  },
+  "日記アプリ": {
+   "intent": "good",
+   "note": "established diary apps"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "diary apps"
+  },
+  "人生設計": {
+   "intent": "mixed",
+   "note": "life plans, money planning, timelines"
+  },
+  "目標管理": {
+   "intent": "good",
+   "note": "goal-management and habit apps"
+  },
+  "goal": {
+   "intent": "wrong",
+   "note": "football scores"
+  },
+  "プランナー": {
+   "intent": "mixed",
+   "note": "Microsoft Planner, calendars, travel, interior"
+  },
+  "手帳アプリ": {
+   "intent": "mixed",
+   "note": "mostly calendar/schedule apps"
+  },
+  "振り返り": {
+   "intent": "good",
+   "note": "reflection journals and planners"
+  },
+  "目標設定": {
+   "intent": "good",
+   "note": "goal-setting and habit apps"
+  },
+  "journal": {
+   "intent": "good",
+   "note": "diaries and journals"
+  },
+  "目標達成": {
+   "intent": "good",
+   "note": "goal-achievement and habit apps"
+  },
+  "鍵付き日記": {
+   "intent": "good",
+   "note": "private locked diaries"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "weekly planners and schedule books"
+  },
+  "優先順位": {
+   "intent": "mixed",
+   "note": "Eisenhower-matrix task managers"
+  },
+  "journaling": {
+   "intent": "good",
+   "note": "journals and diaries"
+  },
+  "デイリープランナー": {
+   "intent": "good",
+   "note": "daily schedulers and planners"
+  },
+  "ai 日記": {
+   "intent": "good",
+   "note": "AI diaries and AI journaling"
+  }
+ },
+ "top4_targets": [
+  "振り返り",
+  "目標設定",
+  "鍵付き日記",
+  "weekly planner",
+  "ai 日記"
+ ],
+ "top10_targets": [
+  "ジャーナル",
+  "目標",
+  "ジャーナリング",
+  "目標管理",
+  "journal",
+  "目標達成",
+  "journaling",
+  "デイリープランナー"
+ ],
+ "wrong_intent": [
+  "goal"
+ ],
+ "value_now": 41.9,
+ "value_proposal": 189.9,
+ "dropped": [
+  {
+   "word": "習慣",
+   "why": "habit word; brief bans habit wording"
+  },
+  {
+   "word": "タスク/ToDo",
+   "why": "to-do intent, no target"
+  },
+  {
+   "word": "継続/ルーティン",
+   "why": "habit-tracker intent, no target"
+  },
+  {
+   "word": "生産性",
+   "why": "no target phrase"
+  },
+  {
+   "word": "記録/メモ",
+   "why": "notes intent, no target"
+  },
+  {
+   "word": "目標達成プランナー",
+   "why": "split: 目標 in name, 達成 in keywords"
+  },
+  {
+   "word": "自己啓発",
+   "why": "keyword field is 100 bytes; least value per byte"
+  },
+  {
+   "word": "ロック",
+   "why": "keyword field is 100 bytes; least value per byte"
+  },
+  {
+   "word": "内省",
+   "why": "keyword field is 100 bytes; least value per byte"
+  },
+  {
+   "word": "成長",
+   "why": "keyword field is 100 bytes; least value per byte"
+  },
+  {
+   "word": "計画",
+   "why": "keyword field is 100 bytes; least value per byte"
+  },
+  {
+   "word": "集中",
+   "why": "keyword field is 100 bytes; least value per byte"
+  },
+  {
+   "word": "夢",
+   "why": "keyword field is 100 bytes; least value per byte"
+  },
+  {
+   "word": "優先順位",
+   "why": "keyword field is 100 bytes; least value per byte"
+  }
+ ],
+ "rationale": "Name carries 目標設定, 目標 and 振り返り (both weak4=1) plus 日記; the subtitle adds AIジャーナリング (covers ジャーナル, ジャーナリング, AI 日記) and 週間プランナー. 鍵付き and English weekly planner go in keywords, where the top 4 is very weak (weak4=2). 手帳/プランナー/人生設計 are calendar- or money-dominated, so not targets.",
+ "relevance_changes": {}
+}

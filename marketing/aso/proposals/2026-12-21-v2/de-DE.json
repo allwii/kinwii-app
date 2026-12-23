@@ -1,0 +1,151 @@
+{
+ "locale": "de-DE",
+ "proposal": {
+  "name": "Kinwii: Ziele & Tagebuch",
+  "subtitle": "Wochenplaner & Selbstreflexion",
+  "keywords": "erreichen,setzen,mit,passwort,ki,diary,weekly,planner,goal,tracker,wochenplan,journal,zielplaner"
+ },
+ "name_en": "Kinwii: Goals & Diary",
+ "subtitle_en": "Weekly planner & self-reflection",
+ "judgments": {
+  "journal": {
+   "intent": "good",
+   "note": "journaling and diary apps"
+  },
+  "planner": {
+   "intent": "mixed",
+   "note": "day planners, calendars, to-do and habit apps"
+  },
+  "tagebuch": {
+   "intent": "good",
+   "note": "diary and private journal apps"
+  },
+  "tagesplaner": {
+   "intent": "mixed",
+   "note": "daily planners, to-do lists and habit trackers"
+  },
+  "daily planner": {
+   "intent": "mixed",
+   "note": "daily planners, to-do lists and habit trackers"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "diary and private journal apps"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "weekly planner apps, some calendars"
+  },
+  "journaling": {
+   "intent": "good",
+   "note": "journaling and diary apps"
+  },
+  "ziele erreichen": {
+   "intent": "good",
+   "note": "goal and habit trackers, goal planners"
+  },
+  "tagebuch mit passwort": {
+   "intent": "good",
+   "note": "diary and private journal apps"
+  },
+  "ziele": {
+   "intent": "good",
+   "note": "goal and habit trackers, goal planners"
+  },
+  "fokus": {
+   "intent": "wrong",
+   "note": "FOCUS news, focus timers"
+  },
+  "goal tracker": {
+   "intent": "mixed",
+   "note": "mostly habit trackers"
+  },
+  "wochenplan": {
+   "intent": "good",
+   "note": "weekly planner apps, some calendars"
+  },
+  "ziele setzen": {
+   "intent": "good",
+   "note": "goal and habit trackers, goal planners"
+  },
+  "planer": {
+   "intent": "mixed",
+   "note": "day planners, calendars, to-do and habit apps"
+  },
+  "tagebuch app": {
+   "intent": "good",
+   "note": "diary and private journal apps"
+  },
+  "reflexion": {
+   "intent": "mixed",
+   "note": "games and brain training mixed with reflection journals"
+  },
+  "tagesplan": {
+   "intent": "mixed",
+   "note": "daily planners, to-do lists and habit trackers"
+  },
+  "ki tagebuch": {
+   "intent": "good",
+   "note": "AI journals and AI diary coaches"
+  },
+  "wochenplaner": {
+   "intent": "good",
+   "note": "weekly planner apps, some calendars"
+  },
+  "ziel tracker": {
+   "intent": "mixed",
+   "note": "mostly habit trackers"
+  }
+ },
+ "top4_targets": [
+  "diary",
+  "ziele erreichen",
+  "weekly planner",
+  "tagebuch mit passwort",
+  "ziele setzen",
+  "ki tagebuch",
+  "ziele",
+  "goal tracker",
+  "wochenplaner"
+ ],
+ "top10_targets": [
+  "wochenplan"
+ ],
+ "wrong_intent": [
+  "fokus"
+ ],
+ "value_now": 18.9,
+ "value_proposal": 195.3,
+ "dropped": [
+  {
+   "word": "gewohnheiten",
+   "why": "habit word"
+  },
+  {
+   "word": "fokus",
+   "why": "FOCUS news and focus timers"
+  },
+  {
+   "word": "tagesplaner",
+   "why": "daily-planner/to-do intent, top 4 strong"
+  },
+  {
+   "word": "produktivität",
+   "why": "no target, needed room"
+  },
+  {
+   "word": "routine",
+   "why": "no target, needed room"
+  },
+  {
+   "word": "selbstoptimierung",
+   "why": "no target, needed room"
+  },
+  {
+   "word": "motivation",
+   "why": "no target, needed room"
+  }
+ ],
+ "rationale": "'Ziele' replaces 'Zielplaner' in the name so it combines with 'erreichen'/'setzen' (Wins, 27 ratings, at #1) and 'Tagebuch' with 'mit,passwort' and 'ki' (two AI diaries under 10 ratings). Subtitle takes 'Wochenplaner' (0- and 36-rating apps at #4/#5). English 'diary' and 'weekly planner' each have a near-empty app in the top 4.",
+ "relevance_changes": {}
+}

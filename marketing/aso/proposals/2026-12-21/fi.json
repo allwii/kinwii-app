@@ -1,0 +1,76 @@
+{
+ "locale": "fi",
+ "proposal": {
+  "name": "Kinwii: Tavoitteet, päiväkirja",
+  "subtitle": "Viikkosuunnitelma ja pohdinta",
+  "keywords": "planner,weekly,daily,journal,diary,to,do,list,productivity,tavoite,ai,valmentaja,prioriteetit"
+ },
+ "name_en": "Kinwii: Goals, diary",
+ "subtitle_en": "Weekly plan and reflection",
+ "protected": [],
+ "top3_targets": [
+  "päiväkirja",
+  "planner",
+  "weekly planner",
+  "journal",
+  "diary",
+  "daily planner"
+ ],
+ "top10_targets": [],
+ "dropped": [
+  {
+   "word": "suunnittelija",
+   "why": "pop 5; English 'planner' has the volume"
+  },
+  {
+   "word": "tavat",
+   "why": "habits, R2"
+  },
+  {
+   "word": "tuottavuus",
+   "why": "no volume"
+  },
+  {
+   "word": "itsensä",
+   "why": "no volume"
+  },
+  {
+   "word": "kehittäminen",
+   "why": "no volume"
+  },
+  {
+   "word": "tehtävät",
+   "why": "no volume"
+  },
+  {
+   "word": "rutiinit",
+   "why": "no volume"
+  },
+  {
+   "word": "motivaatio",
+   "why": "no volume"
+  },
+  {
+   "word": "muistio",
+   "why": "R2 notes"
+  },
+  {
+   "word": "fokus",
+   "why": "no tracked volume; space reused"
+  },
+  {
+   "word": "kasva",
+   "why": "no tracked volume; space reused"
+  },
+  {
+   "word": "pohdi",
+   "why": "no tracked volume; space reused"
+  },
+  {
+   "word": "viikon",
+   "why": "no tracked volume; space reused"
+  }
+ ],
+ "rationale": "Name unchanged ('päiväkirja' pop 43, d19 is a top-3 shot). Finnish phrases beyond päiväkirja have no volume, while English planner/weekly/daily/journal/diary/to do list all have pop 28-53 with difficulty under 25, so the keyword field is mostly English; subtitle keeps natural Finnish (weekly plan + reflection).",
+ "relevance_changes": {}
+}

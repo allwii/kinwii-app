@@ -1,0 +1,55 @@
+{
+ "locale": "es-MX",
+ "proposal": {
+  "name": "Kinwii: Diario y Metas",
+  "subtitle": "Objetivos, enfoque y reflexión",
+  "keywords": "secreto,personal,planner,weekly,daily,journal,journaling,crecer,agenda,semanal,planificador,rutina"
+ },
+ "name_en": "Kinwii: Diary and Goals",
+ "subtitle_en": "Goals, focus and reflection",
+ "protected": [],
+ "top3_targets": [
+  "diario secreto",
+  "objetivos",
+  "enfoque"
+ ],
+ "top10_targets": [
+  "weekly planner",
+  "daily planner",
+  "metas",
+  "journal",
+  "journaling"
+ ],
+ "dropped": [
+  {
+   "word": "hábitos",
+   "why": "habit-tracker term"
+  },
+  {
+   "word": "productividad",
+   "why": "rel 3, diff 67"
+  },
+  {
+   "word": "motivación",
+   "why": "no tracked volume"
+  },
+  {
+   "word": "organizador",
+   "why": "rel 3, diff 55; space"
+  },
+  {
+   "word": "propósitos",
+   "why": "no tracked volume"
+  },
+  {
+   "word": "disciplina",
+   "why": "rel 3 score 13.3; space"
+  },
+  {
+   "word": "tareas",
+   "why": "rel 3, diff 61; space"
+  }
+ ],
+ "rationale": "Three top-3 phrases are in reach: objetivos and enfoque (diff 13/19) go in the subtitle, and \"secreto\" with \"Diario\" in the name gives diario secreto. Keywords complete the top-10 English planners and journal/journaling, plus diario personal, planificador semanal, agenda and crecer (diff 17).",
+ "relevance_changes": {}
+}

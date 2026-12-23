@@ -1,0 +1,51 @@
+{
+ "locale": "nl-NL",
+ "proposal": {
+  "name": "Kinwii: Doelen & Dagboek",
+  "subtitle": "Weekplanner, focus en groei",
+  "keywords": "met,wachtwoord,tracker,goal,diary,daily,planner,planning,coach,discipline,weekly,journal,journaling"
+ },
+ "name_en": "Kinwii: Goals & Diary",
+ "subtitle_en": "Weekly planner, focus and growth",
+ "protected": [],
+ "top3_targets": [
+  "doelen"
+ ],
+ "top10_targets": [
+  "dagboek",
+  "diary",
+  "daily planner",
+  "goal tracker",
+  "doelen tracker",
+  "planning",
+  "dagboek met wachtwoord"
+ ],
+ "dropped": [
+  {
+   "word": "doelplanner",
+   "why": "compound matches no tracked phrase; replaced by \"Doelen\" (top-3 target) in the name"
+  },
+  {
+   "word": "gewoontes",
+   "why": "habit-tracker term"
+  },
+  {
+   "word": "productiviteit,zelfontwikkeling,mindset",
+   "why": "no rel>=3 volume"
+  },
+  {
+   "word": "routine",
+   "why": "rel 3; space, weekly planner rel 5 preferred"
+  },
+  {
+   "word": "agenda",
+   "why": "no rel>=3 volume"
+  },
+  {
+   "word": "takenlijst,concentratie",
+   "why": "rel 3; space"
+  }
+ ],
+ "rationale": "\"Doelen\" (diff 17, the top-3 target) moves into the name next to Dagboek; subtitle adds Weekplanner, focus and groei. Keywords complete the seven top-10 phrases (dagboek met wachtwoord, doelen tracker, goal tracker, diary, daily planner, planning) plus coach (on-device AI coach) and discipline (diff 17-23).",
+ "relevance_changes": {}
+}

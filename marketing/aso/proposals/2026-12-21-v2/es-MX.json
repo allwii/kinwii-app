@@ -1,0 +1,122 @@
+{
+ "locale": "es-MX",
+ "proposal": {
+  "name": "Kinwii: Diario y planificador",
+  "subtitle": "Reflexión semanal de metas",
+  "keywords": "personal,secreto,planner,weekly,daily,journal,journaling,objetivos,diary,ia,agenda,íntimo"
+ },
+ "name_en": "Kinwii: Journal and Planner",
+ "subtitle_en": "Weekly Reflection on Your Goals",
+ "judgments": {
+  "agenda": {
+   "intent": "good",
+   "note": "planners and calendars"
+  },
+  "diario": {
+   "intent": "good",
+   "note": "personal diaries, one period tracker; #2 has 27"
+  },
+  "diario personal": {
+   "intent": "good",
+   "note": "personal diaries; #1 has 27 ratings"
+  },
+  "planner": {
+   "intent": "good",
+   "note": "planners; tiny apps at 5, 9, 10"
+  },
+  "daily planner": {
+   "intent": "good",
+   "note": "daily planners, many zero-rating"
+  },
+  "planificador semanal": {
+   "intent": "good",
+   "note": "week planners; #4 has 1 rating"
+  },
+  "metas": {
+   "intent": "mixed",
+   "note": "habit trackers, Meta AI, a finance app"
+  },
+  "planificador": {
+   "intent": "good",
+   "note": "planners, well rated"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "week planners; #3 has 4 ratings"
+  },
+  "journal": {
+   "intent": "good",
+   "note": "diaries and scrapbook journals; #3 has 4"
+  },
+  "planificador diario": {
+   "intent": "good",
+   "note": "daily planners; #4 has 6 ratings"
+  },
+  "diario secreto": {
+   "intent": "good",
+   "note": "lock diaries; #3 has 27 ratings"
+  },
+  "journaling": {
+   "intent": "good",
+   "note": "journals and scrapbooks; #3 has 52"
+  },
+  "objetivos": {
+   "intent": "mixed",
+   "note": "goal/habit apps plus photo and object games"
+  },
+  "enfoque": {
+   "intent": "wrong",
+   "note": "photo blur tools and focus timers"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "diaries, well rated"
+  }
+ },
+ "top4_targets": [
+  "diario",
+  "diario personal",
+  "diario secreto",
+  "weekly planner",
+  "objetivos",
+  "planificador semanal",
+  "journal",
+  "journaling",
+  "planificador diario"
+ ],
+ "top10_targets": [
+  "daily planner",
+  "planner",
+  "diary"
+ ],
+ "wrong_intent": [
+  "enfoque"
+ ],
+ "value_now": 78.6,
+ "value_proposal": 217.9,
+ "dropped": [
+  {
+   "word": "Enfócate, crece",
+   "why": "'enfoque' top 10 is photo blur tools and focus timers; grow relevance 3"
+  },
+  {
+   "word": "hábitos",
+   "why": "habit word (not a habit tracker)"
+  },
+  {
+   "word": "productividad,rutina,motivación,organizador",
+   "why": "relevance 3, not targets"
+  },
+  {
+   "word": "propósitos",
+   "why": "keyword field is 100 bytes; least value per byte"
+  }
+ ],
+ "rationale": "Name 'Diario y planificador' covers diario (pop 55, #2 has 27 ratings), planificador diario and, with 'semanal' in the subtitle, planificador semanal (open #4). Keywords complete diario personal, diario secreto, objetivos and the English weekly/daily planner, journal and journaling searches, all with small apps in the top 4.",
+ "relevance_changes": {
+  "enfoque": [
+   2,
+   "top 10 is photo blur tools and focus timers"
+  ]
+ }
+}

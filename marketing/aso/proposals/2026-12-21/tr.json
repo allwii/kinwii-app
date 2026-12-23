@@ -1,0 +1,63 @@
+{
+ "locale": "tr",
+ "proposal": {
+  "name": "Kinwii: Hedef Takip ve Günlük",
+  "subtitle": "Haftalık Odak & Ajanda",
+  "keywords": "goals,weekly,planner,journal,diary,daily,gunluk,odaklan,planlayıcı,disiplin,kişisel,gelişim,todo"
+ },
+ "name_en": "Kinwii: Goal tracking & journal",
+ "subtitle_en": "Weekly focus & planner",
+ "protected": [],
+ "top3_targets": [
+  "goals",
+  "odak",
+  "weekly planner",
+  "hedef takip",
+  "hedef",
+  "odaklan"
+ ],
+ "top10_targets": [
+  "günlük",
+  "ajanda",
+  "günlük planlayıcı",
+  "journal",
+  "diary",
+  "gunluk"
+ ],
+ "dropped": [
+  {
+   "word": "alışkanlık",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "düşün",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "geliş",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "motivasyon",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "not",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "planı",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "verimlilik",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "yapılacaklar",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  }
+ ],
+ "rationale": "Name targets hedef takip / hedef / günlük (pop 56); subtitle adds Odak (pop 40, diff 19) and Ajanda (pop 54). Keywords add English goals/weekly/planner/journal/diary plus odaklan and planlayıcı (günlük planlayıcı, pop 54). Dropped words with no measured volume (alışkanlık, verimlilik, yapılacaklar, not).",
+ "relevance_changes": {}
+}

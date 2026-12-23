@@ -1,0 +1,35 @@
+{
+ "locale": "ca",
+ "proposal": {
+  "name": "Kinwii: Objectius i diari",
+  "subtitle": "Focus setmanal i reflexió",
+  "keywords": "planner,daily,weekly,diary,journal,to,do,list,productividad,de,concentración,organización"
+ },
+ "name_en": "Kinwii: Goals and diary (Catalan)",
+ "subtitle_en": "Weekly focus and reflection (Catalan)",
+ "protected": [],
+ "top3_targets": [],
+ "top10_targets": [
+  "objetivos"
+ ],
+ "dropped": [
+  {
+   "word": "hàbits",
+   "why": "habit-tracker term"
+  },
+  {
+   "word": "productivitat,mentalitat,creixement,rutines,tasques",
+   "why": "Catalan forms with no tracked volume; space given to Spanish/English terms indexed in the same Spain store"
+  },
+  {
+   "word": "planificador,agenda,disciplina",
+   "why": "now in the Spanish listing (same store, no repeats)"
+  },
+  {
+   "word": "personal",
+   "why": "now in the Spanish listing"
+  }
+ ],
+ "rationale": "Name and subtitle stay Catalan (unchanged) and keep \"focus\" (pop 49). Since no Catalan phrase has volume, the keyword field carries what the Spanish listing has no room for in the shared Spain store: English planner/daily/weekly/diary/journal, to do list, productividad, \"de\" for lista de tareas, and concentración/organización.",
+ "relevance_changes": {}
+}

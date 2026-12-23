@@ -1,0 +1,82 @@
+{
+ "locale": "el",
+ "proposal": {
+  "name": "Kinwii: Στόχοι και ημερολόγιο",
+  "subtitle": "Πλάνο εβδομάδας, αναστοχασμός",
+  "keywords": "ατζεντα,planner,journal,diary,weekly,daily,goals,στόχος,οργάνωση,focus"
+ },
+ "name_en": "Kinwii: Goals and journal",
+ "subtitle_en": "Weekly plan, reflection",
+ "judgments": {
+  "planner": {
+   "intent": "good",
+   "note": "day planners, Microsoft Planner/To Do"
+  },
+  "journal": {
+   "intent": "good",
+   "note": "journaling and diary apps"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "weekly planners and calendars"
+  },
+  "ατζεντα": {
+   "intent": "good",
+   "note": "planners and calendars, mostly tiny"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "diaries with lock; one period tracker"
+  },
+  "goals": {
+   "intent": "good",
+   "note": "goal and habit trackers; one football game"
+  },
+  "daily planner": {
+   "intent": "good",
+   "note": "daily planners and to-do apps"
+  }
+ },
+ "top4_targets": [
+  "weekly planner",
+  "ατζεντα",
+  "diary",
+  "goals",
+  "daily planner"
+ ],
+ "top10_targets": [
+  "planner",
+  "journal"
+ ],
+ "wrong_intent": [],
+ "value_now": 25.8,
+ "value_proposal": 154.8,
+ "dropped": [
+  {
+   "word": "ατζέντα",
+   "why": "pop 5; the unaccented ατζεντα is the searched form with an open top 10"
+  },
+  {
+   "word": "συνήθειες",
+   "why": "habit word, banned"
+  },
+  {
+   "word": "todo",
+   "why": "rel 3, to-do intent"
+  },
+  {
+   "word": "εστίαση",
+   "why": "pop 5"
+  },
+  {
+   "word": "εξέλιξη",
+   "why": "no target"
+  },
+  {
+   "word": "προτεραιότητες",
+   "why": "keyword field is 100 bytes; least value per byte"
+  }
+ ],
+ "rationale": "Greek searchers use English words and unaccented ατζεντα; goals and ατζεντα have three weak top-4 apps, daily planner two. Name keeps natural Greek (goals + journal); subtitle states weekly plan + reflection; all targets fit in keywords.",
+ "relevance_changes": {}
+}

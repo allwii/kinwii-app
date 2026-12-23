@@ -1,0 +1,43 @@
+{
+ "locale": "hi",
+ "proposal": {
+  "name": "Kinwii: लक्ष्य प्लानर और डायरी",
+  "subtitle": "साप्ताहिक फ़ोकस, चिंतन, विकास",
+  "keywords": "weekly,planner,journal,diary,personal,goal,tracker,study,daily,to,do,list,self,improvement,lock"
+ },
+ "name_en": "Kinwii: Goal planner and diary",
+ "subtitle_en": "Weekly focus, reflection, growth",
+ "protected": [],
+ "top3_targets": [
+  "weekly planner",
+  "personal diary"
+ ],
+ "top10_targets": [
+  "diary",
+  "goal tracker"
+ ],
+ "dropped": [
+  {
+   "word": "habit",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "todo",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "आदत",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "दिनचर्या",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "योजना",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  }
+ ],
+ "rationale": "Hindi terms show no measurable volume (nor do the ta/te/etc. listings indexed in India), so name/subtitle stay in natural Hindi and the keyword field is all English: weekly planner and personal diary (diff 21-23) are top-3 targets, diary and goal tracker top-10, journal/planner/daily planner stretch.",
+ "relevance_changes": {}
+}

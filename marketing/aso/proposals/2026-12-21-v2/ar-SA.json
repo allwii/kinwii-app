@@ -1,0 +1,119 @@
+{
+ "locale": "ar-SA",
+ "proposal": {
+  "name": "Kinwii: يوميات، مذكرات، أهداف",
+  "subtitle": "Goals Journal & Weekly Planner",
+  "keywords": "daily,diary,يومياتي,مخطط,تأمل,مفكرة,تطوير,الذات,تنظيم,الوقت"
+ },
+ "name_en": "Kinwii: Journal, Memoirs, Goals",
+ "subtitle_en": "Goals Journal & Weekly Planner",
+ "judgments": {
+  "goals": {
+   "intent": "good",
+   "note": "goal and habit trackers; two football apps"
+  },
+  "مذكرات": {
+   "intent": "good",
+   "note": "lock diaries plus a few notes apps"
+  },
+  "يوميات": {
+   "intent": "good",
+   "note": "lock diaries and day planners"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "weekly planners"
+  },
+  "journal": {
+   "intent": "good",
+   "note": "journals and diaries"
+  },
+  "تركيز": {
+   "intent": "wrong",
+   "note": "focus timers, screen-time blockers, brain games"
+  },
+  "planner": {
+   "intent": "mixed",
+   "note": "planners plus 3D home/floor-plan designers"
+  },
+  "يومياتي": {
+   "intent": "good",
+   "note": "lock diaries and planners"
+  },
+  "daily planner": {
+   "intent": "good",
+   "note": "daily planners"
+  },
+  "مخطط": {
+   "intent": "wrong",
+   "note": "floor-plan and home design apps"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "lock diaries"
+  },
+  "هدف": {
+   "intent": "wrong",
+   "note": "Taqat/Hadaf government jobs, social apps"
+  }
+ },
+ "top4_targets": [
+  "goals",
+  "مذكرات",
+  "يوميات",
+  "weekly planner",
+  "journal",
+  "يومياتي",
+  "daily planner"
+ ],
+ "top10_targets": [
+  "diary"
+ ],
+ "wrong_intent": [
+  "تركيز",
+  "مخطط",
+  "هدف"
+ ],
+ "value_now": 31.5,
+ "value_proposal": 213.2,
+ "dropped": [
+  {
+   "word": "عادات",
+   "why": "habits; banned"
+  },
+  {
+   "word": "تحفيز",
+   "why": "motivation, rel 3; room"
+  },
+  {
+   "word": "انضباط",
+   "why": "no searches"
+  },
+  {
+   "word": "مهام",
+   "why": "tasks; to-do intent"
+  },
+  {
+   "word": "هدف",
+   "why": "searchers want Hadaf jobs portal"
+  },
+  {
+   "word": "تركيز",
+   "why": "focus-timer intent"
+  },
+  {
+   "word": "إنتاجية",
+   "why": "keyword field is 100 bytes; least value per byte"
+  },
+  {
+   "word": "أسبوعي",
+   "why": "keyword field is 100 bytes; least value per byte"
+  },
+  {
+   "word": "reflection",
+   "why": "keyword field is 100 bytes; least value per byte"
+  }
+ ],
+ "rationale": "Arabic top-4 targets (يوميات, مذكرات, يومياتي) each have one open slot, so the bare words go in the name; the old name had them only with prefixes (واليوميات). English goals/journal/weekly planner have open slots and go in the subtitle; daily and diary in keywords. مخطط is kept only as a keyword for meaning; its own search is floor plans.",
+ "relevance_changes": {}
+}

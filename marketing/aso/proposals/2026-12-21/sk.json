@@ -1,0 +1,57 @@
+{
+ "locale": "sk",
+ "proposal": {
+  "name": "Kinwii: Plánovač a denník",
+  "subtitle": "Ciele týždňa, fokus a reflexia",
+  "keywords": "planovac,dennik,planner,journal,diary,weekly,daily,todo,to,do,list,productivity,úlohy,motivácia,diár"
+ },
+ "name_en": "Kinwii: Planner and journal",
+ "subtitle_en": "This week's goals, focus and reflection",
+ "protected": [],
+ "top3_targets": [
+  "planner",
+  "dennik",
+  "diary",
+  "journal",
+  "weekly planner",
+  "daily planner",
+  "planovac"
+ ],
+ "top10_targets": [],
+ "dropped": [
+  {
+   "word": "plán",
+   "why": "no measurable volume (pop 5)"
+  },
+  {
+   "word": "rast",
+   "why": "off-intent (relevance 2: growth)"
+  },
+  {
+   "word": "cieľ",
+   "why": "no measurable volume (pop 5)"
+  },
+  {
+   "word": "návyky",
+   "why": "off-intent (relevance 2: habits)"
+  },
+  {
+   "word": "produktivita",
+   "why": "no measurable volume (pop 5)"
+  },
+  {
+   "word": "zápisník",
+   "why": "no measurable volume (pop 5)"
+  },
+  {
+   "word": "sebarozvoj",
+   "why": "no measurable volume (pop 5)"
+  },
+  {
+   "word": "disciplína",
+   "why": "no measurable volume (pop 5)"
+  }
+ ],
+ "rationale": "SK has almost no native volume, but English planner/journal/diary/weekly/daily planner all sit at diff <= 21, so they fill the keyword field along with the no-diacritic planovac/dennik users actually type. Name keeps the native planner + journal meaning; zero-volume words (cieľ, návyky, disciplína) dropped.",
+ "relevance_changes": {}
+}

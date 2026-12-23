@@ -1,0 +1,55 @@
+{
+ "locale": "fr-CA",
+ "proposal": {
+  "name": "Kinwii : agenda et objectifs",
+  "subtitle": "Planning quotidien & bilan",
+  "keywords": "planificateur,intime,objectif,focus,concentration,entrepreneur,discipline,motivation,routine"
+ },
+ "name_en": "Kinwii: planner and goals",
+ "subtitle_en": "Daily planning & review",
+ "protected": [],
+ "top3_targets": [
+  "weekly planner",
+  "ai journal"
+ ],
+ "top10_targets": [
+  "goal tracker",
+  "journal intime",
+  "planificateur",
+  "planning",
+  "objectif",
+  "planificateur quotidien"
+ ],
+ "dropped": [
+  {
+   "word": "buts",
+   "why": "no volume"
+  },
+  {
+   "word": "croissance",
+   "why": "no volume"
+  },
+  {
+   "word": "personnelle",
+   "why": "no volume"
+  },
+  {
+   "word": "productivité",
+   "why": "no volume"
+  },
+  {
+   "word": "habitudes",
+   "why": "Kinwii is not a habit tracker; no French volume"
+  },
+  {
+   "word": "priorités",
+   "why": "no volume"
+  },
+  {
+   "word": "semaine",
+   "why": "no volume; 'weekly' covered by en-CA"
+  }
+ ],
+ "rationale": "'journal' moved out of the French name because en-CA already indexes it for the Canada store; 'agenda' (pop 58) takes its place in the name and 'journal intime' is completed via 'intime' in keywords. Subtitle covers planning and planificateur quotidien; keywords take the French and shared R3 terms (focus, concentration, entrepreneur, discipline, motivation, routine) so en-CA can spend its space on English. 'objectif' singular is repeated deliberately alongside 'objectifs' in the name because the tracked phrase is singular.",
+ "relevance_changes": {}
+}

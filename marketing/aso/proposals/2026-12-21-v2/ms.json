@@ -1,0 +1,83 @@
+{
+ "locale": "ms",
+ "proposal": {
+  "name": "Kinwii: Weekly Planner Journal",
+  "subtitle": "Matlamat, Jurnal & Renungan",
+  "keywords": "diary,daily,journaling,harian,diari,sasaran,perancang,refleksi,mingguan,fokus,peribadi,AI,azam"
+ },
+ "name_en": "Kinwii: Weekly Planner Journal",
+ "subtitle_en": "Goals, journal & reflection",
+ "judgments": {
+  "journal": {
+   "intent": "good",
+   "note": "journals and diaries"
+  },
+  "planner": {
+   "intent": "good",
+   "note": "planners, calendars and to-do apps"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "diaries with lock"
+  },
+  "goal": {
+   "intent": "wrong",
+   "note": "football scores and games"
+  },
+  "daily planner": {
+   "intent": "good",
+   "note": "daily planners and to-do apps"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "weekly planners"
+  },
+  "jurnal": {
+   "intent": "good",
+   "note": "journals and diaries, a few accounting apps"
+  },
+  "journaling": {
+   "intent": "good",
+   "note": "journals and guided journaling"
+  }
+ },
+ "top4_targets": [
+  "journal",
+  "weekly planner",
+  "jurnal",
+  "journaling"
+ ],
+ "top10_targets": [
+  "diary",
+  "daily planner"
+ ],
+ "wrong_intent": [
+  "goal"
+ ],
+ "value_now": 18.2,
+ "value_proposal": 119.5,
+ "dropped": [
+  {
+   "word": "tabiat",
+   "why": "habit word; brief bans it"
+  },
+  {
+   "word": "produktiviti",
+   "why": "no target phrase"
+  },
+  {
+   "word": "motivasi/disiplin",
+   "why": "hustle tone, no target"
+  },
+  {
+   "word": "jadual/tugasan",
+   "why": "schedule/to-do intent"
+  },
+  {
+   "word": "pelan",
+   "why": "no target phrase; matlamat kept in subtitle"
+  }
+ ],
+ "rationale": "journal (pop 55, weak4=1) and weekly planner (weak4=1) take the name, since English terms dominate Malaysian searches; the subtitle keeps goals + journal + reflection in Malay and covers jurnal (weak4=1). journaling (weak4=2), diary and daily go in keywords. goal brings football searchers.",
+ "relevance_changes": {}
+}

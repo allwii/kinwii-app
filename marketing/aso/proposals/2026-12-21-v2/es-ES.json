@@ -1,0 +1,125 @@
+{
+ "locale": "es-ES",
+ "proposal": {
+  "name": "Kinwii: Diario personal",
+  "subtitle": "Objetivos y agenda semanal",
+  "keywords": "reflexión,revisión,preguntas,ia,prioridades,secreto,íntimo,contraseña,seguimiento"
+ },
+ "name_en": "Kinwii: Personal Journal",
+ "subtitle_en": "Goals and Weekly Planner",
+ "judgments": {
+  "agenda": {
+   "intent": "good",
+   "note": "planners and calendars, all well rated"
+  },
+  "diario": {
+   "intent": "good",
+   "note": "diaries, plus two period trackers"
+  },
+  "diario personal": {
+   "intent": "good",
+   "note": "personal diaries; #3 has 5 ratings"
+  },
+  "planner": {
+   "intent": "good",
+   "note": "planners and calendars"
+  },
+  "planificador diario": {
+   "intent": "good",
+   "note": "daily planners; tiny at 8-10"
+  },
+  "daily planner": {
+   "intent": "good",
+   "note": "daily planners"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "diaries, well rated"
+  },
+  "planificador": {
+   "intent": "good",
+   "note": "planners, all well rated"
+  },
+  "planificador semanal": {
+   "intent": "good",
+   "note": "week planners; tiny at 8 and 10"
+  },
+  "journaling": {
+   "intent": "good",
+   "note": "journals, all well rated"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "week planners; #4 has 1 rating"
+  },
+  "objetivos": {
+   "intent": "mixed",
+   "note": "habit trackers plus hidden-object games"
+  },
+  "journal": {
+   "intent": "good",
+   "note": "diaries and journals, well rated"
+  },
+  "agenda semanal": {
+   "intent": "good",
+   "note": "week planners; #3 has 0 ratings"
+  },
+  "metas": {
+   "intent": "mixed",
+   "note": "habit trackers plus Meta AI"
+  },
+  "foco": {
+   "intent": "wrong",
+   "note": "focus timers, camera, flashlight, car rental"
+  }
+ },
+ "top4_targets": [
+  "diario personal",
+  "weekly planner",
+  "agenda semanal"
+ ],
+ "top10_targets": [
+  "planificador diario",
+  "planificador semanal",
+  "daily planner"
+ ],
+ "wrong_intent": [
+  "foco"
+ ],
+ "value_now": 66.5,
+ "value_proposal": 93.6,
+ "dropped": [
+  {
+   "word": "Enfoque, crecimiento",
+   "why": "'foco/enfoque' top 10 is focus timers and cameras; growth relevance 3"
+  },
+  {
+   "word": "hábitos",
+   "why": "habit word (not a habit tracker)"
+  },
+  {
+   "word": "productividad,rutina,motivación,organizador,tareas",
+   "why": "relevance 3, not targets"
+  },
+  {
+   "word": "foco",
+   "why": "wrong intent (focus timers, camera, flashlight)"
+  },
+  {
+   "word": "agenda,planificador,metas,journal",
+   "why": "moved: agenda to subtitle; planificador, metas, journal to the ca listing (same store)"
+  },
+  {
+   "word": "autorreflexión",
+   "why": "keyword field is 100 bytes; least value per byte"
+  }
+ ],
+ "rationale": "Name 'Diario personal' targets the biggest open slot in Spain (pop 44, #3 has 5 ratings); the subtitle 'Objetivos y agenda semanal' keeps the goal-planner meaning and covers agenda semanal (open #3). English weekly/daily/planner and 'planificador' sit in the ca listing of the same store, so no word repeats.",
+ "relevance_changes": {
+  "foco": [
+   2,
+   "top 10 is focus timers, a camera, a flashlight"
+  ]
+ },
+ "store_pair_note": "Shares the store with ca; coverage counted on the union of both listings; phrases present in both packs are counted under es-ES."
+}

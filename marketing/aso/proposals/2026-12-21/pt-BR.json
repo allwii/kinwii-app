@@ -1,0 +1,39 @@
+{
+ "locale": "pt-BR",
+ "proposal": {
+  "name": "Kinwii: Planner e Diário",
+  "subtitle": "Planejamento semanal e foco",
+  "keywords": "journal,autoconhecimento,crescimento,empreendedor,disciplina,metas,diario,diary,weekly,agenda,rotina"
+ },
+ "name_en": "Kinwii: Planner and Diary",
+ "subtitle_en": "Weekly planning and focus",
+ "protected": [],
+ "top3_targets": [
+  "journal",
+  "autoconhecimento"
+ ],
+ "top10_targets": [
+  "planejamento semanal",
+  "weekly planner"
+ ],
+ "dropped": [
+  {
+   "word": "objetivos",
+   "why": "pop 7"
+  },
+  {
+   "word": "hábitos",
+   "why": "habit-tracker term"
+  },
+  {
+   "word": "produtividade,tarefas,organização,motivação,lista",
+   "why": "rel 3, diff 38-66; space"
+  },
+  {
+   "word": "mindset,desenvolvimento,pessoal",
+   "why": "rel 3; space (24+ chars)"
+  }
+ ],
+ "rationale": "Subtitle switches to \"Planejamento semanal\" (rel 5, diff 44, top-10) which also gives planner semanal with the name. Keywords take the two top-3 phrases journal and autoconhecimento (diff 23/7), then the very low-difficulty rel-3 crescimento, empreendedor, disciplina (diff 9-19) and high-volume diario/diary/agenda/metas/rotina.",
+ "relevance_changes": {}
+}

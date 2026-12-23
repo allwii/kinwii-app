@@ -1,0 +1,131 @@
+{
+ "locale": "zh-Hant",
+ "proposal": {
+  "name": "Kinwii: 目標管理與每日反思日記",
+  "subtitle": "改變人生:每日聚焦與複盤,週計畫,成長與規劃",
+  "keywords": "journal,diary,weekly,planner,手帳,計劃,寫日記,AI,年度,感恩,專注,優先,記事,自我"
+ },
+ "name_en": "Kinwii: Goal management & daily reflection diary",
+ "subtitle_en": "Change your life: daily focus & review, weekly plan, growth & planning",
+ "judgments": {
+  "日記": {
+   "intent": "good",
+   "note": "established diary apps"
+  },
+  "journal": {
+   "intent": "good",
+   "note": "journals and diaries"
+  },
+  "手帳": {
+   "intent": "good",
+   "note": "digital planner notebooks and decorative journals"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "diary apps"
+  },
+  "日記本": {
+   "intent": "good",
+   "note": "diary apps"
+  },
+  "planner": {
+   "intent": "mixed",
+   "note": "Microsoft Planner, interior, travel, meal and workout planners"
+  },
+  "計畫": {
+   "intent": "good",
+   "note": "plan, to-do and goal apps"
+  },
+  "目標": {
+   "intent": "good",
+   "note": "goal and habit apps"
+  },
+  "每日計畫": {
+   "intent": "good",
+   "note": "daily plan and to-do apps"
+  },
+  "目標管理": {
+   "intent": "good",
+   "note": "goal-management and habit apps"
+  },
+  "寫日記": {
+   "intent": "good",
+   "note": "diary apps"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "weekly planners and calendars"
+  },
+  "規劃": {
+   "intent": "mixed",
+   "note": "Notion, to-do apps and AI travel planners"
+  },
+  "回顧": {
+   "intent": "wrong",
+   "note": "Instagram/photo year recaps and photo cleaners"
+  },
+  "計劃": {
+   "intent": "good",
+   "note": "plan, to-do and study apps"
+  }
+ },
+ "top4_targets": [
+  "journal",
+  "手帳",
+  "diary",
+  "目標",
+  "每日計畫",
+  "weekly planner",
+  "計劃"
+ ],
+ "top10_targets": [
+  "計畫",
+  "目標管理",
+  "寫日記"
+ ],
+ "wrong_intent": [
+  "回顧"
+ ],
+ "value_now": 90.1,
+ "value_proposal": 216.2,
+ "dropped": [
+  {
+   "word": "習慣/打卡",
+   "why": "habit words; brief bans them"
+  },
+  {
+   "word": "待辦/清單/todo",
+   "why": "to-do intent, no target"
+  },
+  {
+   "word": "行事曆",
+   "why": "calendar intent"
+  },
+  {
+   "word": "自律/效率",
+   "why": "hustle tone, no target"
+  },
+  {
+   "word": "備忘錄/記錄",
+   "why": "notes intent"
+  },
+  {
+   "word": "回顧",
+   "why": "wrong intent: photo/Instagram recaps"
+  },
+  {
+   "word": "時間管理",
+   "why": "keyword field is 100 bytes; least value per byte"
+  },
+  {
+   "word": "私密",
+   "why": "keyword field is 100 bytes; least value per byte"
+  },
+  {
+   "word": "願望",
+   "why": "keyword field is 100 bytes; least value per byte"
+  }
+ ],
+ "rationale": "Name and subtitle written by the owner (21 Dec). 手帳 (pop 50, weak4=2) and 目標/目標管理 go in the name with 日記; the subtitle covers 每日計畫 (weak4=1) and 計畫. English journal/diary/weekly planner (weak top 4) and 計劃/寫日記 go in keywords. 回顧 is photo-recap apps, so it was dropped from the subtitle.",
+ "relevance_changes": {}
+}

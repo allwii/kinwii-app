@@ -1,0 +1,56 @@
+{
+ "locale": "fr-FR",
+ "proposal": {
+  "name": "Kinwii : planning et journal",
+  "subtitle": "Objectif, focus et bilan hebdo",
+  "keywords": "intime,avec,code,agenda,entrepreneur,discipline,mindset,journaling,motivation,diary,weekly,planner"
+ },
+ "name_en": "Kinwii: planning and journal",
+ "subtitle_en": "Goal, focus and weekly review",
+ "protected": [],
+ "top3_targets": [],
+ "top10_targets": [
+  "objectif",
+  "journal intime avec code"
+ ],
+ "dropped": [
+  {
+   "word": "objectifs",
+   "why": "plural has pop 6; singular \"objectif\" (37, diff 41) used in subtitle"
+  },
+  {
+   "word": "habitudes",
+   "why": "habit-tracker term"
+  },
+  {
+   "word": "productivité",
+   "why": "no rel>=3 volume"
+  },
+  {
+   "word": "développement,personnel",
+   "why": "no tracked volume"
+  },
+  {
+   "word": "routine",
+   "why": "rel 3, diff 55; space"
+  },
+  {
+   "word": "planificateur",
+   "why": "diff 55; space"
+  },
+  {
+   "word": "but",
+   "why": "no tracked volume"
+  },
+  {
+   "word": "concentration",
+   "why": "rel 3, diff 50; space"
+  },
+  {
+   "word": "progrès",
+   "why": "no tracked volume"
+  }
+ ],
+ "rationale": "\"planning\" (pop 61) takes the name with \"journal\"; \"intime/avec/code\" in keywords complete journal intime and journal intime avec code (top-10). Singular \"objectif\" (the tracked form, diff 41) moves to the subtitle with focus and bilan. Keywords add low-difficulty rel-3 terms entrepreneur, discipline, mindset (diff 19-23) plus English diary/weekly planner/planner.",
+ "relevance_changes": {}
+}

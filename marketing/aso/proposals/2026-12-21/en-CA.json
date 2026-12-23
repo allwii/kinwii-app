@@ -1,0 +1,48 @@
+{
+ "locale": "en-CA",
+ "proposal": {
+  "name": "Kinwii: Goal Planner & Journal",
+  "subtitle": "Weekly Reflection, Daily Diary",
+  "keywords": "tracker,setting,life,prompts,ai,study,mindset,accountability,time,management,organizer,journaling"
+ },
+ "name_en": "Kinwii: Goal Planner & Journal",
+ "subtitle_en": "Weekly Reflection, Daily Diary",
+ "protected": [],
+ "top3_targets": [
+  "goals",
+  "weekly planner",
+  "reflection",
+  "journal prompts",
+  "ai journal"
+ ],
+ "top10_targets": [
+  "goal tracker",
+  "daily journal",
+  "goal setting",
+  "life planner"
+ ],
+ "dropped": [
+  {
+   "word": "startup",
+   "why": "R2"
+  },
+  {
+   "word": "self",
+   "why": "self improvement R3 d42, no room"
+  },
+  {
+   "word": "improvement",
+   "why": "see self"
+  },
+  {
+   "word": "grow",
+   "why": "no tracked volume; space reused"
+  },
+  {
+   "word": "reflect",
+   "why": "no tracked volume; space reused"
+  }
+ ],
+ "rationale": "Planned with fr-CA (shared Canada store, no repeated words). English listing carries goal/planner/journal in the name and weekly/daily/diary/reflection in the subtitle, giving top-3 shots at goals, weekly planner, reflection, journal prompts and AI journal. Keywords add tracker/setting/life/prompts/ai and low-difficulty R3 terms (study, mindset, accountability, time management).",
+ "relevance_changes": {}
+}

@@ -1,0 +1,93 @@
+{
+ "locale": "hi",
+ "proposal": {
+  "name": "Kinwii: Weekly Planner & Diary",
+  "subtitle": "Goal Tracker, Personal Journal",
+  "keywords": "daily,lock,private,reflection,focus,self,improvement,चिंतन,डायरी,जर्नल"
+ },
+ "name_en": "Kinwii: Weekly Planner & Diary",
+ "subtitle_en": "Goal Tracker, Personal Journal",
+ "judgments": {
+  "weekly planner": {
+   "intent": "good",
+   "note": "weekly planners and to-do planners"
+  },
+  "journal": {
+   "intent": "good",
+   "note": "journals and lock diaries"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "lock/password diary apps"
+  },
+  "personal diary": {
+   "intent": "good",
+   "note": "private lock diaries"
+  },
+  "goal tracker": {
+   "intent": "good",
+   "note": "goal and habit trackers, goal planners"
+  },
+  "daily planner": {
+   "intent": "good",
+   "note": "daily planners and to-do apps"
+  },
+  "planner": {
+   "intent": "good",
+   "note": "big planners and to-do apps"
+  },
+  "goal": {
+   "intent": "wrong",
+   "note": "football scores and football games"
+  }
+ },
+ "top4_targets": [
+  "weekly planner",
+  "personal diary",
+  "goal tracker"
+ ],
+ "top10_targets": [
+  "journal"
+ ],
+ "wrong_intent": [
+  "goal"
+ ],
+ "value_now": 47.2,
+ "value_proposal": 97.5,
+ "dropped": [
+  {
+   "word": "habit",
+   "why": "habit words banned; Kinwii is not a habit tracker"
+  },
+  {
+   "word": "todo",
+   "why": "generic task-manager intent, rel 3"
+  },
+  {
+   "word": "आदत",
+   "why": "means habit"
+  },
+  {
+   "word": "दिनचर्या",
+   "why": "routine; no searches"
+  },
+  {
+   "word": "साप्ताहिक",
+   "why": "keyword field is 100 bytes; least value per byte"
+  },
+  {
+   "word": "लक्ष्य",
+   "why": "keyword field is 100 bytes; least value per byte"
+  },
+  {
+   "word": "प्लानर",
+   "why": "keyword field is 100 bytes; least value per byte"
+  },
+  {
+   "word": "योजना",
+   "why": "keyword field is 100 bytes; least value per byte"
+  }
+ ],
+ "rationale": "No Hindi phrase is searched (all pop 5); India searches are English. The two open top-4 phrases (weekly planner, goal tracker) and personal diary (one open slot) go into name and subtitle, where the low-rating top-4 apps have them; journal (top-10 chance) is in the subtitle too. Hindi words stay in the keyword field.",
+ "relevance_changes": {}
+}

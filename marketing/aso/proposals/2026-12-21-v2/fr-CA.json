@@ -1,0 +1,85 @@
+{
+ "locale": "fr-CA",
+ "proposal": {
+  "name": "Kinwii : objectifs & bilan",
+  "subtitle": "Carnet intime et planificateur",
+  "keywords": "quotidien,hebdomadaire,semaine,priorités,réflexion,questions,ia,code,secret,suivi,buts"
+ },
+ "name_en": "Kinwii: Goals & Review",
+ "subtitle_en": "Private Journal and Planner",
+ "judgments": {
+  "planning": {
+   "intent": "mixed",
+   "note": "worship, running and social plans mixed with planners"
+  },
+  "journal intime": {
+   "intent": "good",
+   "note": "lock diaries; #2 has 17 ratings"
+  },
+  "planificateur": {
+   "intent": "good",
+   "note": "planners, plus trip and meal planners"
+  },
+  "objectif": {
+   "intent": "mixed",
+   "note": "goal apps mixed with French exam prep"
+  },
+  "planificateur quotidien": {
+   "intent": "good",
+   "note": "daily planners; #4 has 0 ratings"
+  }
+ },
+ "top4_targets": [
+  "journal intime",
+  "objectif",
+  "planificateur quotidien"
+ ],
+ "top10_targets": [
+  "planificateur"
+ ],
+ "wrong_intent": [],
+ "value_now": 42.0,
+ "value_proposal": 56.7,
+ "dropped": [
+  {
+   "word": "journal",
+   "why": "already in the en-CA name in the same store; no repeat across the pair"
+  },
+  {
+   "word": "Priorités de la semaine",
+   "why": "pop 5 phrases; subtitle used for 'carnet intime' + 'planificateur'"
+  },
+  {
+   "word": "agenda",
+   "why": "top 10 is calendars, no open slot; space for target words"
+  },
+  {
+   "word": "habitudes",
+   "why": "habit word (not a habit tracker)"
+  },
+  {
+   "word": "productivité",
+   "why": "relevance 3, pop 7"
+  },
+  {
+   "word": "croissance,personnelle,motivation,routine",
+   "why": "relevance 3, not targets"
+  },
+  {
+   "word": "introspection",
+   "why": "keyword field is 100 bytes; least value per byte"
+  }
+ ],
+ "rationale": "French half of the Canada store. 'journal' is already in the en-CA name, so the fr-CA name avoids it and uses 'objectifs & bilan'; the subtitle 'Carnet intime et planificateur' adds intime (journal intime, one open slot) and planificateur (+quotidien in keywords: one open slot). Assumes the store combines words across en-CA and fr-CA, as the pair rule implies.",
+ "relevance_changes": {
+  "focus": [
+   2,
+   "top 10 is focus timers and app blockers"
+  ],
+  "planning": [
+   3,
+   "top 10 mixes worship, running and social plans"
+  ]
+ },
+ "store_pair_note": "Shares the store with en-CA; coverage counted on the union of both listings; phrases present in both packs are counted under en-CA."
+}

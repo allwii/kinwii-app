@@ -1,0 +1,78 @@
+{
+ "locale": "zh-Hant",
+ "proposal": {
+  "name": "Kinwii: 目標規劃手帳與日記",
+  "subtitle": "每週計畫，每日回顧與反思",
+  "keywords": "journal,planner,weekly,diary,管理,寫日記,日記本,待辦事項,專注,todo,時間管理,自律,清單,成長,ai,教練,私密,記錄,創業,人生"
+ },
+ "name_en": "Kinwii: Goal-planning planner notebook & diary",
+ "subtitle_en": "Weekly plans, daily review & reflection",
+ "protected": [],
+ "top3_targets": [
+  "手帳",
+  "回顧",
+  "planner",
+  "weekly planner",
+  "目標管理"
+ ],
+ "top10_targets": [
+  "journal",
+  "diary",
+  "目標",
+  "寫日記",
+  "規劃",
+  "每日計畫"
+ ],
+ "dropped": [
+  {
+   "word": "備忘錄",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "反思回顧",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "待辦",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "手帳",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "打卡",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "持續成長",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "效率",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "每週專注",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "目標規劃與日記",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "習慣",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "行事曆",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "計畫",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  }
+ ],
+ "rationale": "手帳 (pop 50, diff 21) moves from keywords into the name; subtitle adds 每週計畫/每日回顧, covering 回顧, 每日計畫 and with 管理 in keywords 目標管理. English journal/planner/weekly/diary carry the biggest remaining low-difficulty volume.",
+ "relevance_changes": {}
+}

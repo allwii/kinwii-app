@@ -1,0 +1,94 @@
+{
+ "locale": "vi",
+ "proposal": {
+  "name": "Kinwii: Mục tiêu & Nhật ký",
+  "subtitle": "Daily Planner & Journal",
+  "keywords": "lập,kế,hoạch,diary,viết,tuần,suy,ngẫm,sổ,tay,phát,triển,bản,thân,riêng,tư,AI"
+ },
+ "name_en": "Kinwii: Goals & Diary",
+ "subtitle_en": "Daily Planner & Journal",
+ "judgments": {
+  "nhật ký": {
+   "intent": "good",
+   "note": "diaries and journals with lock"
+  },
+  "planner": {
+   "intent": "good",
+   "note": "planners and calendars, one floor-plan app"
+  },
+  "journal": {
+   "intent": "good",
+   "note": "journals and diaries"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "diaries with lock and photo journals"
+  },
+  "goal": {
+   "intent": "wrong",
+   "note": "running trackers and football scores"
+  },
+  "mục tiêu": {
+   "intent": "good",
+   "note": "goal trackers and goal-setting apps"
+  },
+  "lập kế hoạch": {
+   "intent": "good",
+   "note": "planners and calendars, one travel planner"
+  },
+  "kế hoạch": {
+   "intent": "good",
+   "note": "planners, calendars and notes"
+  },
+  "viết nhật ký": {
+   "intent": "good",
+   "note": "diaries and AI journaling"
+  },
+  "daily planner": {
+   "intent": "good",
+   "note": "daily planners and to-do apps"
+  }
+ },
+ "top4_targets": [
+  "planner",
+  "journal",
+  "mục tiêu",
+  "kế hoạch",
+  "daily planner"
+ ],
+ "top10_targets": [
+  "nhật ký",
+  "diary",
+  "lập kế hoạch",
+  "viết nhật ký"
+ ],
+ "wrong_intent": [
+  "goal"
+ ],
+ "value_now": 91.7,
+ "value_proposal": 159.8,
+ "dropped": [
+  {
+   "word": "thói quen",
+   "why": "habit word; brief bans it"
+  },
+  {
+   "word": "năng suất",
+   "why": "no target phrase"
+  },
+  {
+   "word": "việc cần làm",
+   "why": "to-do intent"
+  },
+  {
+   "word": "kỷ luật/động lực",
+   "why": "hustle tone, no target"
+  },
+  {
+   "word": "planner (keywords)",
+   "why": "moved to subtitle"
+  }
+ ],
+ "rationale": "Name keeps mục tiêu (weak4=2) and nhật ký; the subtitle uses the English terms Vietnamese users search, journal (weak4=2), planner and daily planner (weak4=1). lập/kế/hoạch, diary and viết stay in keywords so lập kế hoạch, kế hoạch and viết nhật ký remain covered. goal brings football/running searchers.",
+ "relevance_changes": {}
+}

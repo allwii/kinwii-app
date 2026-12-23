@@ -1,0 +1,124 @@
+{
+ "locale": "fr-FR",
+ "proposal": {
+  "name": "Kinwii : objectifs & journal",
+  "subtitle": "Bilan et carnet intime à code",
+  "keywords": "planificateur,planner,daily,weekly,avec,hebdo,réflexion,introspection,questions,ia,priorités,suivi"
+ },
+ "name_en": "Kinwii: Goals & Journal",
+ "subtitle_en": "Review and Private Journal with Passcode",
+ "judgments": {
+  "agenda": {
+   "intent": "mixed",
+   "note": "calendars and work rotas more than planners"
+  },
+  "planning": {
+   "intent": "wrong",
+   "note": "work rotas, school timetables, calendars"
+  },
+  "journal": {
+   "intent": "mixed",
+   "note": "diaries plus newspapers (Le Monde, Mediapart)"
+  },
+  "focus": {
+   "intent": "wrong",
+   "note": "focus timers and app blockers"
+  },
+  "journal intime": {
+   "intent": "good",
+   "note": "lock diaries; #3 has 37 ratings"
+  },
+  "objectif": {
+   "intent": "good",
+   "note": "goal and habit trackers, several tiny"
+  },
+  "journaling": {
+   "intent": "good",
+   "note": "journals, mental-health leaning"
+  },
+  "planificateur": {
+   "intent": "good",
+   "note": "planners and calendars; #1 has 52 ratings"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "lock diaries"
+  },
+  "daily planner": {
+   "intent": "good",
+   "note": "day planners; #3 has 7 ratings"
+  },
+  "planning semaine": {
+   "intent": "mixed",
+   "note": "school timetables, meal and work rotas"
+  },
+  "planner": {
+   "intent": "good",
+   "note": "planners and calendars"
+  },
+  "journal intime avec code": {
+   "intent": "good",
+   "note": "lock diaries with passcode; #3-4 tiny"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "week planners; tiny at 4, 8, 9"
+  },
+  "carnet de bord": {
+   "intent": "mixed",
+   "note": "logbooks: education, gym, travel, recipes, diaries"
+  }
+ },
+ "top4_targets": [
+  "journal intime",
+  "objectif",
+  "planificateur",
+  "weekly planner",
+  "daily planner",
+  "journal intime avec code"
+ ],
+ "top10_targets": [],
+ "wrong_intent": [
+  "planning",
+  "focus"
+ ],
+ "value_now": 96.5,
+ "value_proposal": 156.6,
+ "dropped": [
+  {
+   "word": "Focus hebdo",
+   "why": "'focus' top 10 is focus timers (wrong intent)"
+  },
+  {
+   "word": "progrès",
+   "why": "relevance 3, pop 5"
+  },
+  {
+   "word": "agenda",
+   "why": "top 10 is calendars and work rotas, no open slot"
+  },
+  {
+   "word": "habitudes",
+   "why": "habit word (not a habit tracker)"
+  },
+  {
+   "word": "productivité",
+   "why": "relevance 3, pop 7"
+  },
+  {
+   "word": "développement,personnel,motivation,routine,but",
+   "why": "relevance 3 or covered by 'objectifs'"
+  }
+ ],
+ "rationale": "Name keeps objectifs + journal (objectif: two open top-4 slots). The subtitle puts 'carnet intime à code' and bilan up front, covering journal intime (pop 50, #3 has 37 ratings) and journal intime avec code (two open slots, 'avec' in keywords). Keywords add planificateur and the English daily/weekly planner searches, which have small apps in the top 4.",
+ "relevance_changes": {
+  "focus": [
+   2,
+   "top 10 is focus timers and app blockers"
+  ],
+  "planning": [
+   3,
+   "top 10 is work rotas and school timetables"
+  ]
+ }
+}

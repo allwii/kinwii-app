@@ -1,0 +1,158 @@
+{
+ "locale": "en-CA",
+ "proposal": {
+  "name": "Kinwii: Goal Planner & Journal",
+  "subtitle": "Weekly Reflection & AI Coach",
+  "keywords": "prompts,life,setting,day,daily,tracker,journaling,diary,lock,evening,self,review,app,priorities,2027"
+ },
+ "name_en": "Kinwii: Goal Planner & Journal",
+ "subtitle_en": "Weekly Reflection & AI Coach",
+ "judgments": {
+  "journal": {
+   "intent": "good",
+   "note": "journal/diary apps; tiny apps at 7-9"
+  },
+  "planner": {
+   "intent": "good",
+   "note": "day planners and calendars, all well rated"
+  },
+  "agenda": {
+   "intent": "mixed",
+   "note": "calendars (Google, Calendar) more than planners"
+  },
+  "focus": {
+   "intent": "wrong",
+   "note": "focus timers, app blockers, a browser"
+  },
+  "daily planner": {
+   "intent": "good",
+   "note": "day and to-do planners"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "lock diaries, all well rated"
+  },
+  "goals": {
+   "intent": "good",
+   "note": "goal trackers, one football app"
+  },
+  "goal tracker": {
+   "intent": "good",
+   "note": "goal trackers; zero-rating apps at 6-10"
+  },
+  "journaling": {
+   "intent": "good",
+   "note": "journaling apps; tiny apps at 5,7,9,10"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "week planners; many tiny"
+  },
+  "daily journal": {
+   "intent": "good",
+   "note": "daily journals"
+  },
+  "journal prompts": {
+   "intent": "good",
+   "note": "prompt journals, almost all tiny"
+  },
+  "life planner": {
+   "intent": "good",
+   "note": "life planners, mostly tiny"
+  },
+  "day planner": {
+   "intent": "good",
+   "note": "time-block day planners"
+  },
+  "reflection": {
+   "intent": "good",
+   "note": "reflection journals, plus music/puzzle/photo apps"
+  },
+  "goal setting": {
+   "intent": "good",
+   "note": "goal-setting apps, mostly tiny"
+  },
+  "ai journal": {
+   "intent": "good",
+   "note": "AI journals, mental-health leaning"
+  },
+  "diary with lock": {
+   "intent": "good",
+   "note": "lock diaries"
+  },
+  "diary app": {
+   "intent": "good",
+   "note": "lock diaries, well rated"
+  },
+  "goal planner": {
+   "intent": "good",
+   "note": "goal planners, mostly tiny"
+  }
+ },
+ "top4_targets": [
+  "goals",
+  "weekly planner",
+  "reflection",
+  "journal prompts",
+  "goal setting",
+  "ai journal",
+  "life planner",
+  "day planner",
+  "goal planner"
+ ],
+ "top10_targets": [
+  "journal",
+  "goal tracker",
+  "daily planner",
+  "daily journal",
+  "journaling",
+  "diary with lock"
+ ],
+ "wrong_intent": [
+  "focus"
+ ],
+ "value_now": 170.3,
+ "value_proposal": 268.3,
+ "dropped": [
+  {
+   "word": "Focus",
+   "why": "'focus' top 10 is focus timers and app blockers (wrong intent)"
+  },
+  {
+   "word": "Reflect",
+   "why": "replaced by 'Reflection' (reflect alone brings a bank/notes app in US check)"
+  },
+  {
+   "word": "Grow",
+   "why": "no target phrase uses it"
+  },
+  {
+   "word": "mindset",
+   "why": "relevance 3, not a target; space needed for target words"
+  },
+  {
+   "word": "accountability",
+   "why": "relevance 3, not a target"
+  },
+  {
+   "word": "improvement",
+   "why": "self improvement relevance 3, not a target"
+  },
+  {
+   "word": "discipline",
+   "why": "relevance 3, not a target"
+  },
+  {
+   "word": "startup",
+   "why": "relevance 2, not a target"
+  }
+ ],
+ "rationale": "English half of the Canada store: name and subtitle as GB/AU; keywords complete journal prompts, life planner, goal setting, day planner and the top-10 daily/journaling phrases. French words live in fr-CA so nothing repeats across the pair.",
+ "relevance_changes": {
+  "agenda": [
+   3,
+   "top 10 is calendars (Google, Calendar), not planners"
+  ]
+ },
+ "store_pair_note": "Shares the store with fr-CA; coverage counted on the union of both listings; phrases present in both packs are counted under en-CA."
+}

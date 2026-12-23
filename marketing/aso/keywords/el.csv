@@ -1,0 +1,91 @@
+keyword,gloss,relevance
+στόχοι,goals,4
+στοχοι,goals (no accent),4
+στόχος,goal,4
+στόχοι ζωής,life goals,4
+καθορισμός στόχων,goal setting,5
+σχεδιασμός στόχων,goal planning,5
+πλάνο στόχων,goal plan,5
+παρακολούθηση στόχων,goal tracking,4
+επίτευξη στόχων,achieving goals,4
+ημερολόγιο,diary / calendar (ambiguous),3
+ημερολογιο,diary / calendar (no accent),3
+προσωπικό ημερολόγιο,personal diary,4
+ιδιωτικό ημερολόγιο,private diary,4
+κρυφό ημερολόγιο,secret diary,4
+ημερολόγιο με κωδικό,diary with passcode,4
+ημερολόγιο σκέψεων,thoughts journal,4
+ημερήσιο ημερολόγιο,daily journal,4
+ημερολόγιο αναστοχασμού,reflection journal,5
+αναστοχασμός,reflection,5
+βραδινός αναστοχασμός,evening reflection,5
+ερωτήσεις αναστοχασμού,reflection questions,4
+αυτογνωσία,self-knowledge,3
+ατζέντα,agenda / planner,4
+ατζεντα,agenda (no accent),4
+ημερήσια ατζέντα,daily agenda,4
+πλάνο,plan,3
+εβδομαδιαίο πλάνο,weekly plan,5
+εβδομαδιαίος προγραμματισμός,weekly planning,5
+πρόγραμμα εβδομάδας,week schedule,4
+εβδομαδιαία ανασκόπηση,weekly review,5
+απολογισμός εβδομάδας,week recap,5
+ημερήσιο πρόγραμμα,daily schedule,4
+προγραμματισμός,planning,4
+οργάνωση,organization,3
+οργανωση,organization (no accent),3
+οργάνωση χρόνου,time organizing,3
+διαχείριση χρόνου,time management,3
+λίστα εργασιών,task list,3
+λίστα υποχρεώσεων,to-do list,3
+υποχρεώσεις,to-dos / obligations,3
+εργασίες,tasks,3
+προτεραιότητες,priorities,4
+εστίαση,focus,4
+συγκέντρωση,concentration,2
+παραγωγικότητα,productivity,3
+παραγωγικοτητα,productivity (no accent),3
+αυτοβελτίωση,self-improvement,3
+προσωπική ανάπτυξη,personal development,3
+προσωπική εξέλιξη,personal growth,3
+εξέλιξη,growth / progress,3
+πειθαρχία,discipline,3
+αυτοπειθαρχία,self-discipline,3
+κίνητρο,motivation,3
+κινητοποίηση,motivation,3
+συνήθειες,habits,2
+παρακολούθηση συνηθειών,habit tracking,2
+σημειώσεις,notes,2
+ημερολόγιο ευγνωμοσύνης,gratitude journal,2
+ευγνωμοσύνη,gratitude,2
+ημερολόγιο διάθεσης,mood diary,2
+διάθεση,mood,2
+ψυχική υγεία,mental health,2
+ημερολόγιο ai,AI journal,4
+τεχνητή νοημοσύνη,artificial intelligence,2
+προπονητής ζωής,life coach,3
+επιχειρηματίας,entrepreneur,3
+πρόγραμμα διαβάσματος,study schedule,3
+στόχοι γυμναστικής,fitness goals,3
+todoist,BRAND:Todoist,1
+notion,BRAND:Notion,1
+ticktick,BRAND:TickTick,1
+day one,BRAND:Day One journal,1
+microsoft to do,BRAND:Microsoft To Do,1
+any.do,BRAND:Any.do,1
+daylio,BRAND:Daylio,1
+habitica,BRAND:Habitica,1
+google calendar,BRAND:Google Calendar,1
+planner,planner,4
+journal,journal,4
+diary,diary,4
+to do list,to-do list,3
+todo,to-do,3
+goal tracker,goal tracker,4
+habit tracker,habit tracker,2
+daily planner,daily planner,4
+weekly planner,weekly planner,5
+productivity,productivity,3
+goals,goals,4
+ai journal,AI journal,4
+focus,focus,3

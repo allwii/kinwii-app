@@ -1,0 +1,72 @@
+{
+ "locale": "no",
+ "proposal": {
+  "name": "Kinwii: Målplanlegger & dagbok",
+  "subtitle": "Ukeplan, refleksjon og vekst",
+  "keywords": "diary,weekly,planner,journal,mål,planlegger,produktivitet,mindset,selvutvikling,disiplin,rutiner"
+ },
+ "name_en": "Kinwii: Goal planner & diary",
+ "subtitle_en": "Weekly plan, reflection and growth",
+ "judgments": {
+  "planner": {
+   "intent": "mixed",
+   "note": "planners, to-do, route and workout planners"
+  },
+  "dagbok": {
+   "intent": "good",
+   "note": "diary and private journal apps"
+  },
+  "journal": {
+   "intent": "good",
+   "note": "journaling and diary apps"
+  },
+  "planlegger": {
+   "intent": "mixed",
+   "note": "calendars, family organisers, ADHD planners"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "diary and private journal apps"
+  },
+  "ukeplan": {
+   "intent": "good",
+   "note": "weekly planner apps, some calendars"
+  },
+  "daily planner": {
+   "intent": "mixed",
+   "note": "daily planners, to-do lists and habit trackers"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "weekly planner apps, some calendars"
+  }
+ },
+ "top4_targets": [
+  "ukeplan",
+  "diary",
+  "weekly planner",
+  "journal"
+ ],
+ "top10_targets": [
+  "dagbok"
+ ],
+ "wrong_intent": [],
+ "value_now": 41.8,
+ "value_proposal": 103.4,
+ "dropped": [
+  {
+   "word": "vaner",
+   "why": "habit word"
+  },
+  {
+   "word": "kalender",
+   "why": "calendar intent, rel 2"
+  },
+  {
+   "word": "oppgaver",
+   "why": "to-do intent, no target"
+  }
+ ],
+ "rationale": "Subtitle 'Ukefokus' becomes 'Ukeplan' (34-rating app at #1, rel 5). Keywords add English 'diary' (80-rating app at #1) and 'weekly,planner' (4-rating app at #3); dagbok and journal stay covered.",
+ "relevance_changes": {}
+}

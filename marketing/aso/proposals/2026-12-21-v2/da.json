@@ -1,0 +1,63 @@
+{
+ "locale": "da",
+ "proposal": {
+  "name": "Kinwii: Målplanlægger & dagbog",
+  "subtitle": "Ugefokus, refleksion og vækst",
+  "keywords": "diary,weekly,planner,journal,mål,planlægger,produktivitet,mindset,selvudvikling,disciplin,rutiner"
+ },
+ "name_en": "Kinwii: Goal planner & diary",
+ "subtitle_en": "Weekly focus, reflection and growth",
+ "judgments": {
+  "dagbog": {
+   "intent": "good",
+   "note": "diary and private journal apps"
+  },
+  "planner": {
+   "intent": "mixed",
+   "note": "day planners, calendars, to-do and habit apps"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "diary and private journal apps"
+  },
+  "journal": {
+   "intent": "good",
+   "note": "journaling and diary apps"
+  },
+  "daily planner": {
+   "intent": "mixed",
+   "note": "daily planners, to-do lists and habit trackers"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "weekly planner apps, some calendars"
+  }
+ },
+ "top4_targets": [
+  "dagbog",
+  "diary"
+ ],
+ "top10_targets": [
+  "journal",
+  "weekly planner"
+ ],
+ "wrong_intent": [],
+ "value_now": 48.2,
+ "value_proposal": 77.6,
+ "dropped": [
+  {
+   "word": "vaner",
+   "why": "habit word"
+  },
+  {
+   "word": "kalender",
+   "why": "calendar intent, rel 2"
+  },
+  {
+   "word": "noter",
+   "why": "notes intent, rel 2"
+  }
+ ],
+ "rationale": "The Danish store shows English apps; 'dagbog' (14-rating app at #4) stays in the name. Keywords add English 'diary' (16-rating app at #2) and 'weekly,planner' (four apps under 70 ratings in the top 10).",
+ "relevance_changes": {}
+}

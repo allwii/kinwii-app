@@ -1,0 +1,96 @@
+{
+ "locale": "he",
+ "proposal": {
+  "name": "Kinwii: יומן אישי ומתכנן מטרות",
+  "subtitle": "Journal, Diary & Daily Planner",
+  "keywords": "goals,weekly,focus,מיקוד,יעדים,אישית,ניהול,זמן,ארגון,סדר,יום"
+ },
+ "name_en": "Kinwii: Personal Diary & Goal Planner",
+ "subtitle_en": "Journal, Diary & Daily Planner",
+ "judgments": {
+  "journal": {
+   "intent": "good",
+   "note": "journals and diaries, some notes/time logs"
+  },
+  "יומן אישי": {
+   "intent": "good",
+   "note": "diaries and day planners/calendars"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "lock diaries"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "weekly planners"
+  },
+  "planner": {
+   "intent": "good",
+   "note": "day planners and to-do apps"
+  },
+  "תכנון": {
+   "intent": "wrong",
+   "note": "travel, meals, budget, aquarium planners"
+  },
+  "goals": {
+   "intent": "good",
+   "note": "goal trackers; running and football outliers"
+  },
+  "daily planner": {
+   "intent": "good",
+   "note": "daily planners"
+  }
+ },
+ "top4_targets": [
+  "journal",
+  "יומן אישי",
+  "diary",
+  "weekly planner",
+  "goals",
+  "daily planner"
+ ],
+ "top10_targets": [
+  "planner"
+ ],
+ "wrong_intent": [
+  "תכנון"
+ ],
+ "value_now": 0,
+ "value_proposal": 158.4,
+ "dropped": [
+  {
+   "word": "הרגלים",
+   "why": "habits; banned"
+  },
+  {
+   "word": "משימות",
+   "why": "tasks; to-do intent"
+  },
+  {
+   "word": "מוטיבציה",
+   "why": "no searches; room"
+  },
+  {
+   "word": "תכנון",
+   "why": "searchers want travel/meal planners"
+  },
+  {
+   "word": "רפלקציה",
+   "why": "keyword field is 100 bytes; least value per byte"
+  },
+  {
+   "word": "התפתחות",
+   "why": "keyword field is 100 bytes; least value per byte"
+  },
+  {
+   "word": "reflection",
+   "why": "keyword field is 100 bytes; least value per byte"
+  },
+  {
+   "word": "שבועי",
+   "why": "keyword field is 100 bytes; least value per byte"
+  }
+ ],
+ "rationale": "יומן אישי (personal diary, one open slot) leads the Hebrew name; ויומן with prefix did not match. Israeli searches are mostly English, so the subtitle carries journal, diary and daily planner (open slots); goals and weekly have 2 and 1 open slots and sit in keywords.",
+ "relevance_changes": {}
+}

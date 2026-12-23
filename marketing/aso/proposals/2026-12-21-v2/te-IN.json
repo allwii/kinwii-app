@@ -1,0 +1,15 @@
+{
+ "locale": "te-IN",
+ "proposal": null,
+ "name_en": null,
+ "subtitle_en": null,
+ "judgments": {},
+ "top4_targets": [],
+ "top10_targets": [],
+ "wrong_intent": [],
+ "value_now": 0,
+ "value_proposal": 0,
+ "dropped": [],
+ "rationale": "No tracked phrase in this locale reaches pop 10 (all at the floor of 5) and Kinwii ranks for none, so keep the current listing. India-store English phrases are planned in hi. Its keyword field repeats English words that hi already indexes (planner, journal, goal, diary, todo, tracker, habit), which adds nothing in the shared India store; the habit/mood words would be removed if this listing is edited later.",
+ "relevance_changes": {}
+}

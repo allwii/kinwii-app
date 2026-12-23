@@ -1,0 +1,53 @@
+{
+ "locale": "ca",
+ "proposal": {
+  "name": "Kinwii: Planificador i diari",
+  "subtitle": "Objectius, reflexió setmanal",
+  "keywords": "weekly,daily,planner,metas,journal,goal,diary,prioritats,íntim,secret,fites,revisió,ai"
+ },
+ "name_en": "Kinwii: Planner and Journal",
+ "subtitle_en": "Goals, Weekly Reflection",
+ "judgments": {
+  "focus": {
+   "intent": "wrong",
+   "note": "focus timers and app blockers"
+  }
+ },
+ "top4_targets": [],
+ "top10_targets": [],
+ "wrong_intent": [
+  "focus"
+ ],
+ "value_now": 0,
+ "value_proposal": 0,
+ "dropped": [
+  {
+   "word": "Focus",
+   "why": "'focus' top 10 is focus timers (wrong intent)"
+  },
+  {
+   "word": "hàbits",
+   "why": "habit word (not a habit tracker)"
+  },
+  {
+   "word": "productivitat,mentalitat,creixement,personal,disciplina,rutines,tasques",
+   "why": "relevance 3 and pop 5; space used for English store words weekly/daily/planner"
+  },
+  {
+   "word": "agenda",
+   "why": "moved to the es-ES subtitle (same store)"
+  },
+  {
+   "word": "autoreflexió",
+   "why": "keyword field is 100 bytes; least value per byte"
+  }
+ ],
+ "rationale": "Catalan half of the Spain store has no searched phrase with an open slot of its own, so its fields carry what the store needs: 'Planificador' in the name (planificador diario/semanal with es-ES 'diario'/'semanal') and English weekly, daily, planner, journal, diary in keywords. Name/subtitle stay natural Catalan with the goal-planner + journal meaning.",
+ "relevance_changes": {
+  "focus": [
+   2,
+   "top 10 is focus timers and app blockers"
+  ]
+ },
+ "store_pair_note": "Shares the store with es-ES; coverage counted on the union of both listings; phrases present in both packs are counted under es-ES."
+}

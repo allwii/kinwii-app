@@ -1,0 +1,125 @@
+{
+ "locale": "tr",
+ "proposal": {
+  "name": "Kinwii: Journal & Hedef Takip",
+  "subtitle": "Günlük Planlayıcı ve Ajanda",
+  "keywords": "goals,weekly,planner,diary,daily,gunluk,haftalık,hedefler,kişisel,gelişim,yansıma,disiplin"
+ },
+ "name_en": "Kinwii: Journal & Goal Tracking",
+ "subtitle_en": "Daily/diary planner and agenda",
+ "judgments": {
+  "günlük": {
+   "intent": "good",
+   "note": "diaries and journals with lock, mostly established"
+  },
+  "ajanda": {
+   "intent": "good",
+   "note": "planners, calendars and diaries"
+  },
+  "günlük planlayıcı": {
+   "intent": "good",
+   "note": "daily planners and routine/habit planners"
+  },
+  "journal": {
+   "intent": "good",
+   "note": "journaling and diary apps"
+  },
+  "planner": {
+   "intent": "good",
+   "note": "to-do and daily planners"
+  },
+  "goals": {
+   "intent": "mixed",
+   "note": "goal trackers mixed with football and running apps"
+  },
+  "odak": {
+   "intent": "wrong",
+   "note": "focus timers and app blockers"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "diaries with lock, journals"
+  },
+  "daily planner": {
+   "intent": "good",
+   "note": "daily planners and to-do lists"
+  },
+  "hedef takip": {
+   "intent": "mixed",
+   "note": "habit/goal trackers plus vehicle tracking and savings"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "weekly planners and calendars"
+  },
+  "hedef": {
+   "intent": "good",
+   "note": "goal and habit trackers, some savings goals"
+  },
+  "gunluk": {
+   "intent": "good",
+   "note": "diaries and journals"
+  },
+  "odaklan": {
+   "intent": "wrong",
+   "note": "focus timers and exam study timers"
+  }
+ },
+ "top4_targets": [
+  "ajanda",
+  "journal",
+  "goals",
+  "hedef takip",
+  "weekly planner",
+  "hedef"
+ ],
+ "top10_targets": [
+  "günlük",
+  "günlük planlayıcı",
+  "diary",
+  "daily planner",
+  "gunluk"
+ ],
+ "wrong_intent": [
+  "odak",
+  "odaklan"
+ ],
+ "value_now": 99.8,
+ "value_proposal": 235.6,
+ "dropped": [
+  {
+   "word": "alışkanlık",
+   "why": "habit word; no target needs it"
+  },
+  {
+   "word": "verimlilik",
+   "why": "no target phrase"
+  },
+  {
+   "word": "motivasyon",
+   "why": "no target phrase"
+  },
+  {
+   "word": "yapılacaklar",
+   "why": "to-do; no target"
+  },
+  {
+   "word": "not",
+   "why": "notes intent, relevance 2"
+  },
+  {
+   "word": "odaklan",
+   "why": "wrong intent: focus timers"
+  },
+  {
+   "word": "planı",
+   "why": "inflected; replaced by planlayıcı"
+  },
+  {
+   "word": "düşünce",
+   "why": "keyword field is 100 bytes; least value per byte"
+  }
+ ],
+ "rationale": "Journal (weak top 4, pop 49) and hedef takip go in the name; the subtitle 'Günlük Planlayıcı ve Ajanda' covers günlük, günlük planlayıcı and ajanda (weak4=1). English goals/weekly planner/diary/daily planner sit in keywords. Odak/odaklan dropped: focus-timer searchers.",
+ "relevance_changes": {}
+}

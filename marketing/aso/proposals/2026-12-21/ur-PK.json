@@ -1,0 +1,52 @@
+{
+ "locale": "ur-PK",
+ "proposal": {
+  "name": "Kinwii: اہداف پلانر اور ڈائری",
+  "subtitle": "ہفتہ وار توجہ، غور و فکر، ترقی",
+  "keywords": "journal,diary,planner,lock,goals,daily,to,do,list,study,productivity,weekly,روزنامچہ,منصوبہ,نظم"
+ },
+ "name_en": "Kinwii: Goals planner and diary",
+ "subtitle_en": "Weekly focus, reflection, growth",
+ "protected": [],
+ "top3_targets": [
+  "journal",
+  "diary",
+  "planner",
+  "goals",
+  "daily planner",
+  "diary with lock"
+ ],
+ "top10_targets": [],
+ "dropped": [
+  {
+   "word": "بہتری",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "خود",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "عادات",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "فہرست",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "مقصد",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "نوٹ",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "کام",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  }
+ ],
+ "rationale": "Only English terms have volume in Pakistan and all are low difficulty (diff 9-23), so the keyword field is almost all English (journal, diary, planner, lock, goals, daily, to do list, study, productivity). Name/subtitle kept in natural Urdu. Option for review: an English name like 'Kinwii: Goal Planner & Journal' would put these in the highest-weight field.",
+ "relevance_changes": {}
+}

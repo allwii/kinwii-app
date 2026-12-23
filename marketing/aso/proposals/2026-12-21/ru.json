@@ -1,0 +1,40 @@
+{
+ "locale": "ru",
+ "proposal": {
+  "name": "Kinwii: Планер целей и дневник",
+  "subtitle": "Фокус недели, рефлексия, рост",
+  "keywords": "цели,личный,паролем,цель,goal,tracker,journal,diary,планировщик,дня,дисциплина,саморазвитие,задачи"
+ },
+ "name_en": "Kinwii: Goal planner and journal",
+ "subtitle_en": "Weekly focus, reflection, growth",
+ "protected": [],
+ "top3_targets": [
+  "goal tracker",
+  "цель",
+  "дневник с паролем",
+  "journal"
+ ],
+ "top10_targets": [
+  "личный дневник",
+  "цели",
+  "фокус",
+  "diary",
+  "планировщик дня"
+ ],
+ "dropped": [
+  {
+   "word": "ежедневник",
+   "why": "pop 33, diff 48: lower value than what replaced it"
+  },
+  {
+   "word": "привычки",
+   "why": "off-intent (relevance 2: habits)"
+  },
+  {
+   "word": "трекер",
+   "why": "off-intent (relevance 2: tracker)"
+  }
+ ],
+ "rationale": "Name/subtitle kept (планер, дневник, фокус, рост are the main volume). Keywords now aim at winnable long-tail: 'личный' (личный дневник 46), 'паролем' (дневник с паролем, backed by passcode lock), exact 'цели'/'цель', 'goal tracker', 'планировщик дня'. Dropped rel-2 'привычки'/'трекер' (habit-tracker intent) and 'ежедневник' (diff 48) for space.",
+ "relevance_changes": {}
+}

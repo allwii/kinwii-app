@@ -1,0 +1,81 @@
+{
+ "locale": "ro",
+ "proposal": {
+  "name": "Kinwii: Jurnal și planificator",
+  "subtitle": "Obiective, agenda și reflecție",
+  "keywords": "journal,diary,weekly,planner,focus,motivație,sarcini,dezvoltare,personală,priorități"
+ },
+ "name_en": "Kinwii: Journal and planner",
+ "subtitle_en": "Goals, agenda and reflection",
+ "judgments": {
+  "journal": {
+   "intent": "good",
+   "note": "journaling and diary apps"
+  },
+  "jurnal": {
+   "intent": "good",
+   "note": "diaries and journals"
+  },
+  "planner": {
+   "intent": "good",
+   "note": "day planners, Microsoft Planner"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "private diaries with lock"
+  },
+  "agenda": {
+   "intent": "good",
+   "note": "paper-style planners and calendars"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "weekly planners, many under 30 ratings"
+  },
+  "planificator": {
+   "intent": "good",
+   "note": "planners, several tiny"
+  },
+  "daily planner": {
+   "intent": "good",
+   "note": "daily planners and routines"
+  }
+ },
+ "top4_targets": [
+  "journal",
+  "diary",
+  "planificator"
+ ],
+ "top10_targets": [
+  "jurnal",
+  "agenda",
+  "weekly planner"
+ ],
+ "wrong_intent": [],
+ "value_now": 44.2,
+ "value_proposal": 107.7,
+ "dropped": [
+  {
+   "word": "obiceiuri",
+   "why": "habit word, banned"
+  },
+  {
+   "word": "productivitate",
+   "why": "pop 5"
+  },
+  {
+   "word": "disciplină",
+   "why": "rel 3, no target"
+  },
+  {
+   "word": "agendă",
+   "why": "replaced by agenda in subtitle (the searched form)"
+  },
+  {
+   "word": "săptămânal",
+   "why": "keyword field is 100 bytes; least value per byte"
+  }
+ ],
+ "rationale": "journal, diary and planificator have a weak top-4 app; jurnal, agenda and weekly planner have weak apps in the top 10. Name now says journal + planner in Romanian (jurnal, planificator), subtitle keeps goals + reflection and adds agenda; English words go in keywords.",
+ "relevance_changes": {}
+}

@@ -1,0 +1,73 @@
+{
+ "locale": "hu",
+ "proposal": {
+  "name": "Kinwii: Céltervező és napló",
+  "subtitle": "Heti terv, reflexió, fejlődés",
+  "keywords": "weekly,planner,diary,daily,journal,cél,tervező,motiváció,teendők,önfejlesztés"
+ },
+ "name_en": "Kinwii: Goal planner and journal",
+ "subtitle_en": "Weekly plan, reflection, growth",
+ "judgments": {
+  "napló": {
+   "intent": "good",
+   "note": "diaries with lock and journals; one period tracker"
+  },
+  "planner": {
+   "intent": "good",
+   "note": "day planners, Microsoft Planner/To Do"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "weekly planners, several small"
+  },
+  "naplo": {
+   "intent": "good",
+   "note": "nearly identical to napló: diaries"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "private diaries with lock"
+  },
+  "journal": {
+   "intent": "good",
+   "note": "journaling apps"
+  },
+  "daily planner": {
+   "intent": "good",
+   "note": "daily planners and to-do apps"
+  }
+ },
+ "top4_targets": [
+  "napló",
+  "weekly planner",
+  "naplo",
+  "diary",
+  "daily planner"
+ ],
+ "top10_targets": [
+  "journal"
+ ],
+ "wrong_intent": [],
+ "value_now": 75,
+ "value_proposal": 142.0,
+ "dropped": [
+  {
+   "word": "szokások",
+   "why": "habit word, banned"
+  },
+  {
+   "word": "rutin",
+   "why": "habit-adjacent, rel 2"
+  },
+  {
+   "word": "produktivitás",
+   "why": "pop 5"
+  },
+  {
+   "word": "határidőnapló",
+   "why": "keyword field is 100 bytes; least value per byte"
+  }
+ ],
+ "rationale": "Current name already holds napló (top-4 target, two weak slots), which also covers naplo (same top 10). The gains are English weekly/daily planner and diary (one weak slot each) and journal (top 10), all cheap in keywords, so name and subtitle stay.",
+ "relevance_changes": {}
+}

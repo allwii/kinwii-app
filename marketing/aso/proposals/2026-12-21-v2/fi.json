@@ -1,0 +1,67 @@
+{
+ "locale": "fi",
+ "proposal": {
+  "name": "Kinwii: Tavoitteet, päiväkirja",
+  "subtitle": "Viikon fokus, pohdi ja kasva",
+  "keywords": "journal,diary,weekly,daily,planner,suunnittelija,tavoite,tuottavuus,itsensä,kehittäminen,rutiinit"
+ },
+ "name_en": "Kinwii: Goals, diary",
+ "subtitle_en": "Weekly focus, reflect and grow",
+ "judgments": {
+  "päiväkirja": {
+   "intent": "good",
+   "note": "diary and private journal apps"
+  },
+  "planner": {
+   "intent": "mixed",
+   "note": "day planners, calendars, to-do and habit apps"
+  },
+  "journal": {
+   "intent": "good",
+   "note": "journaling and diary apps"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "diary and private journal apps"
+  },
+  "daily planner": {
+   "intent": "mixed",
+   "note": "daily planners, to-do lists and habit trackers"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "weekly planner apps, some calendars"
+  }
+ },
+ "top4_targets": [
+  "päiväkirja",
+  "weekly planner",
+  "journal",
+  "diary",
+  "daily planner"
+ ],
+ "top10_targets": [],
+ "wrong_intent": [],
+ "value_now": 30.1,
+ "value_proposal": 120.4,
+ "dropped": [
+  {
+   "word": "tavat",
+   "why": "habit word"
+  },
+  {
+   "word": "muistio",
+   "why": "notes intent, rel 2"
+  },
+  {
+   "word": "tehtävät",
+   "why": "to-do intent, no target"
+  },
+  {
+   "word": "motivaatio",
+   "why": "no target, needed room"
+  }
+ ],
+ "rationale": "The Finnish store shows English apps with very weak tops. 'Päiväkirja' stays in the name; keywords add English journal (63-rating #2), diary (two apps under 100 in the top 4), weekly planner (0-rating #3) and daily planner (53/88-rating apps in the top 4).",
+ "relevance_changes": {}
+}

@@ -1,0 +1,56 @@
+{
+ "locale": "sl-SI",
+ "proposal": {
+  "name": "Kinwii: Planer in dnevnik",
+  "subtitle": "Cilji, plan tedna in razmislek",
+  "keywords": "planner,journal,diary,daily,weekly,to,do,list,coach,productivity,cilj,opravila,motivacija,rokovnik"
+ },
+ "name_en": "Kinwii: Planner and journal",
+ "subtitle_en": "Goals, plan for the week and reflection",
+ "protected": [],
+ "top3_targets": [
+  "planer",
+  "planner",
+  "dnevnik",
+  "diary",
+  "journal",
+  "daily planner"
+ ],
+ "top10_targets": [],
+ "dropped": [
+  {
+   "word": "fokus",
+   "why": "no measurable volume (pop 5)"
+  },
+  {
+   "word": "rast",
+   "why": "off-intent (relevance 2: growth)"
+  },
+  {
+   "word": "načrtovalnik",
+   "why": "no measurable volume (pop 5)"
+  },
+  {
+   "word": "navade",
+   "why": "off-intent (relevance 2: habits)"
+  },
+  {
+   "word": "produktivnost",
+   "why": "no measurable volume (pop 5)"
+  },
+  {
+   "word": "samorazvoj",
+   "why": "no measurable volume (pop 5)"
+  },
+  {
+   "word": "disciplina",
+   "why": "no measurable volume (pop 5)"
+  },
+  {
+   "word": "rutina",
+   "why": "off-intent (relevance 2: routine)"
+  }
+ ],
+ "rationale": "Same pattern as HR: planer + dnevnik in name, English planner/journal/diary/daily/weekly (all diff <= 15) in keywords; 'plan' in subtitle. 'načrtovalnik' and other native words have no measurable volume, so they were dropped.",
+ "relevance_changes": {}
+}

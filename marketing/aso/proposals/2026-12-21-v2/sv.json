@@ -1,0 +1,68 @@
+{
+ "locale": "sv",
+ "proposal": {
+  "name": "Kinwii: Målplanerare & dagbok",
+  "subtitle": "Veckoplanerare & reflektion",
+  "keywords": "weekly,planner,journal,mål,planering,produktivitet,mindset,självutveckling,disciplin,rutiner,växt"
+ },
+ "name_en": "Kinwii: Goal planner & diary",
+ "subtitle_en": "Weekly planner & reflection",
+ "judgments": {
+  "dagbok": {
+   "intent": "good",
+   "note": "diary and private journal apps"
+  },
+  "planner": {
+   "intent": "mixed",
+   "note": "day planners, calendars, to-do and habit apps"
+  },
+  "journal": {
+   "intent": "good",
+   "note": "journaling and diary apps"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "diary and private journal apps"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "weekly planner apps, some calendars"
+  },
+  "daily planner": {
+   "intent": "mixed",
+   "note": "daily planners, to-do lists and habit trackers"
+  },
+  "veckoplanerare": {
+   "intent": "good",
+   "note": "weekly planner apps, some calendars"
+  }
+ },
+ "top4_targets": [
+  "veckoplanerare",
+  "weekly planner"
+ ],
+ "top10_targets": [],
+ "wrong_intent": [],
+ "value_now": 0,
+ "value_proposal": 44.9,
+ "dropped": [
+  {
+   "word": "vanor",
+   "why": "habit word"
+  },
+  {
+   "word": "kalender",
+   "why": "calendar intent, rel 2"
+  },
+  {
+   "word": "todo",
+   "why": "to-do intent, no target"
+  },
+  {
+   "word": "veckofokus",
+   "why": "replaced by veckoplanerare"
+  }
+ ],
+ "rationale": "'Veckoplanerare' has all four top slots held by apps under 12 ratings, so it goes into the subtitle in place of 'Veckofokus'. Keywords add 'weekly,planner' (an 11-rating app at #4). Dagbok, journal and diary have no open top-4 or weak top-10 slots.",
+ "relevance_changes": {}
+}

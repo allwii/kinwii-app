@@ -1,0 +1,53 @@
+{
+ "locale": "pt-PT",
+ "proposal": {
+  "name": "Kinwii: Diário e Agenda",
+  "subtitle": "Planner semanal com foco",
+  "keywords": "diary,diario,weekly,daily,journal,journaling,rotina,produtividade,organização,tarefas,to,do,list"
+ },
+ "name_en": "Kinwii: Diary and Planner",
+ "subtitle_en": "Weekly planner with focus",
+ "protected": [],
+ "top3_targets": [
+  "diary",
+  "foco"
+ ],
+ "top10_targets": [
+  "agenda",
+  "diario",
+  "planner",
+  "weekly planner",
+  "diário",
+  "journaling",
+  "journal",
+  "daily planner"
+ ],
+ "dropped": [
+  {
+   "word": "objetivos",
+   "why": "no tracked volume in Portugal"
+  },
+  {
+   "word": "planeador",
+   "why": "no tracked volume"
+  },
+  {
+   "word": "metas",
+   "why": "no tracked volume"
+  },
+  {
+   "word": "hábitos",
+   "why": "habit-tracker term"
+  },
+  {
+   "word": "motivação",
+   "why": "no tracked volume"
+  },
+  {
+   "word": "lista",
+   "why": "kept as English \"list\" for to do list (Portuguese lista de tarefas untracked)"
+  }
+ ],
+ "rationale": "Portugal is low competition: agenda (pop 59, diff 45) moves into the name with Diário, and the subtitle uses \"Planner semanal com foco\" (foco is top-3, diff 23). Keywords add the English terms that are reachable here (diary top-3; weekly/daily planner, journal, journaling top-10) plus the unaccented \"diario\" and rel-3 rotina/produtividade/organização/tarefas/to do list.",
+ "relevance_changes": {}
+}

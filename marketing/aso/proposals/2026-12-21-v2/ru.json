@@ -1,0 +1,122 @@
+{
+ "locale": "ru",
+ "proposal": {
+  "name": "Kinwii: Ежедневник и цели",
+  "subtitle": "Личный дневник, цель недели",
+  "keywords": "goal,tracker,journal,diary,планер,на,неделю,планировщик,дня,задачи"
+ },
+ "name_en": "Kinwii: Planner and goals",
+ "subtitle_en": "Personal journal, goal of the week",
+ "judgments": {
+  "личный дневник": {
+   "intent": "good",
+   "note": "personal diaries with password"
+  },
+  "планер": {
+   "intent": "good",
+   "note": "day/week planners"
+  },
+  "цели": {
+   "intent": "good",
+   "note": "goal and habit trackers"
+  },
+  "дневник": {
+   "intent": "mixed",
+   "note": "school e-diaries dominate, then personal diaries"
+  },
+  "фокус": {
+   "intent": "wrong",
+   "note": "pomodoro timers and a camera app"
+  },
+  "goal tracker": {
+   "intent": "good",
+   "note": "goal trackers, most with 0-1 ratings"
+  },
+  "ежедневник": {
+   "intent": "good",
+   "note": "paper-style planners"
+  },
+  "цель": {
+   "intent": "good",
+   "note": "goal and habit trackers; one hockey club"
+  },
+  "дневник с паролем": {
+   "intent": "mixed",
+   "note": "diaries, then sex, dog-walk, movie and reading logs"
+  },
+  "journal": {
+   "intent": "good",
+   "note": "journals and notes apps; a vehicle log"
+  },
+  "планировщик": {
+   "intent": "good",
+   "note": "planners and to-do apps"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "personal diaries"
+  },
+  "планер на неделю": {
+   "intent": "good",
+   "note": "week planners"
+  },
+  "планировщик дня": {
+   "intent": "good",
+   "note": "day planners and time-blocking"
+  },
+  "planner": {
+   "intent": "good",
+   "note": "planners; one interior-design app"
+  }
+ },
+ "top4_targets": [
+  "goal tracker",
+  "ежедневник",
+  "цель",
+  "journal",
+  "diary"
+ ],
+ "top10_targets": [
+  "личный дневник",
+  "цели",
+  "планер на неделю",
+  "планировщик дня"
+ ],
+ "wrong_intent": [
+  "фокус"
+ ],
+ "value_now": 35.1,
+ "value_proposal": 141.6,
+ "dropped": [
+  {
+   "word": "фокус",
+   "why": "wrong intent: pomodoro timers"
+  },
+  {
+   "word": "рост",
+   "why": "rel 3, no target"
+  },
+  {
+   "word": "привычки",
+   "why": "habit word, banned"
+  },
+  {
+   "word": "трекер",
+   "why": "rel 2 alone; tracker kept only for goal tracker"
+  },
+  {
+   "word": "планер",
+   "why": "moved from name to keywords; name now holds ежедневник (weak top-4 slot)"
+  },
+  {
+   "word": "саморазвитие",
+   "why": "keyword field is 100 bytes; least value per byte"
+  },
+  {
+   "word": "рефлексия",
+   "why": "keyword field is 100 bytes; least value per byte"
+  }
+ ],
+ "rationale": "Russian planner/journal heads are owned by big apps; open slots are goal tracker (3 weak), цель (2), ежедневник, journal, diary (1). Name holds ежедневник + цели; subtitle adds личный дневник and цель; keywords add goal tracker, English words and the week/day planner phrases. фокус is dropped (pomodoro intent).",
+ "relevance_changes": {}
+}

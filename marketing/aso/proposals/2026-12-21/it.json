@@ -1,0 +1,51 @@
+{
+ "locale": "it",
+ "proposal": {
+  "name": "Kinwii: Obiettivi e Diario",
+  "subtitle": "Planner settimanale e focus",
+  "keywords": "segreto,giornaliero,weekly,daily,diary,agenda,journaling,journal,imprenditore,crescita,personale"
+ },
+ "name_en": "Kinwii: Goals and Diary",
+ "subtitle_en": "Weekly planner and focus",
+ "protected": [],
+ "top3_targets": [],
+ "top10_targets": [
+  "diario segreto",
+  "weekly planner",
+  "obiettivi",
+  "diary",
+  "planner giornaliero"
+ ],
+ "dropped": [
+  {
+   "word": "abitudini",
+   "why": "habit-tracker term"
+  },
+  {
+   "word": "produttività",
+   "why": "rel 3; accent form has no volume, unaccented diff 53"
+  },
+  {
+   "word": "motivazione,traguardi,mindset",
+   "why": "no tracked volume"
+  },
+  {
+   "word": "routine",
+   "why": "rel 3; space"
+  },
+  {
+   "word": "organizzazione",
+   "why": "rel 3; space"
+  },
+  {
+   "word": "riflessione",
+   "why": "no tracked volume"
+  },
+  {
+   "word": "lista,cose,da,fare",
+   "why": "rel 3 score 11.2 for 19 chars; space"
+  }
+ ],
+ "rationale": "Name keeps Obiettivi + Diario; the subtitle now says \"Planner settimanale\" (rel 5) and keeps focus. Keywords add segreto and giornaliero for the top-10 diario segreto and planner giornaliero, English weekly/daily planner and diary, and the low-difficulty rel-3 imprenditore and crescita personale (diff 15).",
+ "relevance_changes": {}
+}

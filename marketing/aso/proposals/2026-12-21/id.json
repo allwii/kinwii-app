@@ -1,0 +1,65 @@
+{
+ "locale": "id",
+ "proposal": {
+  "name": "Kinwii: Planner Target, Jurnal",
+  "subtitle": "Rencana Mingguan & Buku Harian",
+  "keywords": "journal,journaling,weekly,diary,daily,goal,catatan,produktif,daftar,tugas,jadwal,agenda,refleksi"
+ },
+ "name_en": "Kinwii: Target planner, journal",
+ "subtitle_en": "Weekly plans & diary",
+ "protected": [],
+ "top3_targets": [
+  "rencana",
+  "weekly planner",
+  "buku harian"
+ ],
+ "top10_targets": [
+  "journal",
+  "diary",
+  "catatan harian",
+  "planner",
+  "daily planner",
+  "journaling",
+  "jurnal"
+ ],
+ "dropped": [
+  {
+   "word": "diri",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "disiplin",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "fokus",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "habit",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "kebiasaan",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "motivasi",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "produktivitas",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "resolusi",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "tujuan",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  }
+ ],
+ "rationale": "Name kept; subtitle switched to Rencana (pop 31, diff 7) + Mingguan + Buku Harian, covering 3 top-3 phrases (rencana, weekly planner via weekly+planner, buku harian) and catatan/jadwal harian via keywords. Keywords prioritise English journal/diary/journaling/daily with volume; dropped kebiasaan/habit/resolusi/motivasi with no measured volume.",
+ "relevance_changes": {}
+}

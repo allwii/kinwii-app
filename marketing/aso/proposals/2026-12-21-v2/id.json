@@ -1,0 +1,96 @@
+{
+ "locale": "id",
+ "proposal": {
+  "name": "Kinwii: Daily Planner, Journal",
+  "subtitle": "Target, Refleksi & Buku Harian",
+  "keywords": "diary,weekly,journaling,jurnal,tujuan,mingguan,fokus,agenda,resolusi,diri,pribadi,evaluasi,AI"
+ },
+ "name_en": "Kinwii: Daily Planner, Journal",
+ "subtitle_en": "Goals, reflection & diary",
+ "judgments": {
+  "journal": {
+   "intent": "good",
+   "note": "journals and diaries"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "diaries with lock, cute diaries"
+  },
+  "goal": {
+   "intent": "wrong",
+   "note": "football scores and games"
+  },
+  "planner": {
+   "intent": "good",
+   "note": "planners and to-do apps, one budget planner"
+  },
+  "catatan harian": {
+   "intent": "mixed",
+   "note": "mostly note-taking apps, some diaries"
+  },
+  "rencana": {
+   "intent": "wrong",
+   "note": "travel, savings, workout planners and a puzzle"
+  },
+  "daily planner": {
+   "intent": "good",
+   "note": "daily planners and to-do apps"
+  },
+  "journaling": {
+   "intent": "good",
+   "note": "journals and diaries"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "weekly planners and to-do apps"
+  },
+  "buku harian": {
+   "intent": "good",
+   "note": "diaries with lock"
+  },
+  "jurnal": {
+   "intent": "good",
+   "note": "journals and diaries, one accounting app"
+  }
+ },
+ "top4_targets": [
+  "daily planner"
+ ],
+ "top10_targets": [
+  "journal",
+  "diary",
+  "journaling",
+  "weekly planner",
+  "buku harian"
+ ],
+ "wrong_intent": [
+  "goal",
+  "rencana"
+ ],
+ "value_now": 13.2,
+ "value_proposal": 74.5,
+ "dropped": [
+  {
+   "word": "kebiasaan/habit",
+   "why": "habit words; brief bans them"
+  },
+  {
+   "word": "produktivitas",
+   "why": "no target phrase"
+  },
+  {
+   "word": "motivasi/disiplin",
+   "why": "hustle tone, no target"
+  },
+  {
+   "word": "jadwal",
+   "why": "schedule/calendar intent"
+  },
+  {
+   "word": "harian (alone)",
+   "why": "now in subtitle via Buku Harian"
+  }
+ ],
+ "rationale": "daily planner is the only phrase with an open top-4 slot (weak4=1), so it leads the name with journal (pop 49, weak top 10). The subtitle keeps goals + reflection in Indonesian and adds buku harian; diary, weekly and journaling go in keywords for top-10 chances. goal and rencana bring football, travel and workout searchers.",
+ "relevance_changes": {}
+}

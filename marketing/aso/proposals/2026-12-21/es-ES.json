@@ -1,0 +1,35 @@
+{
+ "locale": "es-ES",
+ "proposal": {
+  "name": "Kinwii: Diario y Objetivos",
+  "subtitle": "Planificador y agenda semanal",
+  "keywords": "personal,desarrollo,crecimiento,disciplina,metas,foco,journaling,lista,tareas,rutina,organizador"
+ },
+ "name_en": "Kinwii: Diary and Goals",
+ "subtitle_en": "Planner and weekly agenda",
+ "protected": [],
+ "top3_targets": [],
+ "top10_targets": [
+  "objetivos"
+ ],
+ "dropped": [
+  {
+   "word": "hábitos",
+   "why": "habit-tracker term"
+  },
+  {
+   "word": "productividad",
+   "why": "moved to the Catalan listing (same store)"
+  },
+  {
+   "word": "journal",
+   "why": "moved to the Catalan listing"
+  },
+  {
+   "word": "enfoque/crecimiento in subtitle",
+   "why": "replaced by planificador + agenda semanal (rel 5 phrases)"
+  }
+ ],
+ "rationale": "Planned together with the Catalan listing (one Spain store, no repeated words). Spanish listing carries the Spanish phrases: diario (personal), objetivos (top-10), planificador diario/semanal, agenda semanal, and the low-difficulty rel-3 phrases desarrollo/crecimiento personal and disciplina (diff 13-15). English terms and productividad go in the Catalan listing.",
+ "relevance_changes": {}
+}

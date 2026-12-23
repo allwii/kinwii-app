@@ -1,0 +1,51 @@
+{
+ "locale": "uk",
+ "proposal": {
+  "name": "Kinwii: Планер цілей, щоденник",
+  "subtitle": "Планувальник тижня і рефлексія",
+  "keywords": "цілі,дневник,ежедневник,journal,weekly,goals,diary,daily,planner,дисципліна,завдання,саморозвиток"
+ },
+ "name_en": "Kinwii: Goal planner, journal",
+ "subtitle_en": "Weekly planner and reflection",
+ "protected": [],
+ "top3_targets": [
+  "journal",
+  "планувальник",
+  "цілі",
+  "weekly planner",
+  "goals"
+ ],
+ "top10_targets": [
+  "планер",
+  "щоденник",
+  "дневник",
+  "planner",
+  "ежедневник",
+  "diary",
+  "daily planner"
+ ],
+ "dropped": [
+  {
+   "word": "фокус",
+   "why": "no measurable volume (pop 5)"
+  },
+  {
+   "word": "ріст",
+   "why": "no measurable volume (pop 5)"
+  },
+  {
+   "word": "звички",
+   "why": "off-intent (relevance 2: habits)"
+  },
+  {
+   "word": "продуктивність",
+   "why": "pop 29, diff 46: lower value than what replaced it"
+  },
+  {
+   "word": "todo",
+   "why": "pop 32, diff 43: lower value than what replaced it"
+  }
+ ],
+ "rationale": "Name keeps планер + щоденник (largest native terms). Subtitle swaps in 'планувальник' (pop 38, diff 21, top-3). Keywords add the exact 'цілі' (name has only 'цілей'), Russian-language дневник/ежедневник that Ukrainians type, and English journal/goals/planner/diary/weekly/daily. Dropped rel-2 'звички' and hard rel-3 todo/продуктивність.",
+ "relevance_changes": {}
+}

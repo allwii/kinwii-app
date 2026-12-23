@@ -1,0 +1,50 @@
+{
+ "locale": "hu",
+ "proposal": {
+  "name": "Kinwii: Céltervező és napló",
+  "subtitle": "Heti terv, reflexió, fejlődés",
+  "keywords": "naplo,planner,weekly,daily,diary,journal,coach,to,do,list,productivity,cél,célok,tervező,teendők"
+ },
+ "name_en": "Kinwii: Goal planner and journal",
+ "subtitle_en": "Weekly plan, reflection, growth",
+ "protected": [],
+ "top3_targets": [
+  "napló",
+  "weekly planner",
+  "naplo",
+  "diary"
+ ],
+ "top10_targets": [
+  "planner",
+  "journal",
+  "daily planner"
+ ],
+ "dropped": [
+  {
+   "word": "szokások",
+   "why": "off-intent (relevance 2: habits)"
+  },
+  {
+   "word": "produktivitás",
+   "why": "no measurable volume (pop 5)"
+  },
+  {
+   "word": "motiváció",
+   "why": "no measurable volume (pop 5)"
+  },
+  {
+   "word": "határidőnapló",
+   "why": "no measurable volume (pop 5)"
+  },
+  {
+   "word": "önfejlesztés",
+   "why": "no measurable volume (pop 5)"
+  },
+  {
+   "word": "rutin",
+   "why": "off-intent (relevance 2: routine)"
+  }
+ ],
+ "rationale": "Name and subtitle stay (napló is the top native term). Keywords add 'naplo' (no accent, pop 34, top-3) and English planner/weekly/daily/diary/journal, which carry most of the HU volume at low difficulty; rel-2 'rutin', 'szokások' and pop-5 words dropped.",
+ "relevance_changes": {}
+}

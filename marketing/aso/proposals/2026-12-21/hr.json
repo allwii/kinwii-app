@@ -1,0 +1,57 @@
+{
+ "locale": "hr",
+ "proposal": {
+  "name": "Kinwii: Planer i dnevnik",
+  "subtitle": "Ciljevi, tjedni plan i osvrt",
+  "keywords": "planner,journal,diary,weekly,daily,to,do,list,coach,productivity,cilj,zadaci,motivacija,rokovnik"
+ },
+ "name_en": "Kinwii: Planner and journal",
+ "subtitle_en": "Goals, weekly plan and review",
+ "protected": [],
+ "top3_targets": [
+  "planner",
+  "planer",
+  "dnevnik",
+  "journal",
+  "diary",
+  "weekly planner",
+  "daily planner"
+ ],
+ "top10_targets": [],
+ "dropped": [
+  {
+   "word": "fokus",
+   "why": "no measurable volume (pop 5)"
+  },
+  {
+   "word": "rast",
+   "why": "off-intent (relevance 2: growth)"
+  },
+  {
+   "word": "navike",
+   "why": "off-intent (relevance 2: habits)"
+  },
+  {
+   "word": "produktivnost",
+   "why": "no measurable volume (pop 5)"
+  },
+  {
+   "word": "bilješke",
+   "why": "off-intent (relevance 2: notes)"
+  },
+  {
+   "word": "samorazvoj",
+   "why": "no measurable volume (pop 5)"
+  },
+  {
+   "word": "disciplina",
+   "why": "no measurable volume (pop 5)"
+  },
+  {
+   "word": "rutina",
+   "why": "off-intent (relevance 2: routine)"
+  }
+ ],
+ "rationale": "All rel-4 phrases with volume are top-3 reachable (diff <= 21): planer + dnevnik go in the name, 'plan' in the subtitle, English planner/journal/diary/weekly/daily in keywords. Dropped pop-5 words (bilješke is rel 2, navike rel 2, produktivnost/disciplina/rutina have no volume).",
+ "relevance_changes": {}
+}

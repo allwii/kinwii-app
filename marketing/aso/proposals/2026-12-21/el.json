@@ -1,0 +1,45 @@
+{
+ "locale": "el",
+ "proposal": {
+  "name": "Kinwii: Στόχοι και ημερολόγιο",
+  "subtitle": "Ατζέντα, εστίαση, αναστοχασμός",
+  "keywords": "planner,journal,diary,weekly,daily,goals,focus,ατζεντα,ημερολογιο,todo,to,do,list,productivity"
+ },
+ "name_en": "Kinwii: Goals and journal",
+ "subtitle_en": "Agenda, focus, reflection",
+ "protected": [],
+ "top3_targets": [
+  "planner",
+  "journal",
+  "weekly planner",
+  "ατζεντα",
+  "diary",
+  "goals",
+  "daily planner"
+ ],
+ "top10_targets": [],
+ "dropped": [
+  {
+   "word": "εξέλιξη",
+   "why": "no measurable volume (pop 5)"
+  },
+  {
+   "word": "στόχος",
+   "why": "no measurable volume (pop 5)"
+  },
+  {
+   "word": "συνήθειες",
+   "why": "off-intent (relevance 2: habits)"
+  },
+  {
+   "word": "πλάνο",
+   "why": "no measurable volume (pop 5)"
+  },
+  {
+   "word": "οργάνωση",
+   "why": "no measurable volume (pop 5)"
+  }
+ ],
+ "rationale": "Greek users search mostly in English here: planner, journal, diary, goals, weekly/daily planner all diff <= 21. Subtitle now leads with 'Ατζέντα' and keywords add the unaccented 'ατζεντα' (pop 29, diff 7) and 'ημερολογιο' (pop 61, rel 3). Dropped zero-volume 'πλάνο', 'οργάνωση', 'στόχος' and rel-2 'συνήθειες'.",
+ "relevance_changes": {}
+}

@@ -1,0 +1,67 @@
+{
+ "locale": "sv",
+ "proposal": {
+  "name": "Kinwii: Veckoplanerare, dagbok",
+  "subtitle": "Mål, fokus & kvällsreflektion",
+  "keywords": "planner,weekly,daily,diary,journal,todo,to,do,list,coach,ai,att,göra,lista,motivation,planering"
+ },
+ "name_en": "Kinwii: Weekly planner, diary",
+ "subtitle_en": "Goals, focus & evening reflection",
+ "protected": [],
+ "top3_targets": [
+  "veckoplanerare"
+ ],
+ "top10_targets": [
+  "weekly planner",
+  "diary",
+  "daily planner"
+ ],
+ "dropped": [
+  {
+   "word": "målplanerare",
+   "why": "pop 5"
+  },
+  {
+   "word": "vanor",
+   "why": "habits, R2"
+  },
+  {
+   "word": "produktivitet",
+   "why": "R3 d35; space went to 'to do list'"
+  },
+  {
+   "word": "mindset",
+   "why": "no volume"
+  },
+  {
+   "word": "självutveckling",
+   "why": "no volume"
+  },
+  {
+   "word": "disciplin",
+   "why": "no volume"
+  },
+  {
+   "word": "rutiner",
+   "why": "no volume"
+  },
+  {
+   "word": "kalender",
+   "why": "R2"
+  },
+  {
+   "word": "reflektion",
+   "why": "only inside 'kvällsreflektion' now; pop 5"
+  },
+  {
+   "word": "veckofokus",
+   "why": "no tracked volume; space reused"
+  },
+  {
+   "word": "växt",
+   "why": "no tracked volume; space reused"
+  }
+ ],
+ "rationale": "'veckoplanerare' (pop 26, d7) is the one native top-3 phrase, so it goes in the name with 'dagbok'; goals move to the subtitle with fokus and evening reflection. English planner/weekly/daily/diary/journal fill the keywords for the top-10 English phrases, plus to-do (todo, to do list, att göra lista), coach and motivation.",
+ "relevance_changes": {}
+}

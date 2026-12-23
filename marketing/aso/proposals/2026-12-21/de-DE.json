@@ -1,0 +1,62 @@
+{
+ "locale": "de-DE",
+ "proposal": {
+  "name": "Kinwii: Ziele & Tagebuch",
+  "subtitle": "Wochenplaner mit KI-Reflexion",
+  "keywords": "ziel,erreichen,setzen,passwort,tracker,goal,diary,disziplin,journal,planner,weekly,daily,tagesplaner"
+ },
+ "name_en": "Kinwii: Goals & Diary",
+ "subtitle_en": "Weekly planner with AI reflection",
+ "protected": [],
+ "top3_targets": [
+  "ki tagebuch"
+ ],
+ "top10_targets": [
+  "diary",
+  "ziele erreichen",
+  "tagebuch mit passwort",
+  "ziele setzen",
+  "goal tracker",
+  "ziel tracker"
+ ],
+ "dropped": [
+  {
+   "word": "zielplaner",
+   "why": "compound matches no tracked phrase; replaced by \"Ziele\" in name (ziele, ziele erreichen, ziele setzen)"
+  },
+  {
+   "word": "gewohnheiten",
+   "why": "habit-tracker term, Kinwii is not a habit tracker"
+  },
+  {
+   "word": "produktivität",
+   "why": "rel 3, diff 59, low score"
+  },
+  {
+   "word": "routine",
+   "why": "rel 3, diff 51; space"
+  },
+  {
+   "word": "motivation",
+   "why": "rel 3, diff 54; space"
+  },
+  {
+   "word": "fokus",
+   "why": "diff 55; space"
+  },
+  {
+   "word": "selbstoptimierung",
+   "why": "no tracked volume"
+  },
+  {
+   "word": "mindset",
+   "why": "rel 3 score 9.7; space"
+  },
+  {
+   "word": "wochenfokus/selbstreflexion",
+   "why": "compounds match no tracked phrase"
+  }
+ ],
+ "rationale": "Name moves to \"Ziele & Tagebuch\" so the plain word \"ziele\" combines with keywords for ziele erreichen / ziele setzen / ziel(e) tracker, all top-10 reachable. \"KI-Reflexion\" in the subtitle plus \"Tagebuch\" gives ki tagebuch (diff 23, the only top-3 phrase), and \"mit\"+\"passwort\" completes tagebuch mit passwort. Keyword space then goes to English diary/goal tracker and the high-volume journal/planner/tagesplaner terms; hyphenated \"KI-Reflexion\" relies on Apple splitting on the hyphen (add \"ki\" to keywords if you prefer not to rely on that, at the cost of \"daily\").",
+ "relevance_changes": {}
+}

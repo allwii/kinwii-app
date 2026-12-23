@@ -1,0 +1,156 @@
+{
+ "locale": "ko",
+ "proposal": {
+  "name": "Kinwii: 목표 달성 플래너 & 일기",
+  "subtitle": "주간·데일리 계획표, AI 다이어리",
+  "keywords": "diary,journal,goal,tracker,weekly,planner,일기장,계획,저널링,우선순위,감사,집중"
+ },
+ "name_en": "Kinwii: Goal-achievement planner & diary",
+ "subtitle_en": "Weekly/daily planner sheet, AI diary",
+ "judgments": {
+  "일기": {
+   "intent": "good",
+   "note": "diary and journaling apps, mostly established"
+  },
+  "플래너": {
+   "intent": "good",
+   "note": "planners, to-do and study planners"
+  },
+  "계획표": {
+   "intent": "good",
+   "note": "daily timetable planners and routine planners"
+  },
+  "다이어리": {
+   "intent": "good",
+   "note": "diaries and decorated planners, calendars"
+  },
+  "일기장": {
+   "intent": "good",
+   "note": "diary apps"
+  },
+  "계획": {
+   "intent": "good",
+   "note": "planners, to-do and timetable apps"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "diary apps"
+  },
+  "journal": {
+   "intent": "good",
+   "note": "journals and diaries, one tarot app"
+  },
+  "목표": {
+   "intent": "good",
+   "note": "goal, routine and challenge apps"
+  },
+  "goal tracker": {
+   "intent": "good",
+   "note": "goal and habit trackers"
+  },
+  "목표 달성": {
+   "intent": "good",
+   "note": "goal-achievement and challenge apps"
+  },
+  "주간 플래너": {
+   "intent": "good",
+   "note": "weekly planners and calendars"
+  },
+  "ai 일기": {
+   "intent": "good",
+   "note": "AI diaries and emotion journals"
+  },
+  "저널링": {
+   "intent": "good",
+   "note": "journals, diaries, CBT journals"
+  },
+  "데일리 플래너": {
+   "intent": "good",
+   "note": "daily planners and timetables"
+  },
+  "우선순위": {
+   "intent": "mixed",
+   "note": "Eisenhower task apps and vocabulary apps"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "weekly planners"
+  },
+  "planner": {
+   "intent": "good",
+   "note": "planners, to-do and calendar apps"
+  }
+ },
+ "top4_targets": [
+  "플래너",
+  "계획표",
+  "diary",
+  "journal",
+  "목표",
+  "goal tracker",
+  "목표 달성",
+  "주간 플래너",
+  "ai 일기",
+  "데일리 플래너",
+  "weekly planner"
+ ],
+ "top10_targets": [
+  "일기",
+  "다이어리",
+  "일기장",
+  "계획",
+  "저널링",
+  "planner"
+ ],
+ "wrong_intent": [],
+ "value_now": 129.4,
+ "value_proposal": 414.4,
+ "dropped": [
+  {
+   "word": "습관/루틴",
+   "why": "habit words; brief bans them"
+  },
+  {
+   "word": "할일/투두",
+   "why": "to-do intent, no target"
+  },
+  {
+   "word": "생산성",
+   "why": "no target phrase"
+  },
+  {
+   "word": "기록",
+   "why": "no target phrase"
+  },
+  {
+   "word": "갓생",
+   "why": "hustle tone, no target"
+  },
+  {
+   "word": "자기계발",
+   "why": "keyword field is 100 bytes; least value per byte"
+  },
+  {
+   "word": "돌아보기",
+   "why": "keyword field is 100 bytes; least value per byte"
+  },
+  {
+   "word": "저널",
+   "why": "keyword field is 100 bytes; least value per byte"
+  },
+  {
+   "word": "회고",
+   "why": "keyword field is 100 bytes; least value per byte"
+  },
+  {
+   "word": "성장",
+   "why": "keyword field is 100 bytes; least value per byte"
+  },
+  {
+   "word": "잠금",
+   "why": "keyword field is 100 bytes; least value per byte"
+  }
+ ],
+ "rationale": "플래너 and 계획표 (pop 65/63, weak4=1) take the name and subtitle, with 목표 달성 and 일기 in the name and 주간/데일리 so 주간·데일리 플래너 (weak4=2) are covered. English diary/journal/goal tracker/weekly planner have weak top 4s and go in keywords. 우선순위 is Eisenhower task apps, so not targeted.",
+ "relevance_changes": {}
+}

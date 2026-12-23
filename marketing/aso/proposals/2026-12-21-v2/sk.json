@@ -1,0 +1,86 @@
+{
+ "locale": "sk",
+ "proposal": {
+  "name": "Kinwii: Plánovač a denník",
+  "subtitle": "Ciele týždňa, večerná reflexia",
+  "keywords": "planner,diary,weekly,daily,journal,planovac,dennik,cieľ,plán,motivácia,úlohy,diár,sebarozvoj"
+ },
+ "name_en": "Kinwii: Planner and journal",
+ "subtitle_en": "The week's goals, evening reflection",
+ "judgments": {
+  "planner": {
+   "intent": "good",
+   "note": "day planners; weak slot is Microsoft Planner"
+  },
+  "dennik": {
+   "intent": "good",
+   "note": "diaries with lock; one news app"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "private diaries with lock"
+  },
+  "journal": {
+   "intent": "good",
+   "note": "journaling and gratitude apps"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "weekly planners, several tiny"
+  },
+  "daily planner": {
+   "intent": "good",
+   "note": "daily planners and to-do apps"
+  },
+  "planovac": {
+   "intent": "good",
+   "note": "day planners; one shift rota"
+  }
+ },
+ "top4_targets": [
+  "planner",
+  "dennik",
+  "diary",
+  "weekly planner",
+  "daily planner",
+  "planovac"
+ ],
+ "top10_targets": [
+  "journal"
+ ],
+ "wrong_intent": [],
+ "value_now": 0,
+ "value_proposal": 186.2,
+ "dropped": [
+  {
+   "word": "fokus",
+   "why": "pop 5"
+  },
+  {
+   "word": "rast",
+   "why": "no target"
+  },
+  {
+   "word": "návyky",
+   "why": "habit word, banned"
+  },
+  {
+   "word": "produktivita",
+   "why": "rel 3"
+  },
+  {
+   "word": "zápisník",
+   "why": "no tracked volume"
+  },
+  {
+   "word": "disciplína",
+   "why": "rel 3, no target"
+  },
+  {
+   "word": "todo",
+   "why": "rel 3, to-do intent"
+  }
+ ],
+ "rationale": "Every Slovak target is open (weak4 1-3), but they are the unaccented dennik/planovac and English words. Name says planner + journal in Slovak; keywords add the unaccented spellings (their accented forms have no measurable volume, so these are the real searches) and the English words. Subtitle keeps goals + reflection.",
+ "relevance_changes": {}
+}

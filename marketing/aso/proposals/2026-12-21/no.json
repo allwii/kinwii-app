@@ -1,0 +1,71 @@
+{
+ "locale": "no",
+ "proposal": {
+  "name": "Kinwii: Ukeplan, mål og dagbok",
+  "subtitle": "Planlegger & kveldsrefleksjon",
+  "keywords": "planner,weekly,daily,diary,journal,huskeliste,coach,ai,to,do,list,productivity,målsetting,refleksjon"
+ },
+ "name_en": "Kinwii: Weekly plan, goals and diary",
+ "subtitle_en": "Planner & evening reflection",
+ "protected": [],
+ "top3_targets": [
+  "dagbok",
+  "ukeplan",
+  "diary",
+  "weekly planner",
+  "daily planner"
+ ],
+ "top10_targets": [
+  "planner",
+  "journal",
+  "planlegger"
+ ],
+ "dropped": [
+  {
+   "word": "målplanlegger",
+   "why": "pop 5"
+  },
+  {
+   "word": "vaner",
+   "why": "habits, R2"
+  },
+  {
+   "word": "produktivitet",
+   "why": "no volume; English 'productivity' kept"
+  },
+  {
+   "word": "mindset",
+   "why": "no volume"
+  },
+  {
+   "word": "selvutvikling",
+   "why": "no volume"
+  },
+  {
+   "word": "disiplin",
+   "why": "no volume"
+  },
+  {
+   "word": "rutiner",
+   "why": "no volume"
+  },
+  {
+   "word": "kalender",
+   "why": "R2"
+  },
+  {
+   "word": "oppgaver",
+   "why": "no volume"
+  },
+  {
+   "word": "ukefokus",
+   "why": "no tracked volume; space reused"
+  },
+  {
+   "word": "vekst",
+   "why": "no tracked volume; space reused"
+  }
+ ],
+ "rationale": "'ukeplan' (pop 31, d21) and 'dagbok' (pop 53, d21) are both top-3 phrases, so they lead the name with goals; 'planlegger' (top-10) moves to the subtitle. English planner/weekly/daily/diary/journal in keywords give top-3/top-10 shots at five English phrases with real Norwegian volume, plus huskeliste, to do list and coach.",
+ "relevance_changes": {}
+}

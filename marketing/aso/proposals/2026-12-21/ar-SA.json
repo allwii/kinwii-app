@@ -1,0 +1,60 @@
+{
+ "locale": "ar-SA",
+ "proposal": {
+  "name": "Kinwii: يومياتي - مخطط الأهداف",
+  "subtitle": "نمو شخصي، تركيز أسبوعي، مذكرات",
+  "keywords": "goals,weekly,planner,daily,journal,diary,يوميات,مفكرة,جدول,يومي,تحفيز,مهام,تنظيم,الوقت,تطوير,الذات"
+ },
+ "name_en": "Kinwii: My diary – goal planner",
+ "subtitle_en": "Personal growth, weekly focus, journal",
+ "protected": [],
+ "top3_targets": [
+  "goals",
+  "weekly planner",
+  "يومياتي",
+  "daily planner"
+ ],
+ "top10_targets": [
+  "مذكرات",
+  "يوميات",
+  "journal",
+  "تركيز",
+  "مخطط"
+ ],
+ "dropped": [
+  {
+   "word": "أسبوعي",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "إنتاجية",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "انضباط",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "عادات",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "هدف",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "واليوميات",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "وتأمّل",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "ونمو",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  }
+ ],
+ "rationale": "Current listing used prefix-attached forms (واليوميات, وتأمّل, ونمو) that don't match searches; proposal uses bare يومياتي, مخطط, نمو (pop 56, diff 15), تركيز, مذكرات. Keywords add English goals/weekly planner/daily planner (all diff <=21) and يوميات, جدول+يومي, مفكرة, تنظيم الوقت.",
+ "relevance_changes": {}
+}

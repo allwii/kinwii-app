@@ -1,0 +1,111 @@
+{
+ "locale": "cs",
+ "proposal": {
+  "name": "Kinwii: Diář cílů a deník",
+  "subtitle": "Týdenní plán a večerní reflexe",
+  "keywords": "journal,diary,weekly,planner,daily,planovac,cíle,motivace,seberozvoj,úkoly,priority,kouč"
+ },
+ "name_en": "Kinwii: Goal planner and journal",
+ "subtitle_en": "Weekly plan and evening reflection",
+ "judgments": {
+  "deník": {
+   "intent": "good",
+   "note": "diaries with lock and journals"
+  },
+  "diář": {
+   "intent": "good",
+   "note": "paper-style planners and diaries"
+  },
+  "denik": {
+   "intent": "good",
+   "note": "same top 10 as deník: diaries and journals"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "weekly planners, several with 0 ratings"
+  },
+  "journal": {
+   "intent": "good",
+   "note": "journaling apps; one substance log"
+  },
+  "planner": {
+   "intent": "good",
+   "note": "day planners, Microsoft Planner"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "private diaries with lock"
+  },
+  "planovac": {
+   "intent": "good",
+   "note": "calendar/day planners; one trip planner"
+  },
+  "daily planner": {
+   "intent": "good",
+   "note": "daily planners and to-do apps"
+  },
+  "plánovač": {
+   "intent": "good",
+   "note": "planners plus a budget and trip planner"
+  }
+ },
+ "top4_targets": [
+  "deník",
+  "diář",
+  "denik",
+  "weekly planner",
+  "journal",
+  "diary",
+  "planovac"
+ ],
+ "top10_targets": [
+  "daily planner"
+ ],
+ "wrong_intent": [],
+ "value_now": 112.0,
+ "value_proposal": 253.0,
+ "dropped": [
+  {
+   "word": "plánovač",
+   "why": "its top 10 has no app under 100 ratings; planovac (distinct top 10) is the open one"
+  },
+  {
+   "word": "fokus",
+   "why": "pop 5"
+  },
+  {
+   "word": "růst",
+   "why": "no target"
+  },
+  {
+   "word": "návyky",
+   "why": "habit word, banned"
+  },
+  {
+   "word": "rutina",
+   "why": "habit-adjacent"
+  },
+  {
+   "word": "produktivita",
+   "why": "rel 3"
+  },
+  {
+   "word": "organizér",
+   "why": "no volume"
+  },
+  {
+   "word": "kalendář",
+   "why": "rel 2"
+  },
+  {
+   "word": "poznámky",
+   "why": "rel 2, notes intent"
+  },
+  {
+   "word": "sebereflexe",
+   "why": "keyword field is 100 bytes; least value per byte"
+  }
+ ],
+ "rationale": "Czech journal/planner searches are open: deník, diář, diary each have one weak top-4 app and weekly planner, journal, planovac have two. Name holds diář + deník (and cílů for meaning); English targets and the unaccented planovac (its top 10 differs from plánovač) go in keywords. denik is not added: its top 10 is identical to deník, so the accented word in the name covers it.",
+ "relevance_changes": {}
+}

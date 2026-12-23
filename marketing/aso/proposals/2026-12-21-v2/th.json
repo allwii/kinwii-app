@@ -1,0 +1,92 @@
+{
+ "locale": "th",
+ "proposal": {
+  "name": "Kinwii: Journal & ไดอารี่",
+  "subtitle": "วางแผนเป้าหมาย ทบทวนทุกสัปดาห์",
+  "keywords": "diary,weekly,daily,planner,ส่วนตัว,บันทึก,โฟกัส,AI,ล็อก"
+ },
+ "name_en": "Kinwii: Journal & diary",
+ "subtitle_en": "Plan your goals, review every week",
+ "judgments": {
+  "planner": {
+   "intent": "good",
+   "note": "planners and calendars, mostly established"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "diaries and journals with lock"
+  },
+  "ไดอารี่": {
+   "intent": "good",
+   "note": "diaries and journals, one calorie diary"
+  },
+  "goal": {
+   "intent": "wrong",
+   "note": "football live scores"
+  },
+  "สมุดบันทึก": {
+   "intent": "wrong",
+   "note": "note-taking and notepad apps"
+  },
+  "journal": {
+   "intent": "good",
+   "note": "journals and diaries"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "weekly planners"
+  },
+  "daily planner": {
+   "intent": "good",
+   "note": "daily planners and to-do apps"
+  },
+  "ไดอารี่ส่วนตัว": {
+   "intent": "good",
+   "note": "private locked diaries"
+  },
+  "วางแผน": {
+   "intent": "wrong",
+   "note": "strategy and city-building games"
+  }
+ },
+ "top4_targets": [
+  "diary",
+  "ไดอารี่",
+  "journal",
+  "weekly planner",
+  "daily planner",
+  "ไดอารี่ส่วนตัว"
+ ],
+ "top10_targets": [],
+ "wrong_intent": [
+  "goal",
+  "สมุดบันทึก",
+  "วางแผน"
+ ],
+ "value_now": 109.5,
+ "value_proposal": 172.4,
+ "dropped": [
+  {
+   "word": "habit/นิสัย",
+   "why": "habit words; brief bans them"
+  },
+  {
+   "word": "เติบโต",
+   "why": "no target phrase"
+  },
+  {
+   "word": "พัฒนาตัวเอง",
+   "why": "keyword field is 100 bytes; least value per byte"
+  },
+  {
+   "word": "แพลนเนอร์",
+   "why": "keyword field is 100 bytes; least value per byte"
+  },
+  {
+   "word": "สะท้อนคิด",
+   "why": "keyword field is 100 bytes; least value per byte"
+  }
+ ],
+ "rationale": "Journal (pop 43, weak4=2) and ไดอารี่ (weak4=1) take the name; the subtitle keeps the goal-planning meaning in Thai. English diary/weekly/daily planner (each weak4>=1) and ส่วนตัว (for ไดอารี่ส่วนตัว, weak4=2) go in keywords. goal, วางแผน and สมุดบันทึก bring football, games and notes searchers.",
+ "relevance_changes": {}
+}

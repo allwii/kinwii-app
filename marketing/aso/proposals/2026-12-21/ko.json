@@ -1,0 +1,66 @@
+{
+ "locale": "ko",
+ "proposal": {
+  "name": "Kinwii: 목표 달성 플래너 & 일기",
+  "subtitle": "주간 계획, 우선순위, 하루 회고",
+  "keywords": "journal,goal,tracker,diary,weekly,planner,ai,저널링,데일리,일기장,계획표,다이어리,버킷리스트,갓생,성장,창업,자기계발,투두,할일,todo"
+ },
+ "name_en": "Kinwii: Goal achievement planner & diary",
+ "subtitle_en": "Weekly plan, priorities, daily reflection",
+ "protected": [],
+ "top3_targets": [
+  "journal",
+  "goal tracker",
+  "ai 일기",
+  "우선순위"
+ ],
+ "top10_targets": [
+  "diary",
+  "목표 달성",
+  "주간 플래너",
+  "목표",
+  "weekly planner",
+  "저널링",
+  "데일리 플래너"
+ ],
+ "dropped": [
+  {
+   "word": "기록",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "돌아보며",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "루틴",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "생산성",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "습관",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "저널",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "주에",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "집중하고",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "한",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  }
+ ],
+ "rationale": "Fixed particle-attached words (계획과/돌아보며 don't match searches); subtitle now has bare 주간, 계획, 우선순위, 회고. Keywords add the low-difficulty English terms (journal, goal tracker, diary) and AI so 'ai 일기' is covered, plus 버킷리스트/갓생/성장/창업 for rel-3 volume.",
+ "relevance_changes": {}
+}

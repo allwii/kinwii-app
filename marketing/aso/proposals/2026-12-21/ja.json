@@ -1,0 +1,86 @@
+{
+ "locale": "ja",
+ "proposal": {
+  "name": "Kinwii: 目標設定と振り返り日記",
+  "subtitle": "人生設計から週の優先順位まで",
+  "keywords": "weekly,planner,goal,journal,journaling,diary,ai,コーチ,ジャーナル,ジャーナリング,デイリー,プランナー,鍵付き,管理,達成,自分磨き,自己啓発,起業"
+ },
+ "name_en": "Kinwii: Goal setting & reflection diary",
+ "subtitle_en": "From life planning to weekly priorities",
+ "protected": [],
+ "top3_targets": [
+  "人生設計",
+  "goal",
+  "振り返り",
+  "weekly planner",
+  "ai 日記"
+ ],
+ "top10_targets": [
+  "目標設定",
+  "優先順位",
+  "journal",
+  "デイリープランナー",
+  "鍵付き日記"
+ ],
+ "dropped": [
+  {
+   "word": "todo",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "タスク",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "メモ",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "ルーティン",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "内省",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "夢",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "手帳",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "生産性",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "目標達成プランナー＆日記",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "継続",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "習慣",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "記録",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "週の集中と振り返りで成長する",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  }
+ ],
+ "rationale": "Reflection (振り返り), life planning (人生設計) and goal setting now sit in name/subtitle; English terms with low difficulty (goal, weekly planner, journal) and ai+日記 combos go in keywords. ジャーナル/ジャーナリング/目標管理 have volume but diff ~47-50, covered via keywords as stretch targets. Dropped low-value/off-positioning words (習慣, ルーティン, メモ, タスク, todo) that aren't Kinwii's core.",
+ "relevance_changes": {
+  "ai コーチ": [
+   4,
+   "Kinwii has an on-device AI weekly coach"
+  ]
+ }
+}

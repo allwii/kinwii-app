@@ -1,0 +1,118 @@
+{
+ "locale": "pl",
+ "proposal": {
+  "name": "Kinwii: Cele, planer, dziennik",
+  "subtitle": "Tygodniowy cel, refleksja dnia",
+  "keywords": "diary,journal,pamietnik,planner,plan,weekly,daily,motywacja,samorozwój,zadania,priorytety,ai,coach"
+ },
+ "name_en": "Kinwii: Goals, planner, journal",
+ "subtitle_en": "Weekly goal, daily reflection",
+ "judgments": {
+  "planer": {
+   "intent": "good",
+   "note": "day/week planners and to-do calendars"
+  },
+  "dziennik": {
+   "intent": "mixed",
+   "note": "school e-registers (Vulcan, mobiDziennik) plus diary apps"
+  },
+  "planner": {
+   "intent": "good",
+   "note": "day planners, to-do calendars, Microsoft Planner"
+  },
+  "pamietnik": {
+   "intent": "good",
+   "note": "diaries with lock and journals"
+  },
+  "planer dnia": {
+   "intent": "good",
+   "note": "daily planners and time-blocking apps"
+  },
+  "planer tygodniowy": {
+   "intent": "good",
+   "note": "week planners and to-do calendars"
+  },
+  "journal": {
+   "intent": "good",
+   "note": "journaling and diary apps"
+  },
+  "diary": {
+   "intent": "good",
+   "note": "private diaries with lock"
+  },
+  "cele": {
+   "intent": "good",
+   "note": "goal and habit trackers, goal-setting apps"
+  },
+  "weekly planner": {
+   "intent": "good",
+   "note": "week planners and to-do apps"
+  },
+  "daily planner": {
+   "intent": "good",
+   "note": "daily planners and to-do apps"
+  },
+  "cel": {
+   "intent": "mixed",
+   "note": "goal apps mixed with WhatsApp, games, a Kraków school"
+  },
+  "plan dnia": {
+   "intent": "good",
+   "note": "daily planners and timetables"
+  }
+ },
+ "top4_targets": [
+  "diary",
+  "cele",
+  "cel"
+ ],
+ "top10_targets": [
+  "pamietnik",
+  "planer dnia",
+  "planer tygodniowy",
+  "journal"
+ ],
+ "wrong_intent": [],
+ "value_now": 26,
+ "value_proposal": 112.3,
+ "dropped": [
+  {
+   "word": "celów",
+   "why": "goal planner phrases have no volume; cele/cel carry the traffic"
+  },
+  {
+   "word": "skupienie",
+   "why": "rel 3, not a target"
+  },
+  {
+   "word": "rozwój",
+   "why": "no target uses it"
+  },
+  {
+   "word": "nawyki",
+   "why": "habit word, banned"
+  },
+  {
+   "word": "rutyna",
+   "why": "habit-adjacent, no target"
+  },
+  {
+   "word": "produktywność",
+   "why": "pop 5"
+  },
+  {
+   "word": "organizer",
+   "why": "rel 3, no target"
+  },
+  {
+   "word": "kalendarz",
+   "why": "rel 2, calendar intent"
+  },
+  {
+   "word": "pamiętnik",
+   "why": "pop 5; unaccented pamietnik is the searched form with a diary top 10"
+  }
+ ],
+ "rationale": "Top-4 slots are open only for cele, cel and the English diary; planer dnia, planer tygodniowy, journal and pamietnik have weak apps lower in the top 10. Name carries cele/planer/dziennik; the subtitle adds tygodniowy, cel and dnia so planer dnia and planer tygodniowy are covered, and English words plus pamietnik go in keywords. Plain planer/planner/dziennik are dominated by 300+ rating apps or school registers.",
+ "relevance_changes": {}
+}

@@ -1,0 +1,55 @@
+{
+ "locale": "th",
+ "proposal": {
+  "name": "Kinwii: วางแผนเป้าหมาย ไดอารี่",
+  "subtitle": "สมุดบันทึกส่วนตัว ทบทวนทุกวัน",
+  "keywords": "weekly,planner,diary,journal,daily,goal,todo,ตารางงาน,ตารางอ่านหนังสือ,จดบันทึก,โฟกัส,พัฒนาตัวเอง"
+ },
+ "name_en": "Kinwii: Goal planning diary",
+ "subtitle_en": "Personal notebook, reflect every day",
+ "protected": [],
+ "top3_targets": [
+  "weekly planner",
+  "ไดอารี่ส่วนตัว"
+ ],
+ "top10_targets": [
+  "diary",
+  "สมุดบันทึก",
+  "ไดอารี่",
+  "journal",
+  "daily planner",
+  "วางแผน"
+ ],
+ "dropped": [
+  {
+   "word": "habit",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "ทบทวน",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "นิสัย",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "บันทึก",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "เติบโต",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "แผนเป้าหมาย",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  },
+  {
+   "word": "โฟกัสรายสัปดาห์",
+   "why": "no tracked phrase with pop>=20 needs it, or replaced by a bare/better form"
+  }
+ ],
+ "rationale": "Name now carries วางแผน (top-10 target) and ไดอารี่; subtitle adds สมุดบันทึก (pop 43, diff 35) and ส่วนตัว for ไดอารี่ส่วนตัว (diff 13). Most Thai volume is English (weekly planner, diary, journal, daily planner), all in keywords. Dropped habit/นิสัย (not a habit tracker).",
+ "relevance_changes": {}
+}
