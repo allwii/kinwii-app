@@ -1,7 +1,7 @@
 name: kinwii
 description: "AI-powered intentional living planner"
 publish_to: 'none'
-version: 2.2.1+20
+version: 2.2.2+21
 
 environment:
   sdk: ^3.5.4
@@ -49,6 +49,7 @@ flutter_launcher_icons:
   # Android 8+ launchers: the glyph and the green fill as separate layers (marketing/play/graphics).
   adaptive_icon_background: "assets/icon/adaptive_bg.png"
   adaptive_icon_foreground: "assets/icon/adaptive_fg.png"
+  adaptive_icon_foreground_inset: 0 # the glyph sits inside the safe zone already
   image_path_ios_dark_transparent: "assets/icon/app_icon_dark.png"
   image_path_ios_tinted_grayscale: "assets/icon/app_icon_tinted.png"
   remove_alpha_ios: true
