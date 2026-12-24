@@ -7,8 +7,9 @@ import '../l10n/l10n.dart';
 /// On-device AI with a template fallback.
 ///
 /// iOS: Apple Foundation Models via the `kinwii/ai` method channel
-/// (see ios/Runner/AppDelegate.swift). Android: not implemented yet, so the
-/// channel is missing and everything falls back to templates.
+/// (see ios/Runner/AppDelegate.swift). Android: Gemini Nano through ML Kit's
+/// Prompt API (see android/.../KinwiiAi.kt), on phones that have it; on other
+/// phones availability is "unsupported" and everything uses templates.
 ///
 /// Every method returns a usable result whether or not AI is available.
 /// Nothing ever leaves the device.

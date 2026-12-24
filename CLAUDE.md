@@ -43,7 +43,10 @@ Product plan: see PROJECTPLAN.md.
 ## AI
 - On-device only. `lib/services/ai_service.dart` talks to the `kinwii/ai`
   method channel (iOS: Apple Foundation Models in `ios/Runner/AppDelegate.swift`).
-- Android has no on-device implementation yet, so it uses the template fallback.
+- Android: Gemini Nano via ML Kit's Prompt API in
+  `android/app/src/main/kotlin/com/allvii/kinwii/KinwiiAi.kt`, only on phones
+  with AICore (recent Pixel, Galaxy and others); other phones use the fallback.
+  Google's GenAI terms require 18+ users, so Play's target audience is 18+.
 - Every AI feature must work without AI (template / keyword fallback), and must
   never send user text off the device.
 
