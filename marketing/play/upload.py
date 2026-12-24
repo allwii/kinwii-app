@@ -7,6 +7,7 @@ with each language's release notes.
     python3 marketing/play/upload.py                 # rehearsal: Play checks everything, the edit is thrown away
     python3 marketing/play/upload.py --commit        # kept; the production release stays a draft
     python3 marketing/play/upload.py --commit --submit   # kept, and the release goes to production (sent for review)
+    python3 marketing/play/upload.py --release-only --commit --submit   # only the new bundle and its release notes
     python3 marketing/play/upload.py --listings-only --commit   # text and graphics only
 
 The key is the Allvii service account's JSON in ~/.config/scanmojo (never in the repo); it has access to
@@ -72,47 +73,24 @@ def main():
     commit = "--commit" in sys.argv
     submit = "--submit" in sys.argv
     listings_only = "--listings-only" in sys.argv
+    release_only = "--release-only" in sys.argv
     s = session()
     edit = call(s, "POST", f"{API}/edits")["id"]
     E = f"{API}/edits/{edit}"
     try:
         listings = {os.path.basename(f)[:-5]: json.load(open(f)) for f in sorted(glob.glob(f"{HERE}/listings/*.json"))}
         skipped = []
-        for lang, d in listings.items():
+        for lang, d in ([] if release_only else listings.items()):
             body = {"language": lang, "title": d["title"], "shortDescription": d["short"], "fullDescription": d["full"]}
             try:
                 call(s, "PUT", f"{E}/listings/{lang}", json=body)
             except RuntimeError as e:
                 skipped.append((lang, str(e)[:160]))
-        print(f"listings: {len(listings) - len(skipped)} set" + "".join(f"\n  skipped {l}: {m}" for l, m in skipped))
-
-        # Graphics on the default listing; other languages fall back to them.
-        for kind, path in (("icon", f"{HERE}/graphics/icon-512.png"),
-                           ("featureGraphic", f"{HERE}/graphics/feature-1024x500.png")):
-            call(s, "DELETE", f"{E}/listings/{DEFAULT}/{kind}")
-            upload_file(s, f"{UPLOAD}/edits/{edit}/listings/{DEFAULT}/{kind}", path, "image/png")
-        unsupported = {l for l, _ in skipped}
-        for lang in listings:  # clear old per-language screenshots, then the default set
-            if lang != DEFAULT and lang not in unsupported:
-                call(s, "DELETE", f"{E}/listings/{lang}/phoneScreenshots")
-        call(s, "DELETE", f"{E}/listings/{DEFAULT}/phoneScreenshots")
-        shots = sorted(glob.glob(f"{HERE}/out/phone/*.png"))
-        for p in shots:
-            upload_file(s, f"{UPLOAD}/edits/{edit}/listings/{DEFAULT}/phoneScreenshots", p, "image/png")
-        print(f"graphics: icon, feature graphic, {len(shots)} phone screenshots")
-
+        if not release_only:
+            print(f"listings: {len(listings) - len(skipped)} set" + "".join(f"\n  skipped {l}: {m}" for l, m in skipped))
+            set_graphics(s, edit, E, listings, skipped)
         if not listings_only:
-            name, code = version_code()
-            b = upload_file(s, f"{UPLOAD}/edits/{edit}/bundles?uploadType=media", BUNDLE,
-                            "application/octet-stream", timeout=900)
-            assert b["versionCode"] == code, (b, code)
-            print(f"bundle: {name} ({code})")
-            notes = [{"language": l, "text": d["release_notes"]} for l, d in listings.items()
-                     if l not in {x for x, _ in skipped}]
-            release = {"name": f"{name} ({code})", "versionCodes": [str(code)],
-                       "status": "completed" if submit else "draft", "releaseNotes": notes}
-            call(s, "PUT", f"{E}/tracks/production", json={"track": "production", "releases": [release]})
-            print(f"production release: {release['name']}, {release['status']}")
+            release(s, edit, E, listings, skipped, submit)
 
         if commit:
             call(s, "POST", f"{E}:commit")
@@ -124,6 +102,39 @@ def main():
     except Exception:
         s.delete(E)
         raise
+
+
+def set_graphics(s, edit, E, listings, skipped):
+    shots = sorted(glob.glob(f"{HERE}/out/phone/*.png"))
+    if not shots:  # never clear the store's screenshots with nothing to put back
+        raise SystemExit("no screenshots in out/phone: run build.py first")
+    # Graphics on the default listing; other languages fall back to them.
+    for kind, path in (("icon", f"{HERE}/graphics/icon-512.png"),
+                       ("featureGraphic", f"{HERE}/graphics/feature-1024x500.png")):
+        call(s, "DELETE", f"{E}/listings/{DEFAULT}/{kind}")
+        upload_file(s, f"{UPLOAD}/edits/{edit}/listings/{DEFAULT}/{kind}", path, "image/png")
+    unsupported = {l for l, _ in skipped}
+    for lang in listings:  # clear old per-language screenshots, then the default set
+        if lang != DEFAULT and lang not in unsupported:
+            call(s, "DELETE", f"{E}/listings/{lang}/phoneScreenshots")
+    call(s, "DELETE", f"{E}/listings/{DEFAULT}/phoneScreenshots")
+    for p in shots:
+        upload_file(s, f"{UPLOAD}/edits/{edit}/listings/{DEFAULT}/phoneScreenshots", p, "image/png")
+    print(f"graphics: icon, feature graphic, {len(shots)} phone screenshots")
+
+
+def release(s, edit, E, listings, skipped, submit):
+    name, code = version_code()
+    b = upload_file(s, f"{UPLOAD}/edits/{edit}/bundles?uploadType=media", BUNDLE,
+                    "application/octet-stream", timeout=900)
+    assert b["versionCode"] == code, (b, code)
+    print(f"bundle: {name} ({code})")
+    notes = [{"language": l, "text": d["release_notes"]} for l, d in listings.items()
+             if l not in {x for x, _ in skipped}]
+    release = {"name": f"{name} ({code})", "versionCodes": [str(code)],
+               "status": "completed" if submit else "draft", "releaseNotes": notes}
+    call(s, "PUT", f"{E}/tracks/production", json={"track": "production", "releases": [release]})
+    print(f"production release: {release['name']}, {release['status']}")
 
 
 if __name__ == "__main__":
